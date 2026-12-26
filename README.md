@@ -43,3 +43,9 @@ Admitted answers A / B / A2 · 113 / 112 / 113. Expected refusal `receive-return
 Swapping two valid reports preserves the aggregate yet closes the wrong case. The independent finite calculation finds 414 selected pairs with both assignments wrong.
 
 Admitted answers A / B / A2 · 132 / 131 / 132. Expected refusal `assign-returns-clause-attribution`.
+
+## [case](examples/case) · Reduce report attribution to two functions
+
+This reduction isolates caller attribution. The totals stay unchanged when the reports switch places. The model assumes valid input reports.
+
+Admitted answers A / B / A2 · 8 / 7 / 8. Expected refusal `assign-returns-clause-attribution`.
