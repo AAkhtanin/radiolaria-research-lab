@@ -1,5 +1,7 @@
 # Radiolaria Research Lab
 
+**[Field report — Two correct calls, one wrong case closed](FIELD-REPORT.md)** · [Interactive study](https://radiolaria.dev/understand/rattle-r6/#case)
+
 Two cases reach the same desk. One report says “checked”, the other “saved”. Exactly one case should close. Swap the two reports and the total still looks right, but the wrong case closes.
 
 Start with [the two functions](examples/case/minimal/src/lib.rt), [the one-line change](examples/case/intentional-error.patch) and [the compiler response](examples/case/evidence/B-theorem.stderr). The aggregate still passes. Attribution fails. In a [second example](examples/attempt/target/src/lib.rt) a retained reply survives two rollbacks. Which attempt justifies the eventual write?
