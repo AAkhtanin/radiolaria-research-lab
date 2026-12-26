@@ -1,0 +1,340 @@
+#![targets("x86_64-linux")]
+// R4 projected machine. One operation. Axis order in specs and theory/events.json.
+pub type State = ((u8, u8, u8, u8, u8, u8, u8), (u8, u8, u16, u16, u8, u8), (u8, u8, u8, u8, u8, u8));
+pub type Effects = (u8,u8,u8,u8,u8,u8,u8,u8,u8);
+pub type Outcome = (State,Effects,u16);
+pub type Report = (bool,u8);
+
+#[total]
+pub fn prepare() -> State
+    ensures initial { result ≡ specs.Init }
+{
+    ((0, 0, 0, 0, 0, 0, 0), (0, 0, 276, 276, 0, 0), (0, 0, 0, 0, 0, 0))
+}
+
+// p3 = (accepted, write from Effects). Project receive_frame on case and copies.
+#[total]
+pub fn receive(mode: u8, copies: u8, p3: Report) -> (u8,u8)
+    requires count { p3.1 ≤ 1 }
+    requires committed { p3.1 ≡ 1 → p3.0 ≡ true }
+    ensures durable { result ≡ specs.wire mode copies p3.1 }
+{
+    let saved = p3.0;
+    if (mode == 2) & saved { (3, 0) } else { (mode, copies) }
+}
+
+#[total]
+pub fn inspect(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-inspect }
+    ensures transition { result.0 ≡ specs.step s specs.ev-inspect }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-inspect }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn reopen(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-reopen }
+    ensures transition { result.0 ≡ specs.step s specs.ev-reopen }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-reopen }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, 0), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, 0, 0, s.2.3, 1, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn pickup(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-pickup }
+    ensures transition { result.0 ≡ specs.step s specs.ev-pickup }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-pickup }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, 1)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn deadline(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-deadline }
+    ensures transition { result.0 ≡ specs.step s specs.ev-deadline }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-deadline }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, 2)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn release_commit(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-release-commit }
+    ensures transition { result.0 ≡ specs.step s specs.ev-release-commit }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-release-commit }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((1, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, 1, s.1.5), (s.2.0, 1, s.2.2, s.2.3, s.2.4, s.2.5)), (1, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn release_denied(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-release-denied }
+    ensures transition { result.0 ≡ specs.step s specs.ev-release-denied }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-release-denied }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn send(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-send }
+    ensures transition { result.0 ≡ specs.step s specs.ev-send }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-send }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, 1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, 1), (s.2.0, 0, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 1, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn send_with_duplicate(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-send-with-duplicate }
+    ensures transition { result.0 ≡ specs.step s specs.ev-send-with-duplicate }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-send-with-duplicate }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, 1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, 2), (s.2.0, 0, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 1, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn lose_credit(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-lose-credit }
+    ensures transition { result.0 ≡ specs.step s specs.ev-lose-credit }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-lose-credit }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5 - 1), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn deliver_credit(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-deliver-credit }
+    ensures transition { result.0 ≡ specs.step s specs.ev-deliver-credit }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-deliver-credit }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5 - 1), (s.2.0, s.2.1, s.2.2, 1, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn validation_denied(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-validation-denied }
+    ensures transition { result.0 ≡ specs.step s specs.ev-validation-denied }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-validation-denied }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, 0, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn same_body_replay(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-same-body-replay }
+    ensures transition { result.0 ≡ specs.step s specs.ev-same-body-replay }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-same-body-replay }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, 0, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn bank_refuses(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-bank-refuses }
+    ensures transition { result.0 ≡ specs.step s specs.ev-bank-refuses }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-bank-refuses }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, 0, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn bank_approves_and_stages(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-bank-approves-and-stages }
+    ensures transition { result.0 ≡ specs.step s specs.ev-bank-approves-and-stages }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-bank-approves-and-stages }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, 1, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, 0, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn bank_commit(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-bank-commit }
+    ensures transition { result.0 ≡ specs.step s specs.ev-bank-commit }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-bank-commit }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, 1, 0, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, 410, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 1, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn rollback(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-rollback }
+    ensures transition { result.0 ≡ specs.step s specs.ev-rollback }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-rollback }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, 0, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn lookup_authorized(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-lookup-authorized }
+    ensures transition { result.0 ≡ specs.step s specs.ev-lookup-authorized }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-lookup-authorized }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, 1, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, 2, s.1.5), (s.2.0, s.2.1, 1, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 1, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn lookup_refused(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-lookup-refused }
+    ensures transition { result.0 ≡ specs.step s specs.ev-lookup-refused }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-lookup-refused }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn lookup_blocked(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-lookup-blocked }
+    ensures transition { result.0 ≡ specs.step s specs.ev-lookup-blocked }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-lookup-blocked }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn send_query(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-send-query }
+    ensures transition { result.0 ≡ specs.step s specs.ev-send-query }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-send-query }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, 1, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (1, s.2.1, 0, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 1, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn send_query_with_duplicate(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-send-query-with-duplicate }
+    ensures transition { result.0 ≡ specs.step s specs.ev-send-query-with-duplicate }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-send-query-with-duplicate }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, 1, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (2, s.2.1, 0, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 1, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn lose_query(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-lose-query }
+    ensures transition { result.0 ≡ specs.step s specs.ev-lose-query }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-lose-query }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0 - 1, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn query_expired(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-query-expired }
+    ensures transition { result.0 ≡ specs.step s specs.ev-query-expired }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-query-expired }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0 - 1, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn no_original_evidence(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-no-original-evidence }
+    ensures transition { result.0 ≡ specs.step s specs.ev-no-original-evidence }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-no-original-evidence }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0 - 1, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn read_original(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-read-original }
+    ensures transition { result.0 ≡ specs.step s specs.ev-read-original }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-read-original }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, 1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0 - 1, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn reject_unrelated(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-reject-unrelated }
+    ensures transition { result.0 ≡ specs.step s specs.ev-reject-unrelated }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-reject-unrelated }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    let new_mode = receive(s.1.4, s.2.0, (false, 0));
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, new_mode.0, s.1.5), (new_mode.1, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn lose_reply(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-lose-reply }
+    ensures transition { result.0 ≡ specs.step s specs.ev-lose-reply }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-lose-reply }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    let new_mode = receive(s.1.4, s.2.0, (false, 0));
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, 0, s.1.2, s.1.3, new_mode.0, s.1.5), (new_mode.1, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn late_reject(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-late-reject }
+    ensures transition { result.0 ≡ specs.step s specs.ev-late-reject }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-late-reject }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    let new_mode = receive(s.1.4, s.2.0, (false, 0));
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, 0, s.1.2, s.1.3, new_mode.0, s.1.5), (new_mode.1, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn validate_reply(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-validate-reply }
+    ensures transition { result.0 ≡ specs.step s specs.ev-validate-reply }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-validate-reply }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    let new_mode = receive(s.1.4, s.2.0, (true, 0));
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, 1), (s.1.0, 0, s.1.2, s.1.3, new_mode.0, s.1.5), (new_mode.1, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn save_rollback_and_discard(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-save-rollback-and-discard }
+    ensures transition { result.0 ≡ specs.step s specs.ev-save-rollback-and-discard }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-save-rollback-and-discard }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    let new_mode = receive(s.1.4, s.2.0, (false, 0));
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, 0), (s.1.0, s.1.1, s.1.2, s.1.3, new_mode.0, s.1.5), (new_mode.1, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 0, 0, 0, 0), s.1.3)
+}
+
+#[total]
+pub fn save_commit(profile: u8, s: State) -> Outcome
+    requires allowed { specs.Allowed profile s specs.ev-save-commit }
+    ensures transition { result.0 ≡ specs.step s specs.ev-save-commit }
+    ensures emitted { result.1 ≡ specs.effects specs.ev-save-commit }
+    ensures display { result.2 ≡ result.0.1.3 }
+{
+    let new_mode = receive(s.1.4, s.2.0, (true, 1));
+    (((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, 0), (1, s.1.1, s.1.2, 410, new_mode.0, s.1.5), (new_mode.1, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5)), (0, 0, 0, 0, 0, 1, 0, 0, 0), 410)
+}

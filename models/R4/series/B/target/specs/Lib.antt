@@ -1,0 +1,701 @@
+from Prim.Native.Nat use ℕ, ◌-◌, ◌+◌, ◌≤◌, ◌*◌, ◌<◌
+from native.Bool use eqb, leb, ltb
+from std.Bool use Bool, true, false, not, cond, ◌&&◌, ◌||◌
+from std.List use List, [], ◌∷◌
+from std.Path use subst, sym, refl, ◌≡◌
+
+pub data Reach (S E : Type 0) (start : S) (step : S → E → S) (allow : S → E → Type 0) : List E → S → Type 0 where
+  base : Reach S E start step allow [] start
+  more : {h : List E} {s : S} (e : E) → Reach S E start step allow h s → allow s e →
+         Reach S E start step allow (e ∷ h) (step s e)
+
+pub safety : {S E : Type 0} {start : S} {step : S → E → S} {allow : S → E → Type 0}
+  (inv : S → Type 0) (init : inv start)
+  (pres : (s : S) (e : E) → inv s → allow s e → inv (step s e))
+  {h : List E} {s : S} → Reach S E start step allow h s → inv s
+safety inv init pres base = init
+safety inv init pres (more e r p) = pres _ e (safety inv init pres r) p
+
+-- Coordinates: issued, sent, N, J, authorized, qsent, H, K, reply, posted, seen, mode, flight, copies, hand, qhand, rx, cold, phase
+abbrev pub State : Type 0
+State = (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) × (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) × (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ)
+abbrev pub Ledger : Type 0
+Ledger = ℕ × ℕ × ℕ × ℕ × ℕ × ℕ
+abbrev pub Effects : Type 0
+Effects = ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ
+
+abbrev pub Init : State
+Init = ((0, 0, 0, 0, 0, 0, 0), (0, 0, 276, 276, 0, 0), (0, 0, 0, 0, 0, 0))
+abbrev pub Inv : State → Type 0
+Inv s = (s.0.0 ≤ 1) × (s.0.1 ≤ s.0.0) × (s.0.2 ≤ s.0.1) × (s.0.3 + s.0.2 ≤ 1) × (s.0.4 ≤ s.0.0) × (s.0.5 ≤ s.0.4) × (s.0.6 + s.1.0 + s.1.1 ≤ s.0.2) × (s.0.6 + s.1.0 + s.1.1 ≤ s.0.5) × (s.1.2 ≡ 276 + 134 * s.0.2) × (s.1.3 ≡ 276 + 134 * s.1.0) × (s.1.4 ≡ s.0.0 + s.0.4 + s.1.0) × (s.1.5 ≤ 2 * s.0.1) × (s.2.0 + 2 * s.1.0 ≤ 2 * s.0.5) × (s.2.1 + s.0.1 ≤ s.0.0) × (s.2.2 + s.0.5 ≤ s.0.4) × (s.2.3 + s.0.3 ≤ s.0.1) × (s.2.4 ≤ 1) × (s.2.5 ≤ 2) × (s.2.4 + s.2.1 ≤ 1) × (s.0.4 ≤ s.2.4)
+
+abbrev pub cutoff : ℕ → ℕ
+cutoff profile = cond (eqb profile 2) 1 2
+
+abbrev pub wire : ℕ → ℕ → ℕ → (ℕ × ℕ)
+wire mode copies writes = cond (eqb mode 2 && eqb writes 1) (3, 0) (mode, copies)
+
+pub data Event : Type 0 where
+  ev-inspect : Event
+  ev-reopen : Event
+  ev-pickup : Event
+  ev-deadline : Event
+  ev-release-commit : Event
+  ev-release-denied : Event
+  ev-send : Event
+  ev-send-with-duplicate : Event
+  ev-lose-credit : Event
+  ev-deliver-credit : Event
+  ev-validation-denied : Event
+  ev-same-body-replay : Event
+  ev-bank-refuses : Event
+  ev-bank-approves-and-stages : Event
+  ev-bank-commit : Event
+  ev-rollback : Event
+  ev-lookup-authorized : Event
+  ev-lookup-refused : Event
+  ev-lookup-blocked : Event
+  ev-send-query : Event
+  ev-send-query-with-duplicate : Event
+  ev-lose-query : Event
+  ev-query-expired : Event
+  ev-no-original-evidence : Event
+  ev-read-original : Event
+  ev-reject-unrelated : Event
+  ev-lose-reply : Event
+  ev-late-reject : Event
+  ev-validate-reply : Event
+  ev-save-rollback-and-discard : Event
+  ev-save-commit : Event
+
+abbrev pub Allowed : ℕ → State → Event → Type 0
+Allowed profile s ev-inspect = true ≡ true
+Allowed profile s ev-reopen = true ≡ true
+Allowed profile s ev-pickup = (s.2.5 ≡ 0)
+Allowed profile s ev-deadline = (s.2.5 ≡ 1)
+Allowed profile s ev-release-commit = (s.1.4 ≡ 0) × (s.2.4 ≡ 0) × (s.2.5 ≡ 0)
+Allowed profile s ev-release-denied = (0 < s.1.4 + s.2.4 + s.2.5)
+Allowed profile s ev-send = (s.2.1 ≡ 1) × (s.0.1 ≡ 0)
+Allowed profile s ev-send-with-duplicate = (s.2.1 ≡ 1) × (s.0.1 ≡ 0)
+Allowed profile s ev-lose-credit = (0 < s.1.5)
+Allowed profile s ev-deliver-credit = (0 < s.1.5) × (s.2.3 ≡ 0) × (s.0.3 ≡ 0)
+Allowed profile s ev-validation-denied = (s.2.3 ≡ 1) × (0 < s.2.5)
+Allowed profile s ev-same-body-replay = (s.2.3 ≡ 1) × (s.2.5 ≡ 0) × (s.0.2 ≡ 1)
+Allowed profile s ev-bank-refuses = (s.2.3 ≡ 1) × (s.2.5 ≡ 0) × (s.0.2 ≡ 0)
+Allowed profile s ev-bank-approves-and-stages = (s.2.3 ≡ 1) × (s.2.5 ≡ 0) × (s.0.2 ≡ 0)
+Allowed profile s ev-bank-commit = (s.0.3 ≡ 1)
+Allowed profile s ev-rollback = (s.0.3 ≡ 1)
+Allowed profile s ev-lookup-authorized = (s.2.4 ≡ 1) × (s.1.4 ≡ 1) × (s.2.5 < cutoff profile)
+Allowed profile s ev-lookup-refused = (s.2.4 ≡ 1) × (s.1.4 ≡ 1) × (s.2.5 < cutoff profile)
+Allowed profile s ev-lookup-blocked = (s.2.4 ≡ 1) × (¬ (( s.1.4 ≡ 1 ) × ( s.2.5 < cutoff profile)))
+Allowed profile s ev-send-query = (s.2.2 ≡ 1)
+Allowed profile s ev-send-query-with-duplicate = (s.2.2 ≡ 1) × (profile ≡ 1)
+Allowed profile s ev-lose-query = (0 < s.2.0) × (s.0.6 ≡ 0) × (s.1.1 ≡ 0)
+Allowed profile s ev-query-expired = (0 < s.2.0) × (s.0.6 ≡ 0) × (s.1.1 ≡ 0) × (s.2.5 ≡ 2)
+Allowed profile s ev-no-original-evidence = (0 < s.2.0) × (s.0.6 ≡ 0) × (s.1.1 ≡ 0) × (s.2.5 < 2) × (s.0.2 ≡ 0)
+Allowed profile s ev-read-original = (0 < s.2.0) × (s.0.6 ≡ 0) × (s.1.1 ≡ 0) × (s.2.5 < 2) × (s.0.2 ≡ 1)
+Allowed profile s ev-reject-unrelated = (s.1.4 ≡ 2)
+Allowed profile s ev-lose-reply = (s.1.1 ≡ 1) × (s.1.4 ≡ 2)
+Allowed profile s ev-late-reject = (s.1.1 ≡ 1) × (s.1.4 ≡ 2) × (s.2.5 ≡ 2)
+Allowed profile s ev-validate-reply = (s.1.1 ≡ 1) × (s.1.4 ≡ 2) × (s.2.5 < 2)
+Allowed profile s ev-save-rollback-and-discard = (s.0.6 ≡ 1) × (s.1.4 ≡ 2)
+Allowed profile s ev-save-commit = (s.0.6 ≡ 1) × (s.1.4 ≡ 2)
+
+abbrev pub step : State → Event → State
+step s ev-inspect = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-reopen = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, 0), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, 0, 0, s.2.3, 1, s.2.5))
+step s ev-pickup = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, 1))
+step s ev-deadline = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, 2))
+step s ev-release-commit = ((1, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, 1, s.1.5), (s.2.0, 1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-release-denied = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-send = ((s.0.0, 1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, 1), (s.2.0, 0, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-send-with-duplicate = ((s.0.0, 1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, 2), (s.2.0, 0, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-lose-credit = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5 - 1), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-deliver-credit = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5 - 1), (s.2.0, s.2.1, s.2.2, 1, s.2.4, s.2.5))
+step s ev-validation-denied = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, 0, s.2.4, s.2.5))
+step s ev-same-body-replay = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, 0, s.2.4, s.2.5))
+step s ev-bank-refuses = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, 0, s.2.4, s.2.5))
+step s ev-bank-approves-and-stages = ((s.0.0, s.0.1, s.0.2, 1, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, 0, s.2.4, s.2.5))
+step s ev-bank-commit = ((s.0.0, s.0.1, 1, 0, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, 410, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-rollback = ((s.0.0, s.0.1, s.0.2, 0, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-lookup-authorized = ((s.0.0, s.0.1, s.0.2, s.0.3, 1, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, 2, s.1.5), (s.2.0, s.2.1, 1, s.2.3, s.2.4, s.2.5))
+step s ev-lookup-refused = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-lookup-blocked = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-send-query = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, 1, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (1, s.2.1, 0, s.2.3, s.2.4, s.2.5))
+step s ev-send-query-with-duplicate = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, 1, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (2, s.2.1, 0, s.2.3, s.2.4, s.2.5))
+step s ev-lose-query = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0 - 1, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-query-expired = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0 - 1, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-no-original-evidence = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0 - 1, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-read-original = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, 1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0 - 1, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-reject-unrelated = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-lose-reply = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, 0, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-late-reject = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, s.0.6), (s.1.0, 0, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-validate-reply = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, 1), (s.1.0, 0, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-save-rollback-and-discard = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, 0), (s.1.0, s.1.1, s.1.2, s.1.3, s.1.4, s.1.5), (s.2.0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+step s ev-save-commit = ((s.0.0, s.0.1, s.0.2, s.0.3, s.0.4, s.0.5, 0), (1, s.1.1, s.1.2, 410, 3, s.1.5), (0, s.2.1, s.2.2, s.2.3, s.2.4, s.2.5))
+
+abbrev pub effects : Event → Effects
+effects ev-inspect = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-reopen = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-pickup = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-deadline = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-release-commit = (1, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-release-denied = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-send = (0, 1, 0, 0, 0, 0, 0, 0, 0)
+effects ev-send-with-duplicate = (0, 1, 0, 0, 0, 0, 0, 0, 0)
+effects ev-lose-credit = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-deliver-credit = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-validation-denied = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-same-body-replay = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-bank-refuses = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-bank-approves-and-stages = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-bank-commit = (0, 0, 1, 0, 0, 0, 0, 0, 0)
+effects ev-rollback = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-lookup-authorized = (0, 0, 0, 1, 0, 0, 0, 0, 0)
+effects ev-lookup-refused = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-lookup-blocked = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-send-query = (0, 0, 0, 0, 1, 0, 0, 0, 0)
+effects ev-send-query-with-duplicate = (0, 0, 0, 0, 1, 0, 0, 0, 0)
+effects ev-lose-query = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-query-expired = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-no-original-evidence = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-read-original = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-reject-unrelated = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-lose-reply = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-late-reject = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-validate-reply = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-save-rollback-and-discard = (0, 0, 0, 0, 0, 0, 0, 0, 0)
+effects ev-save-commit = (0, 0, 0, 0, 0, 1, 0, 0, 0)
+
+abbrev pub count : Ledger → Event → Ledger
+count b ev-inspect = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-reopen = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-pickup = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-deadline = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-release-commit = (b.0 + 1, b.1, b.2, b.3, b.4, b.5)
+count b ev-release-denied = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-send = (b.0, b.1 + 1, b.2, b.3, b.4, b.5)
+count b ev-send-with-duplicate = (b.0, b.1 + 1, b.2, b.3, b.4, b.5)
+count b ev-lose-credit = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-deliver-credit = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-validation-denied = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-same-body-replay = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-bank-refuses = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-bank-approves-and-stages = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-bank-commit = (b.0, b.1, b.2 + 1, b.3, b.4, b.5)
+count b ev-rollback = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-lookup-authorized = (b.0, b.1, b.2, b.3 + 1, b.4, b.5)
+count b ev-lookup-refused = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-lookup-blocked = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-send-query = (b.0, b.1, b.2, b.3, b.4 + 1, b.5)
+count b ev-send-query-with-duplicate = (b.0, b.1, b.2, b.3, b.4 + 1, b.5)
+count b ev-lose-query = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-query-expired = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-no-original-evidence = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-read-original = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-reject-unrelated = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-lose-reply = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-late-reject = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-validate-reply = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-save-rollback-and-discard = (b.0, b.1, b.2, b.3, b.4, b.5)
+count b ev-save-commit = (b.0, b.1, b.2, b.3, b.4, b.5 + 1)
+
+abbrev pub observed : State → Ledger
+observed s = (s.0.0, s.0.1, s.0.2, s.0.4, s.0.5, s.1.0)
+abbrev pub ledger : List Event → Ledger
+ledger [] = (0,0,0,0,0,0)
+ledger (e ∷ h) = count (ledger h) e
+
+abbrev pub EffectLaw : State → Event → State → Type 0
+EffectLaw s e t = (t.0.0 ≡ s.0.0 + (effects e).0) × (t.0.1 ≡ s.0.1 + (effects e).1) × (t.0.2 ≡ s.0.2 + (effects e).2) × (t.0.4 ≡ s.0.4 + (effects e).3) × (t.0.5 ≡ s.0.5 + (effects e).4) × (t.1.0 ≡ s.1.0 + (effects e).5) × ((effects e).6 ≡ 0) × ((effects e).7 ≡ 0) × ((effects e).8 ≡ 0) × (s.1.2 ≤ t.1.2) × (s.1.3 ≤ t.1.3) × (t.1.4 ≡ 3 → t.1.0 ≡ 1) × (t.1.0 ≡ 1 → t.1.4 ≡ 3)
+
+pub baseInv : Inv Init
+baseInv = omega
+pub preserve : (profile : ℕ) (s : State) (e : Event) → Inv s → Allowed profile s e → Inv (step s e)
+preserve profile s ev-inspect inv guard = omega
+preserve profile s ev-reopen inv guard = omega
+preserve profile s ev-pickup inv guard = omega
+preserve profile s ev-deadline inv guard = omega
+preserve profile s ev-release-commit inv guard = omega
+preserve profile s ev-release-denied inv guard = omega
+preserve profile s ev-send inv guard = omega
+preserve profile s ev-send-with-duplicate inv guard = omega
+preserve profile s ev-lose-credit inv guard = omega
+preserve profile s ev-deliver-credit inv guard = omega
+preserve profile s ev-validation-denied inv guard = omega
+preserve profile s ev-same-body-replay inv guard = omega
+preserve profile s ev-bank-refuses inv guard = omega
+preserve profile s ev-bank-approves-and-stages inv guard = omega
+preserve profile s ev-bank-commit inv guard = omega
+preserve profile s ev-rollback inv guard = omega
+preserve profile s ev-lookup-authorized inv guard = omega
+preserve profile s ev-lookup-refused inv guard = omega
+preserve profile s ev-lookup-blocked inv guard = omega
+preserve profile s ev-send-query inv guard = omega
+preserve profile s ev-send-query-with-duplicate inv guard = omega
+preserve profile s ev-lose-query inv guard = omega
+preserve profile s ev-query-expired inv guard = omega
+preserve profile s ev-no-original-evidence inv guard = omega
+preserve profile s ev-read-original inv guard = omega
+preserve profile s ev-reject-unrelated inv guard = omega
+preserve profile s ev-lose-reply inv guard = omega
+preserve profile s ev-late-reject inv guard = omega
+preserve profile s ev-validate-reply inv guard = omega
+preserve profile s ev-save-rollback-and-discard inv guard = omega
+preserve profile s ev-save-commit inv guard = omega
+
+pub effectsOk : (profile : ℕ) (s : State) (e : Event) → Inv s → Allowed profile s e → EffectLaw s e (step s e)
+effectsOk profile s ev-inspect inv guard = omega
+effectsOk profile s ev-reopen inv guard = omega
+effectsOk profile s ev-pickup inv guard = omega
+effectsOk profile s ev-deadline inv guard = omega
+effectsOk profile s ev-release-commit inv guard = omega
+effectsOk profile s ev-release-denied inv guard = omega
+effectsOk profile s ev-send inv guard = omega
+effectsOk profile s ev-send-with-duplicate inv guard = omega
+effectsOk profile s ev-lose-credit inv guard = omega
+effectsOk profile s ev-deliver-credit inv guard = omega
+effectsOk profile s ev-validation-denied inv guard = omega
+effectsOk profile s ev-same-body-replay inv guard = omega
+effectsOk profile s ev-bank-refuses inv guard = omega
+effectsOk profile s ev-bank-approves-and-stages inv guard = omega
+effectsOk profile s ev-bank-commit inv guard = omega
+effectsOk profile s ev-rollback inv guard = omega
+effectsOk profile s ev-lookup-authorized inv guard = omega
+effectsOk profile s ev-lookup-refused inv guard = omega
+effectsOk profile s ev-lookup-blocked inv guard = omega
+effectsOk profile s ev-send-query inv guard = omega
+effectsOk profile s ev-send-query-with-duplicate inv guard = omega
+effectsOk profile s ev-lose-query inv guard = omega
+effectsOk profile s ev-query-expired inv guard = omega
+effectsOk profile s ev-no-original-evidence inv guard = omega
+effectsOk profile s ev-read-original inv guard = omega
+effectsOk profile s ev-reject-unrelated inv guard = omega
+effectsOk profile s ev-lose-reply inv guard = omega
+effectsOk profile s ev-late-reject inv guard = omega
+effectsOk profile s ev-validate-reply inv guard = omega
+effectsOk profile s ev-save-rollback-and-discard inv guard = omega
+effectsOk profile s ev-save-commit inv guard = omega
+
+pub account : (profile : ℕ) (s : State) (e : Event) → Inv s → Allowed profile s e → observed (step s e) ≡ count (observed s) e
+account profile s ev-inspect inv guard = grind_qf
+account profile s ev-reopen inv guard = grind_qf
+account profile s ev-pickup inv guard = grind_qf
+account profile s ev-deadline inv guard = grind_qf
+account profile s ev-release-commit inv guard = grind_qf
+account profile s ev-release-denied inv guard = grind_qf
+account profile s ev-send inv guard = grind_qf
+account profile s ev-send-with-duplicate inv guard = grind_qf
+account profile s ev-lose-credit inv guard = grind_qf
+account profile s ev-deliver-credit inv guard = grind_qf
+account profile s ev-validation-denied inv guard = grind_qf
+account profile s ev-same-body-replay inv guard = grind_qf
+account profile s ev-bank-refuses inv guard = grind_qf
+account profile s ev-bank-approves-and-stages inv guard = grind_qf
+account profile s ev-bank-commit inv guard = grind_qf
+account profile s ev-rollback inv guard = grind_qf
+account profile s ev-lookup-authorized inv guard = grind_qf
+account profile s ev-lookup-refused inv guard = grind_qf
+account profile s ev-lookup-blocked inv guard = grind_qf
+account profile s ev-send-query inv guard = grind_qf
+account profile s ev-send-query-with-duplicate inv guard = grind_qf
+account profile s ev-lose-query inv guard = grind_qf
+account profile s ev-query-expired inv guard = grind_qf
+account profile s ev-no-original-evidence inv guard = grind_qf
+account profile s ev-read-original inv guard = grind_qf
+account profile s ev-reject-unrelated inv guard = grind_qf
+account profile s ev-lose-reply inv guard = grind_qf
+account profile s ev-late-reject inv guard = grind_qf
+account profile s ev-validate-reply inv guard = grind_qf
+account profile s ev-save-rollback-and-discard inv guard = grind_qf
+account profile s ev-save-commit inv guard = grind_qf
+
+abbrev pub Run : ℕ → List Event → State → Type 0
+Run profile = Reach State Event Init step (Allowed profile)
+pub invariant : (profile : ℕ) {h : List Event} {s : State} → Run profile h s → Inv s
+invariant profile path = safety Inv baseInv (preserve profile) path
+
+pub data Audit (profile : ℕ) : List Event → State → Type 0 where
+  begun : Audit profile [] Init
+  checked : {h : List Event} {s : State} (e : Event) → Audit profile h s →
+            Inv (step s e) → EffectLaw s e (step s e) → Audit profile (e ∷ h) (step s e)
+
+pub audit : (profile : ℕ) {h : List Event} {s : State} → Run profile h s → Audit profile h s
+audit profile base = begun
+audit profile (more e r g) = checked e (audit profile r) (preserve profile _ e (invariant profile r) g) (effectsOk profile _ e (invariant profile r) g)
+
+pub balance : (profile : ℕ) {h : List Event} {s : State} → Run profile h s → observed s ≡ ledger h
+balance profile base = refl
+balance profile (more e r g) = rw (account profile _ e (invariant profile r) g, balance profile r) refl
+
+pub HistoryLaw : (profile : ℕ) {h : List Event} {s : State} → Run profile h s →
+  Inv s × (observed s ≡ ledger h) × Audit profile h s
+HistoryLaw profile r = (invariant profile r, balance profile r, audit profile r)
+
+abbrev pub atCheck : State
+atCheck = ((1, 1, 1, 0, 1, 1, 1), (0, 0, 410, 276, 2, 0), (0, 0, 0, 0, 1, 0))
+abbrev pub atCheckTape : List Event
+atCheckTape = ev-validate-reply ∷ ev-read-original ∷ ev-send-query ∷ ev-lookup-authorized ∷ ev-reopen ∷ ev-bank-commit ∷ ev-bank-approves-and-stages ∷ ev-deliver-credit ∷ ev-send ∷ ev-release-commit ∷ []
+pub atCheckRun : Run 0 atCheckTape atCheck
+atCheckRun = more ev-validate-reply (more ev-read-original (more ev-send-query (more ev-lookup-authorized (more ev-reopen (more ev-bank-commit (more ev-bank-approves-and-stages (more ev-deliver-credit (more ev-send (more ev-release-commit (base) omega) omega) omega) omega) omega) refl) omega) omega) omega) omega
+
+abbrev pub recorded : State
+recorded = ((1, 1, 1, 0, 1, 1, 0), (1, 0, 410, 410, 3, 0), (0, 0, 0, 0, 1, 0))
+abbrev pub recordedTape : List Event
+recordedTape = ev-save-commit ∷ ev-validate-reply ∷ ev-read-original ∷ ev-send-query ∷ ev-lookup-authorized ∷ ev-reopen ∷ ev-bank-commit ∷ ev-bank-approves-and-stages ∷ ev-deliver-credit ∷ ev-send ∷ ev-release-commit ∷ []
+pub recordedRun : Run 0 recordedTape recorded
+recordedRun = more ev-save-commit (more ev-validate-reply (more ev-read-original (more ev-send-query (more ev-lookup-authorized (more ev-reopen (more ev-bank-commit (more ev-bank-approves-and-stages (more ev-deliver-credit (more ev-send (more ev-release-commit (base) omega) omega) omega) omega) omega) refl) omega) omega) omega) omega) omega
+
+abbrev pub discarded : State
+discarded = ((1, 1, 1, 0, 1, 1, 0), (0, 0, 410, 276, 2, 0), (0, 0, 0, 0, 1, 0))
+abbrev pub discardedTape : List Event
+discardedTape = ev-save-rollback-and-discard ∷ ev-validate-reply ∷ ev-read-original ∷ ev-send-query ∷ ev-lookup-authorized ∷ ev-reopen ∷ ev-bank-commit ∷ ev-bank-approves-and-stages ∷ ev-deliver-credit ∷ ev-send ∷ ev-release-commit ∷ []
+pub discardedRun : Run 0 discardedTape discarded
+discardedRun = more ev-save-rollback-and-discard (more ev-validate-reply (more ev-read-original (more ev-send-query (more ev-lookup-authorized (more ev-reopen (more ev-bank-commit (more ev-bank-approves-and-stages (more ev-deliver-credit (more ev-send (more ev-release-commit (base) omega) omega) omega) omega) omega) refl) omega) omega) omega) omega) omega
+
+abbrev pub interrupted : State
+interrupted = ((1, 1, 1, 0, 1, 1, 0), (0, 0, 410, 276, 2, 0), (0, 0, 0, 0, 1, 0))
+abbrev pub interruptedTape : List Event
+interruptedTape = ev-reopen ∷ ev-validate-reply ∷ ev-read-original ∷ ev-send-query ∷ ev-lookup-authorized ∷ ev-reopen ∷ ev-bank-commit ∷ ev-bank-approves-and-stages ∷ ev-deliver-credit ∷ ev-send ∷ ev-release-commit ∷ []
+pub interruptedRun : Run 0 interruptedTape interrupted
+interruptedRun = more ev-reopen (more ev-validate-reply (more ev-read-original (more ev-send-query (more ev-lookup-authorized (more ev-reopen (more ev-bank-commit (more ev-bank-approves-and-stages (more ev-deliver-credit (more ev-send (more ev-release-commit (base) omega) omega) omega) omega) omega) refl) omega) omega) omega) omega) refl
+
+abbrev pub hidden : State
+hidden = ((1, 1, 0, 1, 1, 1, 0), (0, 0, 276, 276, 2, 0), (0, 0, 0, 0, 1, 2))
+abbrev pub hiddenTape : List Event
+hiddenTape = ev-deadline ∷ ev-pickup ∷ ev-bank-approves-and-stages ∷ ev-deliver-credit ∷ ev-no-original-evidence ∷ ev-send-query ∷ ev-lookup-authorized ∷ ev-reopen ∷ ev-send ∷ ev-release-commit ∷ []
+pub hiddenRun : Run 0 hiddenTape hidden
+hiddenRun = more ev-deadline (more ev-pickup (more ev-bank-approves-and-stages (more ev-deliver-credit (more ev-no-original-evidence (more ev-send-query (more ev-lookup-authorized (more ev-reopen (more ev-send (more ev-release-commit (base) omega) omega) refl) omega) omega) omega) omega) omega) omega) omega
+
+abbrev pub unpaid : State
+unpaid = ((1, 1, 0, 0, 1, 1, 0), (0, 0, 276, 276, 2, 0), (0, 0, 0, 0, 1, 2))
+abbrev pub unpaidTape : List Event
+unpaidTape = ev-rollback ∷ ev-deadline ∷ ev-pickup ∷ ev-bank-approves-and-stages ∷ ev-deliver-credit ∷ ev-no-original-evidence ∷ ev-send-query ∷ ev-lookup-authorized ∷ ev-reopen ∷ ev-send ∷ ev-release-commit ∷ []
+pub unpaidRun : Run 0 unpaidTape unpaid
+unpaidRun = more ev-rollback (more ev-deadline (more ev-pickup (more ev-bank-approves-and-stages (more ev-deliver-credit (more ev-no-original-evidence (more ev-send-query (more ev-lookup-authorized (more ev-reopen (more ev-send (more ev-release-commit (base) omega) omega) refl) omega) omega) omega) omega) omega) omega) omega) omega
+
+abbrev pub paid : State
+paid = ((1, 1, 1, 0, 1, 1, 0), (0, 0, 410, 276, 2, 0), (0, 0, 0, 0, 1, 2))
+abbrev pub paidTape : List Event
+paidTape = ev-bank-commit ∷ ev-deadline ∷ ev-pickup ∷ ev-bank-approves-and-stages ∷ ev-deliver-credit ∷ ev-no-original-evidence ∷ ev-send-query ∷ ev-lookup-authorized ∷ ev-reopen ∷ ev-send ∷ ev-release-commit ∷ []
+pub paidRun : Run 0 paidTape paid
+paidRun = more ev-bank-commit (more ev-deadline (more ev-pickup (more ev-bank-approves-and-stages (more ev-deliver-credit (more ev-no-original-evidence (more ev-send-query (more ev-lookup-authorized (more ev-reopen (more ev-send (more ev-release-commit (base) omega) omega) refl) omega) omega) omega) omega) omega) omega) omega) omega
+
+-- A visible projection for these terminal histories; the full Q and local fields
+-- are constant in the matching refined pair (separate executable check).
+abbrev pub View : State → Ledger
+View s = (s.1.4, s.1.3, s.0.0, s.0.4, s.2.4, s.2.5)
+pub splitTruth : (View unpaid ≡ View paid) × (unpaid.0.2 ≡ 0) × (paid.0.2 ≡ 1)
+splitTruth = (refl, refl, refl)
+
+pub unable : (answer : Ledger → ℕ) → (answer (View unpaid) ≡ unpaid.0.2) → (answer (View paid) ≡ paid.0.2) → ⊥
+unable answer hx hy = omega
+
+abbrev pub Loop : State → Event → Type 0
+Loop s e = Allowed 0 s e × (step s e ≡ s)
+
+pub match-unpaid : (e : Event) → Allowed 0 unpaid e → Loop unpaid e × Loop paid e
+match-unpaid ev-inspect g = ((g, refl), (g, refl))
+match-unpaid ev-reopen g = ((g, refl), (g, refl))
+match-unpaid ev-pickup g = absurd omega
+match-unpaid ev-deadline g = absurd omega
+match-unpaid ev-release-commit g = absurd omega
+match-unpaid ev-release-denied g = ((g, refl), (g, refl))
+match-unpaid ev-send g = absurd omega
+match-unpaid ev-send-with-duplicate g = absurd omega
+match-unpaid ev-lose-credit g = absurd omega
+match-unpaid ev-deliver-credit g = absurd omega
+match-unpaid ev-validation-denied g = absurd omega
+match-unpaid ev-same-body-replay g = absurd omega
+match-unpaid ev-bank-refuses g = absurd omega
+match-unpaid ev-bank-approves-and-stages g = absurd omega
+match-unpaid ev-bank-commit g = absurd omega
+match-unpaid ev-rollback g = absurd omega
+match-unpaid ev-lookup-authorized g = absurd omega
+match-unpaid ev-lookup-refused g = absurd omega
+match-unpaid ev-lookup-blocked g = ((g, refl), (g, refl))
+match-unpaid ev-send-query g = absurd omega
+match-unpaid ev-send-query-with-duplicate g = absurd omega
+match-unpaid ev-lose-query g = absurd omega
+match-unpaid ev-query-expired g = absurd omega
+match-unpaid ev-no-original-evidence g = absurd omega
+match-unpaid ev-read-original g = absurd omega
+match-unpaid ev-reject-unrelated g = ((g, refl), (g, refl))
+match-unpaid ev-lose-reply g = absurd omega
+match-unpaid ev-late-reject g = absurd omega
+match-unpaid ev-validate-reply g = absurd omega
+match-unpaid ev-save-rollback-and-discard g = absurd omega
+match-unpaid ev-save-commit g = absurd omega
+
+pub match-paid : (e : Event) → Allowed 0 paid e → Loop paid e × Loop unpaid e
+match-paid ev-inspect g = ((g, refl), (g, refl))
+match-paid ev-reopen g = ((g, refl), (g, refl))
+match-paid ev-pickup g = absurd omega
+match-paid ev-deadline g = absurd omega
+match-paid ev-release-commit g = absurd omega
+match-paid ev-release-denied g = ((g, refl), (g, refl))
+match-paid ev-send g = absurd omega
+match-paid ev-send-with-duplicate g = absurd omega
+match-paid ev-lose-credit g = absurd omega
+match-paid ev-deliver-credit g = absurd omega
+match-paid ev-validation-denied g = absurd omega
+match-paid ev-same-body-replay g = absurd omega
+match-paid ev-bank-refuses g = absurd omega
+match-paid ev-bank-approves-and-stages g = absurd omega
+match-paid ev-bank-commit g = absurd omega
+match-paid ev-rollback g = absurd omega
+match-paid ev-lookup-authorized g = absurd omega
+match-paid ev-lookup-refused g = absurd omega
+match-paid ev-lookup-blocked g = ((g, refl), (g, refl))
+match-paid ev-send-query g = absurd omega
+match-paid ev-send-query-with-duplicate g = absurd omega
+match-paid ev-lose-query g = absurd omega
+match-paid ev-query-expired g = absurd omega
+match-paid ev-no-original-evidence g = absurd omega
+match-paid ev-read-original g = absurd omega
+match-paid ev-reject-unrelated g = ((g, refl), (g, refl))
+match-paid ev-lose-reply g = absurd omega
+match-paid ev-late-reject g = absurd omega
+match-paid ev-validate-reply g = absurd omega
+match-paid ev-save-rollback-and-discard g = absurd omega
+match-paid ev-save-commit g = absurd omega
+
+abbrev pub Suffix : State → List Event → State → Type 0
+Suffix s = Reach State Event s step (Allowed 0)
+
+pub lockstep : (x y : State) →
+  ((e : Event) → Allowed 0 x e → Loop x e × Loop y e) →
+  {t : State} {h : List Event} → Suffix x h t → (t ≡ x) × Suffix y h y
+lockstep x y matchStep base = (refl, base)
+lockstep x y matchStep (more e r g) =
+  let ih = lockstep x y matchStep r in
+  let aligned = matchStep e (subst (λ u. Allowed 0 u e) ih.0 g) in
+  (rw ih.0 aligned.0.1, subst (λ u. Suffix y _ u) aligned.1.1 (more e ih.1 aligned.1.0))
+
+pub forward : {t : State} {h : List Event} → Suffix unpaid h t → (t ≡ unpaid) × Suffix paid h paid
+forward = lockstep unpaid paid match-unpaid
+pub backward : {t : State} {h : List Event} → Suffix paid h t → (t ≡ paid) × Suffix unpaid h unpaid
+backward = lockstep paid unpaid match-paid
+
+-- Each Origin is a position, carrying an independent proof about its strict prefix.
+-- Retaining a Verified position excludes every intervening boundary event.
+
+abbrev pub tag : Event → ℕ
+tag ev-inspect = 0
+tag ev-reopen = 0
+tag ev-pickup = 0
+tag ev-deadline = 0
+tag ev-release-commit = 1
+tag ev-release-denied = 0
+tag ev-send = 2
+tag ev-send-with-duplicate = 2
+tag ev-lose-credit = 0
+tag ev-deliver-credit = 3
+tag ev-validation-denied = 0
+tag ev-same-body-replay = 0
+tag ev-bank-refuses = 0
+tag ev-bank-approves-and-stages = 4
+tag ev-bank-commit = 5
+tag ev-rollback = 0
+tag ev-lookup-authorized = 6
+tag ev-lookup-refused = 0
+tag ev-lookup-blocked = 0
+tag ev-send-query = 7
+tag ev-send-query-with-duplicate = 7
+tag ev-lose-query = 0
+tag ev-query-expired = 0
+tag ev-no-original-evidence = 0
+tag ev-read-original = 8
+tag ev-reject-unrelated = 0
+tag ev-lose-reply = 0
+tag ev-late-reject = 0
+tag ev-validate-reply = 9
+tag ev-save-rollback-and-discard = 0
+tag ev-save-commit = 10
+
+abbrev pub CanKeep : ℕ → Event → Type 0
+CanKeep n ev-reopen = ¬ (n ≡ 9)
+CanKeep n ev-save-commit = ¬ (n ≡ 9)
+CanKeep n ev-save-rollback-and-discard = ¬ (n ≡ 9)
+CanKeep n _ = true ≡ true
+
+pub data Origin (n : ℕ) (P : List Event → Type 0) : List Event → Type 0 where
+  born : {h : List Event} (e : Event) → tag e ≡ n → P h → Origin n P (e ∷ h)
+  kept : {h : List Event} (e : Event) → CanKeep n e → Origin n P h → Origin n P (e ∷ h)
+abbrev pub Issued : List Event → Type 0
+Issued = Origin 1 (λ h. true ≡ true)
+abbrev pub Sent : List Event → Type 0
+Sent = Origin 2 (λ h. (Issued h))
+abbrev pub Delivered : List Event → Type 0
+Delivered = Origin 3 (λ h. (Sent h))
+abbrev pub Staged : List Event → Type 0
+Staged = Origin 4 (λ h. (Delivered h))
+abbrev pub Committed : List Event → Type 0
+Committed = Origin 5 (λ h. (Staged h))
+abbrev pub Authorised : List Event → Type 0
+Authorised = Origin 6 (λ h. (Issued h))
+abbrev pub Transmitted : List Event → Type 0
+Transmitted = Origin 7 (λ h. (Authorised h))
+abbrev pub Snapshot : List Event → Type 0
+Snapshot = Origin 8 (λ h. (Committed h) × (Transmitted h))
+abbrev pub Verified : List Event → Type 0
+Verified = Origin 9 (λ h. (Snapshot h))
+abbrev pub Stored : List Event → Type 0
+Stored = Origin 10 (λ h. (Verified h))
+
+abbrev pub Lineage : List Event → State → Type 0
+Lineage h s = (s.0.0 ≡ 1 → Issued h) × (s.0.1 ≡ 1 → Sent h) × (s.2.3 ≡ 1 → Delivered h) × (s.0.3 ≡ 1 → Staged h) × (s.0.2 ≡ 1 → Committed h) × (s.0.4 ≡ 1 → Authorised h) × (s.0.5 ≡ 1 → Transmitted h) × (s.1.1 ≡ 1 → Snapshot h) × (s.0.6 ≡ 1 → Verified h) × (s.1.0 ≡ 1 → Stored h)
+
+pub startLineage : Lineage [] Init
+startLineage = (λ impossible. absurd omega, λ impossible. absurd omega, λ impossible. absurd omega, λ impossible. absurd omega, λ impossible. absurd omega, λ impossible. absurd omega, λ impossible. absurd omega, λ impossible. absurd omega, λ impossible. absurd omega, λ impossible. absurd omega)
+
+pub inherit : (p : ℕ) (h : List Event) (s : State) (e : Event) → Inv s → Allowed p s e → Lineage h s → Lineage (e ∷ h) (step s e)
+inherit p h s ev-inspect ia guard pr =
+    (λ z. kept ev-inspect refl (pr.0 z), λ z. kept ev-inspect refl (pr.1 z), λ z. kept ev-inspect refl (pr.2 z), λ z. kept ev-inspect refl (pr.3 z), λ z. kept ev-inspect refl (pr.4 z), λ z. kept ev-inspect refl (pr.5 z), λ z. kept ev-inspect refl (pr.6 z), λ z. kept ev-inspect refl (pr.7 z), λ z. kept ev-inspect refl (pr.8 z), λ z. kept ev-inspect refl (pr.9 z))
+inherit p h s ev-reopen ia guard pr =
+    (λ z. kept ev-reopen omega (pr.0 z), λ z. kept ev-reopen omega (pr.1 z), λ z. kept ev-reopen omega (pr.2 z), λ z. kept ev-reopen omega (pr.3 z), λ z. kept ev-reopen omega (pr.4 z), λ z. kept ev-reopen omega (pr.5 z), λ z. kept ev-reopen omega (pr.6 z), λ z. kept ev-reopen omega (pr.7 z), λ z. absurd omega, λ z. kept ev-reopen omega (pr.9 z))
+inherit p h s ev-pickup ia guard pr =
+    (λ z. kept ev-pickup refl (pr.0 z), λ z. kept ev-pickup refl (pr.1 z), λ z. kept ev-pickup refl (pr.2 z), λ z. kept ev-pickup refl (pr.3 z), λ z. kept ev-pickup refl (pr.4 z), λ z. kept ev-pickup refl (pr.5 z), λ z. kept ev-pickup refl (pr.6 z), λ z. kept ev-pickup refl (pr.7 z), λ z. kept ev-pickup refl (pr.8 z), λ z. kept ev-pickup refl (pr.9 z))
+inherit p h s ev-deadline ia guard pr =
+    (λ z. kept ev-deadline refl (pr.0 z), λ z. kept ev-deadline refl (pr.1 z), λ z. kept ev-deadline refl (pr.2 z), λ z. kept ev-deadline refl (pr.3 z), λ z. kept ev-deadline refl (pr.4 z), λ z. kept ev-deadline refl (pr.5 z), λ z. kept ev-deadline refl (pr.6 z), λ z. kept ev-deadline refl (pr.7 z), λ z. kept ev-deadline refl (pr.8 z), λ z. kept ev-deadline refl (pr.9 z))
+inherit p h s ev-release-commit ia guard pr =
+    (λ z. born ev-release-commit refl refl, λ z. kept ev-release-commit refl (pr.1 z), λ z. kept ev-release-commit refl (pr.2 z), λ z. kept ev-release-commit refl (pr.3 z), λ z. kept ev-release-commit refl (pr.4 z), λ z. kept ev-release-commit refl (pr.5 z), λ z. kept ev-release-commit refl (pr.6 z), λ z. kept ev-release-commit refl (pr.7 z), λ z. kept ev-release-commit refl (pr.8 z), λ z. kept ev-release-commit refl (pr.9 z))
+inherit p h s ev-release-denied ia guard pr =
+    (λ z. kept ev-release-denied refl (pr.0 z), λ z. kept ev-release-denied refl (pr.1 z), λ z. kept ev-release-denied refl (pr.2 z), λ z. kept ev-release-denied refl (pr.3 z), λ z. kept ev-release-denied refl (pr.4 z), λ z. kept ev-release-denied refl (pr.5 z), λ z. kept ev-release-denied refl (pr.6 z), λ z. kept ev-release-denied refl (pr.7 z), λ z. kept ev-release-denied refl (pr.8 z), λ z. kept ev-release-denied refl (pr.9 z))
+inherit p h s ev-send ia guard pr =
+    (λ z. kept ev-send refl (pr.0 z), λ z. born ev-send refl (pr.0 omega), λ z. kept ev-send refl (pr.2 z), λ z. kept ev-send refl (pr.3 z), λ z. kept ev-send refl (pr.4 z), λ z. kept ev-send refl (pr.5 z), λ z. kept ev-send refl (pr.6 z), λ z. kept ev-send refl (pr.7 z), λ z. kept ev-send refl (pr.8 z), λ z. kept ev-send refl (pr.9 z))
+inherit p h s ev-send-with-duplicate ia guard pr =
+    (λ z. kept ev-send-with-duplicate refl (pr.0 z), λ z. born ev-send-with-duplicate refl (pr.0 omega), λ z. kept ev-send-with-duplicate refl (pr.2 z), λ z. kept ev-send-with-duplicate refl (pr.3 z), λ z. kept ev-send-with-duplicate refl (pr.4 z), λ z. kept ev-send-with-duplicate refl (pr.5 z), λ z. kept ev-send-with-duplicate refl (pr.6 z), λ z. kept ev-send-with-duplicate refl (pr.7 z), λ z. kept ev-send-with-duplicate refl (pr.8 z), λ z. kept ev-send-with-duplicate refl (pr.9 z))
+inherit p h s ev-lose-credit ia guard pr =
+    (λ z. kept ev-lose-credit refl (pr.0 z), λ z. kept ev-lose-credit refl (pr.1 z), λ z. kept ev-lose-credit refl (pr.2 z), λ z. kept ev-lose-credit refl (pr.3 z), λ z. kept ev-lose-credit refl (pr.4 z), λ z. kept ev-lose-credit refl (pr.5 z), λ z. kept ev-lose-credit refl (pr.6 z), λ z. kept ev-lose-credit refl (pr.7 z), λ z. kept ev-lose-credit refl (pr.8 z), λ z. kept ev-lose-credit refl (pr.9 z))
+inherit p h s ev-deliver-credit ia guard pr =
+    (λ z. kept ev-deliver-credit refl (pr.0 z), λ z. kept ev-deliver-credit refl (pr.1 z), λ z. born ev-deliver-credit refl (pr.1 omega), λ z. kept ev-deliver-credit refl (pr.3 z), λ z. kept ev-deliver-credit refl (pr.4 z), λ z. kept ev-deliver-credit refl (pr.5 z), λ z. kept ev-deliver-credit refl (pr.6 z), λ z. kept ev-deliver-credit refl (pr.7 z), λ z. kept ev-deliver-credit refl (pr.8 z), λ z. kept ev-deliver-credit refl (pr.9 z))
+inherit p h s ev-validation-denied ia guard pr =
+    (λ z. kept ev-validation-denied refl (pr.0 z), λ z. kept ev-validation-denied refl (pr.1 z), λ z. absurd omega, λ z. kept ev-validation-denied refl (pr.3 z), λ z. kept ev-validation-denied refl (pr.4 z), λ z. kept ev-validation-denied refl (pr.5 z), λ z. kept ev-validation-denied refl (pr.6 z), λ z. kept ev-validation-denied refl (pr.7 z), λ z. kept ev-validation-denied refl (pr.8 z), λ z. kept ev-validation-denied refl (pr.9 z))
+inherit p h s ev-same-body-replay ia guard pr =
+    (λ z. kept ev-same-body-replay refl (pr.0 z), λ z. kept ev-same-body-replay refl (pr.1 z), λ z. absurd omega, λ z. kept ev-same-body-replay refl (pr.3 z), λ z. kept ev-same-body-replay refl (pr.4 z), λ z. kept ev-same-body-replay refl (pr.5 z), λ z. kept ev-same-body-replay refl (pr.6 z), λ z. kept ev-same-body-replay refl (pr.7 z), λ z. kept ev-same-body-replay refl (pr.8 z), λ z. kept ev-same-body-replay refl (pr.9 z))
+inherit p h s ev-bank-refuses ia guard pr =
+    (λ z. kept ev-bank-refuses refl (pr.0 z), λ z. kept ev-bank-refuses refl (pr.1 z), λ z. absurd omega, λ z. kept ev-bank-refuses refl (pr.3 z), λ z. kept ev-bank-refuses refl (pr.4 z), λ z. kept ev-bank-refuses refl (pr.5 z), λ z. kept ev-bank-refuses refl (pr.6 z), λ z. kept ev-bank-refuses refl (pr.7 z), λ z. kept ev-bank-refuses refl (pr.8 z), λ z. kept ev-bank-refuses refl (pr.9 z))
+inherit p h s ev-bank-approves-and-stages ia guard pr =
+    (λ z. kept ev-bank-approves-and-stages refl (pr.0 z), λ z. kept ev-bank-approves-and-stages refl (pr.1 z), λ z. absurd omega, λ z. born ev-bank-approves-and-stages refl (pr.2 omega), λ z. kept ev-bank-approves-and-stages refl (pr.4 z), λ z. kept ev-bank-approves-and-stages refl (pr.5 z), λ z. kept ev-bank-approves-and-stages refl (pr.6 z), λ z. kept ev-bank-approves-and-stages refl (pr.7 z), λ z. kept ev-bank-approves-and-stages refl (pr.8 z), λ z. kept ev-bank-approves-and-stages refl (pr.9 z))
+inherit p h s ev-bank-commit ia guard pr =
+    (λ z. kept ev-bank-commit refl (pr.0 z), λ z. kept ev-bank-commit refl (pr.1 z), λ z. kept ev-bank-commit refl (pr.2 z), λ z. absurd omega, λ z. born ev-bank-commit refl (pr.3 omega), λ z. kept ev-bank-commit refl (pr.5 z), λ z. kept ev-bank-commit refl (pr.6 z), λ z. kept ev-bank-commit refl (pr.7 z), λ z. kept ev-bank-commit refl (pr.8 z), λ z. kept ev-bank-commit refl (pr.9 z))
+inherit p h s ev-rollback ia guard pr =
+    (λ z. kept ev-rollback refl (pr.0 z), λ z. kept ev-rollback refl (pr.1 z), λ z. kept ev-rollback refl (pr.2 z), λ z. absurd omega, λ z. kept ev-rollback refl (pr.4 z), λ z. kept ev-rollback refl (pr.5 z), λ z. kept ev-rollback refl (pr.6 z), λ z. kept ev-rollback refl (pr.7 z), λ z. kept ev-rollback refl (pr.8 z), λ z. kept ev-rollback refl (pr.9 z))
+inherit p h s ev-lookup-authorized ia guard pr =
+    (λ z. kept ev-lookup-authorized refl (pr.0 z), λ z. kept ev-lookup-authorized refl (pr.1 z), λ z. kept ev-lookup-authorized refl (pr.2 z), λ z. kept ev-lookup-authorized refl (pr.3 z), λ z. kept ev-lookup-authorized refl (pr.4 z), λ z. born ev-lookup-authorized refl (pr.0 omega), λ z. kept ev-lookup-authorized refl (pr.6 z), λ z. kept ev-lookup-authorized refl (pr.7 z), λ z. kept ev-lookup-authorized refl (pr.8 z), λ z. kept ev-lookup-authorized refl (pr.9 z))
+inherit p h s ev-lookup-refused ia guard pr =
+    (λ z. kept ev-lookup-refused refl (pr.0 z), λ z. kept ev-lookup-refused refl (pr.1 z), λ z. kept ev-lookup-refused refl (pr.2 z), λ z. kept ev-lookup-refused refl (pr.3 z), λ z. kept ev-lookup-refused refl (pr.4 z), λ z. kept ev-lookup-refused refl (pr.5 z), λ z. kept ev-lookup-refused refl (pr.6 z), λ z. kept ev-lookup-refused refl (pr.7 z), λ z. kept ev-lookup-refused refl (pr.8 z), λ z. kept ev-lookup-refused refl (pr.9 z))
+inherit p h s ev-lookup-blocked ia guard pr =
+    (λ z. kept ev-lookup-blocked refl (pr.0 z), λ z. kept ev-lookup-blocked refl (pr.1 z), λ z. kept ev-lookup-blocked refl (pr.2 z), λ z. kept ev-lookup-blocked refl (pr.3 z), λ z. kept ev-lookup-blocked refl (pr.4 z), λ z. kept ev-lookup-blocked refl (pr.5 z), λ z. kept ev-lookup-blocked refl (pr.6 z), λ z. kept ev-lookup-blocked refl (pr.7 z), λ z. kept ev-lookup-blocked refl (pr.8 z), λ z. kept ev-lookup-blocked refl (pr.9 z))
+inherit p h s ev-send-query ia guard pr =
+    (λ z. kept ev-send-query refl (pr.0 z), λ z. kept ev-send-query refl (pr.1 z), λ z. kept ev-send-query refl (pr.2 z), λ z. kept ev-send-query refl (pr.3 z), λ z. kept ev-send-query refl (pr.4 z), λ z. kept ev-send-query refl (pr.5 z), λ z. born ev-send-query refl (pr.5 omega), λ z. kept ev-send-query refl (pr.7 z), λ z. kept ev-send-query refl (pr.8 z), λ z. kept ev-send-query refl (pr.9 z))
+inherit p h s ev-send-query-with-duplicate ia guard pr =
+    (λ z. kept ev-send-query-with-duplicate refl (pr.0 z), λ z. kept ev-send-query-with-duplicate refl (pr.1 z), λ z. kept ev-send-query-with-duplicate refl (pr.2 z), λ z. kept ev-send-query-with-duplicate refl (pr.3 z), λ z. kept ev-send-query-with-duplicate refl (pr.4 z), λ z. kept ev-send-query-with-duplicate refl (pr.5 z), λ z. born ev-send-query-with-duplicate refl (pr.5 omega), λ z. kept ev-send-query-with-duplicate refl (pr.7 z), λ z. kept ev-send-query-with-duplicate refl (pr.8 z), λ z. kept ev-send-query-with-duplicate refl (pr.9 z))
+inherit p h s ev-lose-query ia guard pr =
+    (λ z. kept ev-lose-query refl (pr.0 z), λ z. kept ev-lose-query refl (pr.1 z), λ z. kept ev-lose-query refl (pr.2 z), λ z. kept ev-lose-query refl (pr.3 z), λ z. kept ev-lose-query refl (pr.4 z), λ z. kept ev-lose-query refl (pr.5 z), λ z. kept ev-lose-query refl (pr.6 z), λ z. kept ev-lose-query refl (pr.7 z), λ z. kept ev-lose-query refl (pr.8 z), λ z. kept ev-lose-query refl (pr.9 z))
+inherit p h s ev-query-expired ia guard pr =
+    (λ z. kept ev-query-expired refl (pr.0 z), λ z. kept ev-query-expired refl (pr.1 z), λ z. kept ev-query-expired refl (pr.2 z), λ z. kept ev-query-expired refl (pr.3 z), λ z. kept ev-query-expired refl (pr.4 z), λ z. kept ev-query-expired refl (pr.5 z), λ z. kept ev-query-expired refl (pr.6 z), λ z. kept ev-query-expired refl (pr.7 z), λ z. kept ev-query-expired refl (pr.8 z), λ z. kept ev-query-expired refl (pr.9 z))
+inherit p h s ev-no-original-evidence ia guard pr =
+    (λ z. kept ev-no-original-evidence refl (pr.0 z), λ z. kept ev-no-original-evidence refl (pr.1 z), λ z. kept ev-no-original-evidence refl (pr.2 z), λ z. kept ev-no-original-evidence refl (pr.3 z), λ z. kept ev-no-original-evidence refl (pr.4 z), λ z. kept ev-no-original-evidence refl (pr.5 z), λ z. kept ev-no-original-evidence refl (pr.6 z), λ z. kept ev-no-original-evidence refl (pr.7 z), λ z. kept ev-no-original-evidence refl (pr.8 z), λ z. kept ev-no-original-evidence refl (pr.9 z))
+inherit p h s ev-read-original ia guard pr =
+    (λ z. kept ev-read-original refl (pr.0 z), λ z. kept ev-read-original refl (pr.1 z), λ z. kept ev-read-original refl (pr.2 z), λ z. kept ev-read-original refl (pr.3 z), λ z. kept ev-read-original refl (pr.4 z), λ z. kept ev-read-original refl (pr.5 z), λ z. kept ev-read-original refl (pr.6 z), λ z. born ev-read-original refl (pr.4 omega, pr.6 omega), λ z. kept ev-read-original refl (pr.8 z), λ z. kept ev-read-original refl (pr.9 z))
+inherit p h s ev-reject-unrelated ia guard pr =
+    (λ z. kept ev-reject-unrelated refl (pr.0 z), λ z. kept ev-reject-unrelated refl (pr.1 z), λ z. kept ev-reject-unrelated refl (pr.2 z), λ z. kept ev-reject-unrelated refl (pr.3 z), λ z. kept ev-reject-unrelated refl (pr.4 z), λ z. kept ev-reject-unrelated refl (pr.5 z), λ z. kept ev-reject-unrelated refl (pr.6 z), λ z. kept ev-reject-unrelated refl (pr.7 z), λ z. kept ev-reject-unrelated refl (pr.8 z), λ z. kept ev-reject-unrelated refl (pr.9 z))
+inherit p h s ev-lose-reply ia guard pr =
+    (λ z. kept ev-lose-reply refl (pr.0 z), λ z. kept ev-lose-reply refl (pr.1 z), λ z. kept ev-lose-reply refl (pr.2 z), λ z. kept ev-lose-reply refl (pr.3 z), λ z. kept ev-lose-reply refl (pr.4 z), λ z. kept ev-lose-reply refl (pr.5 z), λ z. kept ev-lose-reply refl (pr.6 z), λ z. absurd omega, λ z. kept ev-lose-reply refl (pr.8 z), λ z. kept ev-lose-reply refl (pr.9 z))
+inherit p h s ev-late-reject ia guard pr =
+    (λ z. kept ev-late-reject refl (pr.0 z), λ z. kept ev-late-reject refl (pr.1 z), λ z. kept ev-late-reject refl (pr.2 z), λ z. kept ev-late-reject refl (pr.3 z), λ z. kept ev-late-reject refl (pr.4 z), λ z. kept ev-late-reject refl (pr.5 z), λ z. kept ev-late-reject refl (pr.6 z), λ z. absurd omega, λ z. kept ev-late-reject refl (pr.8 z), λ z. kept ev-late-reject refl (pr.9 z))
+inherit p h s ev-validate-reply ia guard pr =
+    (λ z. kept ev-validate-reply refl (pr.0 z), λ z. kept ev-validate-reply refl (pr.1 z), λ z. kept ev-validate-reply refl (pr.2 z), λ z. kept ev-validate-reply refl (pr.3 z), λ z. kept ev-validate-reply refl (pr.4 z), λ z. kept ev-validate-reply refl (pr.5 z), λ z. kept ev-validate-reply refl (pr.6 z), λ z. absurd omega, λ z. born ev-validate-reply refl (pr.7 omega), λ z. kept ev-validate-reply refl (pr.9 z))
+inherit p h s ev-save-rollback-and-discard ia guard pr =
+    (λ z. kept ev-save-rollback-and-discard omega (pr.0 z), λ z. kept ev-save-rollback-and-discard omega (pr.1 z), λ z. kept ev-save-rollback-and-discard omega (pr.2 z), λ z. kept ev-save-rollback-and-discard omega (pr.3 z), λ z. kept ev-save-rollback-and-discard omega (pr.4 z), λ z. kept ev-save-rollback-and-discard omega (pr.5 z), λ z. kept ev-save-rollback-and-discard omega (pr.6 z), λ z. kept ev-save-rollback-and-discard omega (pr.7 z), λ z. absurd omega, λ z. kept ev-save-rollback-and-discard omega (pr.9 z))
+inherit p h s ev-save-commit ia guard pr =
+    (λ z. kept ev-save-commit omega (pr.0 z), λ z. kept ev-save-commit omega (pr.1 z), λ z. kept ev-save-commit omega (pr.2 z), λ z. kept ev-save-commit omega (pr.3 z), λ z. kept ev-save-commit omega (pr.4 z), λ z. kept ev-save-commit omega (pr.5 z), λ z. kept ev-save-commit omega (pr.6 z), λ z. kept ev-save-commit omega (pr.7 z), λ z. absurd omega, λ z. born ev-save-commit refl (pr.8 omega))
+
+pub provenance : (p : ℕ) {h : List Event} {s : State} → Run p h s → Lineage h s
+provenance p base = startLineage
+provenance p (more e r g) = inherit p _ _ e (invariant p r) g (provenance p r)
+
+pub closure : (p : ℕ) {h : List Event} {s : State} → Run p h s → s.1.0 ≡ 1 → Stored h
+closure p r = (provenance p r).9
+
+pub fullHistory : (p : ℕ) {h : List Event} {s : State} → Run p h s →
+  Inv s × (observed s ≡ ledger h) × Audit p h s × Lineage h s
+fullHistory p r = (invariant p r, balance p r, audit p r, provenance p r)
+
+-- Independent fold of the packet budget, including final discard on save.
+abbrev pub Budget : Type 0
+Budget = ℕ × ℕ
+abbrev pub queues : State → Budget
+queues s = (s.1.5, s.2.0)
+abbrev pub charge : Budget → Event → Budget
+charge b ev-send = (b.0 + 1, b.1)
+charge b ev-send-with-duplicate = (b.0 + 2, b.1)
+charge b ev-lose-credit = (b.0 - 1, b.1)
+charge b ev-deliver-credit = (b.0 - 1, b.1)
+charge b ev-send-query = (b.0, b.1 + 1)
+charge b ev-send-query-with-duplicate = (b.0, b.1 + 2)
+charge b ev-lose-query = (b.0, b.1 - 1)
+charge b ev-query-expired = (b.0, b.1 - 1)
+charge b ev-no-original-evidence = (b.0, b.1 - 1)
+charge b ev-read-original = (b.0, b.1 - 1)
+charge b ev-save-commit = (b.0, 0)
+charge b _ = b
+abbrev pub supply : List Event → Budget
+supply [] = (0,0)
+supply (e ∷ h) = charge (supply h) e
+pub traffic : (p : ℕ) (s : State) (e : Event) → Inv s → Allowed p s e →
+              queues (step s e) ≡ charge (queues s) e
+traffic p s ev-inspect ia g = grind_qf
+traffic p s ev-reopen ia g = grind_qf
+traffic p s ev-pickup ia g = grind_qf
+traffic p s ev-deadline ia g = grind_qf
+traffic p s ev-release-commit ia g = grind_qf
+traffic p s ev-release-denied ia g = grind_qf
+traffic p s ev-send ia g = grind_qf
+traffic p s ev-send-with-duplicate ia g = grind_qf
+traffic p s ev-lose-credit ia g = grind_qf
+traffic p s ev-deliver-credit ia g = grind_qf
+traffic p s ev-validation-denied ia g = grind_qf
+traffic p s ev-same-body-replay ia g = grind_qf
+traffic p s ev-bank-refuses ia g = grind_qf
+traffic p s ev-bank-approves-and-stages ia g = grind_qf
+traffic p s ev-bank-commit ia g = grind_qf
+traffic p s ev-rollback ia g = grind_qf
+traffic p s ev-lookup-authorized ia g = grind_qf
+traffic p s ev-lookup-refused ia g = grind_qf
+traffic p s ev-lookup-blocked ia g = grind_qf
+traffic p s ev-send-query ia g = grind_qf
+traffic p s ev-send-query-with-duplicate ia g = grind_qf
+traffic p s ev-lose-query ia g = grind_qf
+traffic p s ev-query-expired ia g = grind_qf
+traffic p s ev-no-original-evidence ia g = grind_qf
+traffic p s ev-read-original ia g = grind_qf
+traffic p s ev-reject-unrelated ia g = grind_qf
+traffic p s ev-lose-reply ia g = grind_qf
+traffic p s ev-late-reject ia g = grind_qf
+traffic p s ev-validate-reply ia g = grind_qf
+traffic p s ev-save-rollback-and-discard ia g = grind_qf
+traffic p s ev-save-commit ia g = grind_qf
+
+pub exactBudget : (p : ℕ) {h : List Event} {s : State} → Run p h s → queues s ≡ supply h
+exactBudget p base = refl
+exactBudget p (more e r g) = rw (traffic p _ e (invariant p r) g, exactBudget p r) refl
+
+abbrev pub Step : State → Event → State → Effects → ℕ → Type 0
+Step s e t out seen = (t ≡ step s e) × (out ≡ effects e) × (seen ≡ t.1.3)
+pub existsStep : (p : ℕ) (s : State) (e : Event) → Allowed p s e →
+    (t : State) × (out : Effects) × (seen : ℕ) × Step s e t out seen
+existsStep p s e g = (step s e, effects e, (step s e).1.3, (refl, refl, refl))
+
+pub lifted : (p : ℕ) (s : State) (e : Event) (t : State) (out : Effects) (seen : ℕ) →
+    Inv s → Allowed p s e → Step s e t out seen →
+    Inv t × EffectLaw s e t × (seen ≡ 276 + 134 * t.1.0) × (out ≡ effects e)
+lifted p s e t out seen ia g link =
+  (rw link.0 (preserve p s e ia g), rw link.0 (effectsOk p s e ia g),
+   rw (link.2, link.0) (preserve p s e ia g).9, link.1)
+
+pub allPrefixes : (p : ℕ) {h : List Event} {s : State} → Run p h s →
+  Inv s × (observed s ≡ ledger h) × Audit p h s × Lineage h s × (queues s ≡ supply h)
+allPrefixes p r = (invariant p r, balance p r, audit p r, provenance p r, exactBudget p r)

@@ -31,3 +31,9 @@ Admitted answers A / B / A2 · 41 / 40 / 41. Expected refusal `validate_reply-re
 An absent record does not show that no later posting can occur. The control emits an extra command on the absent branch.
 
 Admitted answers A / B / A2 · 84 / 83 / 84. Expected refusal `read_status-returns-clause-command`.
+
+## [R4](models/R4) · Require durable storage throughout a finite history
+
+The history model connects the component results. The control confuses a checked reply with a stored one. The contract concerns a single modeled case.
+
+Admitted answers A / B / A2 · 113 / 112 / 113. Expected refusal `receive-returns-clause-durable`.
