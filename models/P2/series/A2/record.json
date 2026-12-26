@@ -1,0 +1,124 @@
+{
+  "library": "radik_p2",
+  "phase": "A2",
+  "steps": [
+    {
+      "argv_sha256": "b08a83a61389856b4e1a1d2c52d26d3e614a9c6764d761fc95f8d076642e97b1",
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "step": "contracts"
+    },
+    {
+      "argv_sha256": "b0f0fe47dc45c3dbcf446795cea403e90a76c1b4ee05f60920444fb97796ac60",
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "step": "theorem"
+    },
+    {
+      "argv_sha256": "39a3d720f4af5b93487b0cd4c1ea7fa74bee06508aa22962e1cf9f8bdfe5f4db",
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "step": "typing"
+    }
+  ],
+  "target": {
+    "BUILD.bazel": [
+      86,
+      "3acf1dc914d0d574ac251ed22302dfaef24d5763f68732fdc2b20d96315ced66"
+    ],
+    "proofs/Lib.antt": [
+      1229,
+      "458a20f0781aadd0a563464dbcd3df4219cff2a145b29a075df7e0179f43bc01"
+    ],
+    "specs/Lib.antt": [
+      2363,
+      "d1efb4cbba7d4678bbc7dbfacb1318267ca4f92cb598260cd17eb22b65800d89"
+    ],
+    "src/lib.rt": [
+      1786,
+      "83520d9cd8cce18fa9265ae91ab792b9b8730488bb268c13cd5e2502b7d0ccca"
+    ]
+  },
+  "theorem_cache": {
+    "Rattle-core-contracts-'-'.oantt": [
+      56883,
+      "1f073848dcf38033fd4679218438ca24799b3ee3d3af34e150d41a68444be055"
+    ],
+    "Rattle-core-mir-'-'.oantt": [
+      4974,
+      "c98eb1447b15f7235b71fa2d52ecfa3172e3500e9f89dc11f6ebe8ba9bf9940c"
+    ],
+    "Rattle-radik_p2-crate-answers.oantt": [
+      44597,
+      "f0728510dd68ecba6191a6917910b6eba06fe1c03ffc911236369debd12518fb"
+    ],
+    "Rattle-radik_p2-crate-closures.oantt": [
+      1970,
+      "422986fa0b49c2d5545fb92dda46bc74df04faf9b1b188b0cd9c3c37904f92cd"
+    ],
+    "Rattle-radik_p2-crate-code.oantt": [
+      12361,
+      "08e593d51386facd887445857381a4b7fe40c8894d03d1df3d6f3110cf493dfc"
+    ],
+    "Rattle-radik_p2-crate-contracts.oantt": [
+      2166,
+      "53945578ad7ef6f9b49291616ceb581c3522e5557bcd5b273eb6237ebb0303c4"
+    ],
+    "Rattle-radik_p2-crate-gathered.oantt": [
+      126966,
+      "5a5edda5a63d878a8b9f75c04db14e0e6e7c97e5d9323053dd9a819dc4870397"
+    ],
+    "Rattle-radik_p2-crate-given.oantt": [
+      3892,
+      "8ebe19de1bfb52b0715483d6cd4f4dae6088603e2808579da86434383dc65388"
+    ],
+    "Rattle-radik_p2-crate-goals.oantt": [
+      17821,
+      "49e595aacd3535ed6a8b1d5e6215b66362dcebb82fbcad314027a1490c7518e0"
+    ],
+    "Rattle-radik_p2-crate-headers.oantt": [
+      9696,
+      "f4c5977a146bf684ee571edabe57962174dd37758535428c95acfdaefafde8f4"
+    ],
+    "Rattle-radik_p2-crate-invariants.oantt": [
+      1148,
+      "f44f21a4ae33b76d21e084fded19a52026a1f65d5d09a8a1ab55b24b0091e223"
+    ],
+    "Rattle-radik_p2-crate-link-claims.oantt": [
+      1700,
+      "4f1d9a22cfa5cddd3de6bc875b3085ba587c98471a5a939b7bb35ef8bc8d7deb"
+    ],
+    "Rattle-radik_p2-crate-link-starts.oantt": [
+      1700,
+      "8f58ffa01b429eab4f937b4c6cf0c72f43585bbac35e8bef7a5894c2c0fe591d"
+    ],
+    "Rattle-radik_p2-crate-link.oantt": [
+      67119,
+      "18af23e907aa615d1bf68074dda9d0c1751206b5184d5c1fceb0b6e281023a14"
+    ],
+    "Rattle-radik_p2-crate-needs.oantt": [
+      260041,
+      "136278759412a7833a94ca7c11b30240fcfbbf0ced9817b8b7f9b28a12fe2593"
+    ],
+    "Rattle-radik_p2-crate-private.oantt": [
+      1968,
+      "724fa253a865939dc57dab6ee25ea1e88d4d4e9339b8151acb83163305edf4d7"
+    ],
+    "Rattle-radik_p2-crate-proofs.oantt": [
+      21579,
+      "a2d04d5495ddb4f8445cd804b6bf76dd717be73bd274a36afd2de18155ec23fc"
+    ],
+    "Rattle-radik_p2-crate-src.oantt": [
+      12209,
+      "9d5346ce7678e83d3b5667a09fb2b2d72255dd0605311be44011a5b9af3106b9"
+    ],
+    "Rattle-radik_p2-crate-theorems.oantt": [
+      69740,
+      "6a2e8bbac573ca1b91c23211be9bd2a71ec7cea7ff751857bb4bbd7abfadb92b"
+    ],
+    "Rattle-radik_p2-descriptions-checks.oantt": [
+      43021,
+      "007b79dc2f00698541d40cd5cc288447c1394c62424254ecf72cb2db1c2aa2e7"
+    ]
+  }
+}

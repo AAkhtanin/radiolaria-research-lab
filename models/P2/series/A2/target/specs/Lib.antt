@@ -1,0 +1,62 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌*◌, ◌<◌, ◌≤◌
+from native.Bool use eqb
+from std.Bool use Bool, cond, false, true, ◌&&◌
+from std.Path use ◌≡◌
+
+abbrev pub Buyer : Type 0
+Buyer = ℕ × ℕ × ℕ × ℕ × ℕ
+
+abbrev pub Outside : Type 0
+Outside = ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ
+
+abbrev pub Frame : Type 0
+Frame = Buyer × Outside × ℕ × Bool × Bool × Bool
+
+abbrev pub World : Type 0
+World = Frame × Bool × Bool × (ℕ × Bool)
+
+abbrev pub cool : World → World
+cool s = (s.0, true, false, (s.3.0, false))
+
+abbrev pub can_release : World → Bool
+can_release s = cond s.1 false (eqb s.0.0.2 0 && eqb s.0.2 0)
+
+-- The conditions are on input data alone. This is a necessary invariant,
+-- deliberately weaker than reachability. No transition appears in it.
+abbrev pub Accounting : Buyer → Outside → Type 0
+Accounting b x =
+    (0 < b.0) × (b.2 ≤ 3) × (b.4 ≡ cond (eqb b.2 0) 0 1) ×
+    (x.1 ≤ x.0) × (x.0 ≤ b.4) × (x.2 ≡ 276 + 134 * x.1) ×
+    (x.1 ≡ 0 → x.6 ≡ 0) × (x.1 ≡ 1 → 0 < x.6) ×
+    (b.2 < 3 → (b.1 ≡ 0) × (b.3 ≡ 276)) ×
+    (b.2 ≡ 3 → (x.1 ≡ 1) × (b.1 ≡ x.6) × (b.3 ≡ 410))
+
+abbrev pub Transport : Frame → ℕ → Type 0
+Transport f t =
+    (f.1.3 ≤ 2 * f.1.0) × (0 < f.1.4 → f.1.0 ≡ 1) ×
+    (f.1.4 ≡ 2 → f.1.1 ≡ 0) × (0 < f.1.5 → f.0.2 ≡ 2) ×
+    (t ≡ 8 → f.1.1 ≡ 1) × (t ≡ 9 → f.1.1 ≡ 1) ×
+    (t ≡ 10 → f.1.1 ≡ 1) × (t ≡ 11 → f.1.1 ≡ 1) ×
+    (f.3 ≡ true → f.4 ≡ false)
+
+abbrev pub Channel : Frame → ℕ → Type 0
+Channel f t =
+    Transport f t × (f.2 ≤ 2) × (f.1.3 ≤ 2) × (f.1.4 ≤ 2) × (f.1.5 ≤ 2) × (t ≤ 11) ×
+    (f.0.2 < 2 → t ≡ 0) × (f.0.2 ≡ 2 → (0 < t) × (t ≡ 3 → ⊥)) ×
+    (f.0.2 ≡ 3 → t ≡ 3) × (t ≡ 2 → f.1.1 ≡ 1) ×
+    (f.4 ≡ false → f.1.5 ≤ 1) × (f.5 ≡ true → 2 ≤ f.0.2)
+
+abbrev pub When : Bool → Type 0 → Type 0
+When true p = p
+When false _ = true ≡ true
+
+abbrev pub WhileHot : Bool → Type 0 → Type 0
+WhileHot false p = p
+WhileHot true _ = true ≡ true
+
+abbrev pub Valid : World → Type 0
+Valid s =
+    Accounting s.0.0 s.0.1 × Channel s.0 s.3.0 ×
+    WhileHot s.1 (s.0.0.2 < 2) ×
+    When s.2 ((s.1 ≡ false) × (s.0.0.2 ≡ 1) × (s.0.1.0 ≡ 0)) ×
+    When s.3.1 ((0 < s.3.0) × (s.3.0 ≤ 2))

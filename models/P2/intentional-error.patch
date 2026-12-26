@@ -1,0 +1,9 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -39,5 +39,5 @@
+     ensures preserved { specs.Valid s → specs.Valid result.0 }
+ {
+     let interrupted = (s.3.0, false);
+-    ((s.0, true, false, interrupted), 0, false, s.0.0.1)
++    ((s.0, true, false, interrupted), 1, false, s.0.0.1)
+ }

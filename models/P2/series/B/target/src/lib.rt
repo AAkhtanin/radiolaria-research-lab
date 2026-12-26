@@ -1,0 +1,43 @@
+#![targets("x86_64-linux")]
+// R3.1. A pure transition on a research product state, not a customer API.
+// op, saved receipt (0 = absent), case, seen, issued
+pub type Buyer = (u64, u64, u8, u16, u8);
+// out, posts, posted, in_flight, tx, copies, committed original (0 = absent)
+pub type Outside = (u8, u8, u16, u8, u8, u8, u64);
+// buyer, outside, phase, ordinal, duplicate_q, after
+pub type Frame = (Buyer, Outside, u8, bool, bool, bool);
+// Tag 1: hand/cut, tag 2: checked/crashed. Only the first of each pair is live.
+pub type Channel = (u8, bool);
+// frame, cold, hand (credit packet), query channel
+pub type World = (Frame, bool, bool, Channel);
+// state, command (0 none, 1 send, 2 query), new release grant, displayed receipt
+pub type Step = (World, u8, bool, u64);
+
+#[total]
+pub fn inspect(s: World) -> Step
+    ensures identity { result.0 ≡ s }
+    ensures silent { result.1 ≡ 0 }
+    ensures grant { result.2 ≡ false }
+    ensures display { result.3 ≡ s.0.0.1 }
+    ensures authority { specs.can_release result.0 ≡ specs.can_release s }
+    ensures preserved { specs.Valid s → specs.Valid result.0 }
+{
+    (s, 0, false, s.0.0.1)
+}
+
+#[total]
+pub fn reopen(s: World) -> Step
+    ensures frame { result.0.0 ≡ s.0 }
+    ensures session { result.0 ≡ specs.cool s }
+    ensures silent { result.1 ≡ 0 }
+    ensures grant { result.2 ≡ false }
+    ensures display { result.3 ≡ s.0.0.1 }
+    ensures closed { specs.can_release result.0 ≡ false }
+    ensures spent { result.0.0.0.4 ≡ s.0.0.4 }
+    ensures physical { result.0.0.1.0 ≡ s.0.1.0 }
+    ensures effects { result.0.0.1.1 ≡ s.0.1.1 }
+    ensures preserved { specs.Valid s → specs.Valid result.0 }
+{
+    let interrupted = (s.3.0, false);
+    ((s.0, true, false, interrupted), 1, false, s.0.0.1)
+}

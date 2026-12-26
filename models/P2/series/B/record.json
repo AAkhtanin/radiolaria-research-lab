@@ -1,0 +1,118 @@
+{
+  "library": "radik_p2",
+  "phase": "B",
+  "steps": [
+    {
+      "argv_sha256": "b3b172f748765dd5be5ec58d9bbdc748d895c15c97c923f87178717e217517f7",
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "step": "contracts"
+    },
+    {
+      "argv_sha256": "1c2c16b1faedbe435f5bf552823a414b1e744c7ebc572204f7dd49d4c71844fd",
+      "exit": 1,
+      "log": "27f0c0a3fd6aa4b8928e368f36ab0b2d5febc93c1866688a1c396d01ed303e1a",
+      "step": "theorem"
+    }
+  ],
+  "target": {
+    "BUILD.bazel": [
+      86,
+      "3acf1dc914d0d574ac251ed22302dfaef24d5763f68732fdc2b20d96315ced66"
+    ],
+    "proofs/Lib.antt": [
+      1229,
+      "458a20f0781aadd0a563464dbcd3df4219cff2a145b29a075df7e0179f43bc01"
+    ],
+    "specs/Lib.antt": [
+      2363,
+      "d1efb4cbba7d4678bbc7dbfacb1318267ca4f92cb598260cd17eb22b65800d89"
+    ],
+    "src/lib.rt": [
+      1786,
+      "db53bc3b87e6f40bc6aa7f6b4beaf7f2f74a43b9672876d604a6f0dc228b9c29"
+    ]
+  },
+  "theorem_cache": {
+    "Rattle-core-contracts-'-'.oantt": [
+      56883,
+      "1f073848dcf38033fd4679218438ca24799b3ee3d3af34e150d41a68444be055"
+    ],
+    "Rattle-core-mir-'-'.oantt": [
+      4974,
+      "c98eb1447b15f7235b71fa2d52ecfa3172e3500e9f89dc11f6ebe8ba9bf9940c"
+    ],
+    "Rattle-radik_p2-crate-answers.oantt": [
+      44597,
+      "1cb342784ca6d0071731a645bc34dabb1cce7cf3d5f6a7cb6ecc2b1cd20cfa32"
+    ],
+    "Rattle-radik_p2-crate-closures.oantt": [
+      1970,
+      "422986fa0b49c2d5545fb92dda46bc74df04faf9b1b188b0cd9c3c37904f92cd"
+    ],
+    "Rattle-radik_p2-crate-code.oantt": [
+      12361,
+      "08e593d51386facd887445857381a4b7fe40c8894d03d1df3d6f3110cf493dfc"
+    ],
+    "Rattle-radik_p2-crate-contracts.oantt": [
+      2166,
+      "53945578ad7ef6f9b49291616ceb581c3522e5557bcd5b273eb6237ebb0303c4"
+    ],
+    "Rattle-radik_p2-crate-gathered.oantt": [
+      73392,
+      "c860e69b1227ef1796ff0020f7718fd1d23bc5a8e1eb1e0bdd5bb58303ca405a"
+    ],
+    "Rattle-radik_p2-crate-given.oantt": [
+      3892,
+      "8ebe19de1bfb52b0715483d6cd4f4dae6088603e2808579da86434383dc65388"
+    ],
+    "Rattle-radik_p2-crate-goals.oantt": [
+      17821,
+      "49e595aacd3535ed6a8b1d5e6215b66362dcebb82fbcad314027a1490c7518e0"
+    ],
+    "Rattle-radik_p2-crate-headers.oantt": [
+      9696,
+      "f4c5977a146bf684ee571edabe57962174dd37758535428c95acfdaefafde8f4"
+    ],
+    "Rattle-radik_p2-crate-invariants.oantt": [
+      1148,
+      "f44f21a4ae33b76d21e084fded19a52026a1f65d5d09a8a1ab55b24b0091e223"
+    ],
+    "Rattle-radik_p2-crate-link-claims.oantt": [
+      1700,
+      "4f1d9a22cfa5cddd3de6bc875b3085ba587c98471a5a939b7bb35ef8bc8d7deb"
+    ],
+    "Rattle-radik_p2-crate-link-starts.oantt": [
+      1700,
+      "8f58ffa01b429eab4f937b4c6cf0c72f43585bbac35e8bef7a5894c2c0fe591d"
+    ],
+    "Rattle-radik_p2-crate-link.oantt": [
+      33720,
+      "85d8b949ff6246570e5d8978498e2d678864255a4986e63638c7a0b37294ba52"
+    ],
+    "Rattle-radik_p2-crate-needs.oantt": [
+      260062,
+      "dc8fc172a05203bf0c723b8c5eef06fcb61b1fa6cb91e85cdaf58eccdebd147e"
+    ],
+    "Rattle-radik_p2-crate-private.oantt": [
+      1968,
+      "724fa253a865939dc57dab6ee25ea1e88d4d4e9339b8151acb83163305edf4d7"
+    ],
+    "Rattle-radik_p2-crate-proofs.oantt": [
+      21457,
+      "280bcf407c0adf1386c0efa6c92c7a054d9693d8f021165984abbc5d9ff394a0"
+    ],
+    "Rattle-radik_p2-crate-src.oantt": [
+      12209,
+      "29d3b5e5fc260213440d272ade8ce192d8704f2d24b6673687a9960d62f9e6c2"
+    ],
+    "Rattle-radik_p2-crate-theorems.oantt": [
+      59690,
+      "0ab42f0377e0cff9bf45cf6ca8cec132c9b8b4c7c47b31ec2c0917cc937a16fc"
+    ],
+    "Rattle-radik_p2-descriptions-checks.oantt": [
+      43021,
+      "007b79dc2f00698541d40cd5cc288447c1394c62424254ecf72cb2db1c2aa2e7"
+    ]
+  }
+}

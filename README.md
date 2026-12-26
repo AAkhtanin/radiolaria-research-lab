@@ -1,0 +1,15 @@
+# Radiolaria Research Lab
+
+This publication records earlier Radik research with Rattle and AnTT. Commit dates describe publication. The experiments concern research models. No released application is changed.
+
+Use Python 3.11+ in a clean checkout to run `python3 -ISB verify.py`. This checks stored compiler evidence offline. A fresh compiler run requires additional local artifacts.
+
+The series use a reference model (A), one intentional change (B) and a restoration (A2). Each B must fail at the specified condition. P2 fails in the proof layer despite all 13 answer exports being admitted.
+
+See the [project license](LICENSE), the [Rattle notice](upstream/NOTICE) and its [license](upstream/LICENSE). Compiler objects are stored as lossless Base64 text.
+
+## [P2](models/P2) · Reopen a case without emitting another command
+
+Reopening must preserve the recorded facts. Changing one byte leaves every answer admitted. The proof of silence detects the extra command.
+
+Admitted answers A / B / A2 · 13 / 13 / 13. Expected refusal `reopen-returns-clause-silent`.
