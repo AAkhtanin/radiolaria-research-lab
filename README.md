@@ -1,57 +1,43 @@
 # Radiolaria Research Lab
 
-This publication records earlier Radik research with Rattle and AnTT. Commit dates describe publication. The experiments concern research models. No released application is changed.
+Two cases reach the same desk. One report says “checked”, the other “saved”. Exactly one case should close. Swap the two reports and the total still looks right, but the wrong case closes.
 
-Use Python 3.11+ in a clean checkout to run `python3 -ISB verify.py`. This checks stored compiler evidence offline. A fresh compiler run requires additional local artifacts.
+Start with [the two functions](examples/case/minimal/src/lib.rt), [the one-line change](examples/case/intentional-error.patch) and [the compiler response](examples/case/evidence/B-theorem.stderr). The aggregate still passes. Attribution fails. In a [second example](examples/attempt/target/src/lib.rt) a retained reply survives two rollbacks. Which attempt justifies the eventual write?
 
-The series use a reference model (A), one intentional change (B) and a restoration (A2). Each B must fail at the specified condition. P2 fails in the proof layer despite all 13 answer exports being admitted.
+This is the public evidence collection for the Radik experiments with Rattle and AnTT. The overview and the Green M2.24 comparison are preserved on [GitHub](https://github.com/AAkhtanin/radiolaria-radik/tree/b3476081ebdd37f828d91932563bd4bae4796095/docs/public/rattle-r6) and [GitLab](https://gitlab.com/radiolaria/radik/-/tree/2ac2fb7f9ba6f90efd6a72d921db515f60f1ddd2/docs/public/rattle-r6).
 
-See the [project license](LICENSE), the [Rattle notice](upstream/NOTICE) and its [license](upstream/LICENSE). Compiler objects are stored as lossless Base64 text.
+[Publication record and individual commits](MILESTONE.md) · [Contribution guide](CONTRIBUTING.md)
 
-## [P2](models/P2) · Reopen a case without emitting another command
+## Check a clean copy offline
 
-Reopening must preserve the recorded facts. Changing one byte leaves every answer admitted. The proof of silence detects the extra command.
+Use Python 3.11 or later from the root of a fresh checkout. No package installation or network connection is required.
 
-Admitted answers A / B / A2 · 13 / 13 / 13. Expected refusal `reopen-returns-clause-silent`.
+~~~sh
+python3 -ISB verify.py
+python3 -ISB check_controls.py
+~~~
 
-## [P1](models/P1) · Keep posting authority unique across replays
+The first command checks the inventory, reads compiler evidence and runs five finite checks. The second changes copies in a temporary directory and checks six expected rejections and recoveries. See [Reproduction](REPRODUCE.md) for a fresh compiler run and its prerequisites.
 
-A rollback permits a later attempt. A completed posting must not grant renewed authority for the same case. The finite bridge also checks 7,926 transitions.
+## Reading the results
 
-Admitted answers A / B / A2 · 75 / 74 / 75. Expected refusal `same_body_replay-returns-clause-capacity`.
+A is the reference model. B changes one line deliberately. A2 restores A. Each A and A2 passed. Each B was refused at the specified condition. The three numbers count admitted **answer** exports. The proof layer matters separately.
 
-## [P3](models/P3) · Bind the accepted reply to its request
+| Source | Property tested | A → B → A2 | Refusal in B |
+|---|---|---|---|
+| [Case](examples/case) | Each report goes to its own case | 8 → 7 → 8 | [attribution](examples/case/evidence/B-theorem.stderr) |
+| [Attempt](examples/attempt) | The saved result names the committing attempt | 9 → 8 → 9 | [origin](examples/attempt/evidence/B-theorem.stderr) |
+| [P1](models/P1) | A completed posting cannot be authorized again in the same case | 75 → 74 → 75 | [capacity](models/P1/series/B/theorem.stderr) |
+| [P2](models/P2) | Reopening emits no new command | 13 → 13 → 13 | [silent, in proofs](models/P2/series/B/theorem.stderr) |
+| [P3](models/P3) | An accepted reply belongs to the request | 41 → 40 → 41 | [binding](models/P3/series/B/theorem.stderr) |
+| [P4](models/P4) | An absent status record grants no mandate to act | 84 → 83 → 84 | [command](models/P4/series/B/theorem.stderr) |
+| [R4](models/R4) | Closure follows durable storage over a finite history | 113 → 112 → 113 | [durable](models/R4/series/B/theorem.stderr) |
+| [R5](models/R5) | Composing two cases preserves report attribution | 132 → 131 → 132 | [attribution](models/R5/series/B/theorem.stderr) |
 
-The first check protects the slot for a reply to the correct request. The controls distinguish admission of the wrong reply from a durable write.
+The [joint calculation](models/R5/joint/verify.py) reproduces 414 selected pairs with the same aggregate and both assignments wrong after a swap. This is a count of constructed inputs. It cannot estimate how often such events occur in operation.
 
-Admitted answers A / B / A2 · 41 / 40 / 41. Expected refusal `validate_reply-returns-clause-binding`.
+## Scope
 
-## [P4](models/P4) · Keep a status read free of new commands
+These contracts concern research models with specified inputs and transitions. R4 uses induction on finite histories in the model. R5 studies two modeled cases. The exercises do not establish correctness of the entire Green application, its deployment, network or database. B is an experimental change. This repository contains no change to the released application.
 
-An absent record does not show that no later posting can occur. The control emits an extra command on the absent branch.
-
-Admitted answers A / B / A2 · 84 / 83 / 84. Expected refusal `read_status-returns-clause-command`.
-
-## [R4](models/R4) · Require durable storage throughout a finite history
-
-The history model connects the component results. The control confuses a checked reply with a stored one. The contract concerns a single modeled case.
-
-Admitted answers A / B / A2 · 113 / 112 / 113. Expected refusal `receive-returns-clause-durable`.
-
-## [R5](models/R5) · Preserve attribution when composing two cases
-
-Swapping two valid reports preserves the aggregate yet closes the wrong case. The independent finite calculation finds 414 selected pairs with both assignments wrong.
-
-Admitted answers A / B / A2 · 132 / 131 / 132. Expected refusal `assign-returns-clause-attribution`.
-
-## [case](examples/case) · Reduce report attribution to two functions
-
-This reduction isolates caller attribution. The totals stay unchanged when the reports switch places. The model assumes valid input reports.
-
-Admitted answers A / B / A2 · 8 / 7 / 8. Expected refusal `assign-returns-clause-attribution`.
-
-## [attempt](examples/attempt) · Identify the committing attempt after two rollbacks
-
-One retained reply survives two rollbacks. The control picks an earlier attempt as the witness for the later write. This is a model of the sequence.
-
-Admitted answers A / B / A2 · 9 / 8 / 9. Expected refusal `replay-returns-clause-origin`.
+This is independent Radiolaria research. No endorsement by Anthropic is implied. The [project license](LICENSE) accompanies the Radik material. See the upstream Rattle [license](upstream/LICENSE) and [notice](upstream/NOTICE) for attribution. No compiler, runtime image or dependency checkout is included.
