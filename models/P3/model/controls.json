@@ -1,0 +1,11264 @@
+{
+ "A": {
+  "additional": {
+   "bad_local_states": 5,
+   "forged_wrong_query_saved": false,
+   "indistinguishable_copy_of_real_H_saved": true,
+   "late_refusals": 2,
+   "retries_after_loss": 2
+  },
+  "cases": {
+   "bad_origin": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": false,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "change_case": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "change_revision": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "check_then_at_U": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": 100,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 99,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "held_reject_preserves": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9002,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "opposite_swap": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9002,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "own_second": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9002,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9002,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "phase_1": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 60,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "proper": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "receipt_after_query": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "receipt_before_query": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      25,
+      45,
+      760
+     ]
+    ]
+   },
+   "reopen_before_save": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": true,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "replace_D": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "rollback": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": false,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "settled_other": {
+    "after_save": {
+     "accepted": false,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9002,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "settled_repeat": {
+    "after_save": {
+     "accepted": false,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "signature_at_U": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      100
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 100,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "validate_at_U": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 100,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "without_H": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "wrong_Q": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9002,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   }
+  },
+  "individually_valid": [
+   {
+    "cross": false,
+    "direct": true,
+    "label": "new_query",
+    "reverse": false
+   },
+   {
+    "cross": false,
+    "direct": true,
+    "label": "new_original",
+    "reverse": false
+   },
+   {
+    "cross": false,
+    "direct": true,
+    "label": "new_revision",
+    "reverse": false
+   },
+   {
+    "cross": false,
+    "direct": true,
+    "label": "new_case",
+    "reverse": false
+   },
+   {
+    "cross": false,
+    "direct": true,
+    "label": "other_payload",
+    "reverse": false
+   }
+  ],
+  "swaps": [
+   {
+    "field": "parties",
+    "index": 0,
+    "now": 72,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 71
+   },
+   {
+    "field": "case",
+    "index": 1,
+    "now": 303,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 302
+   },
+   {
+    "field": "revision",
+    "index": 2,
+    "now": 4,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 3
+   },
+   {
+    "field": "operation",
+    "index": 3,
+    "now": 702,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 701
+   },
+   {
+    "field": "debit",
+    "index": 4,
+    "now": 312,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 311
+   },
+   {
+    "field": "basis",
+    "index": 5,
+    "now": 45,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 44
+   },
+   {
+    "field": "wire",
+    "index": 6,
+    "now": 706,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 705
+   },
+   {
+    "field": "query",
+    "index": 7,
+    "now": 9002,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 9001
+   },
+   {
+    "field": "until",
+    "index": 8,
+    "now": 101,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 100
+   },
+   {
+    "field": "amount",
+    "index": 9,
+    "now": 135,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 134
+   },
+   {
+    "field": "unit",
+    "index": 10,
+    "now": 2,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 1
+   },
+   {
+    "field": "wire_at",
+    "index": 11,
+    "now": 13,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 10
+   },
+   {
+    "field": "query_at",
+    "index": 12,
+    "now": 29,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 12
+   },
+   {
+    "field": "grant_until",
+    "index": 13,
+    "now": 20,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 45
+   },
+   {
+    "field": "decision",
+    "index": 14,
+    "now": 761,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 760
+   },
+   {
+    "field": "parties",
+    "index": 0,
+    "now": 72,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 71
+   },
+   {
+    "field": "case",
+    "index": 1,
+    "now": 303,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 302
+   },
+   {
+    "field": "revision",
+    "index": 2,
+    "now": 4,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 3
+   },
+   {
+    "field": "operation",
+    "index": 3,
+    "now": 702,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 701
+   },
+   {
+    "field": "debit",
+    "index": 4,
+    "now": 312,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 311
+   },
+   {
+    "field": "basis",
+    "index": 5,
+    "now": 45,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 44
+   },
+   {
+    "field": "wire",
+    "index": 6,
+    "now": 706,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 705
+   },
+   {
+    "field": "query",
+    "index": 7,
+    "now": 9002,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 9001
+   },
+   {
+    "field": "until",
+    "index": 8,
+    "now": 101,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 100
+   },
+   {
+    "field": "amount",
+    "index": 9,
+    "now": 135,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 134
+   },
+   {
+    "field": "unit",
+    "index": 10,
+    "now": 2,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 1
+   },
+   {
+    "field": "original_operation",
+    "index": 11,
+    "now": 702,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 701
+   },
+   {
+    "field": "original_wire",
+    "index": 12,
+    "now": 706,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 705
+   },
+   {
+    "field": "original_decision",
+    "index": 13,
+    "now": 761,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 760
+   },
+   {
+    "field": "permit_wire",
+    "index": 14,
+    "now": 706,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 705
+   },
+   {
+    "field": "original",
+    "index": 15,
+    "now": 710,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 709
+   },
+   {
+    "field": "original_ref",
+    "index": 16,
+    "now": 710,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 709
+   },
+   {
+    "field": "r_at",
+    "index": 17,
+    "now": 30,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 20
+   },
+   {
+    "field": "permit_at",
+    "index": 18,
+    "now": 21,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 15
+   },
+   {
+    "field": "permit_until",
+    "index": 19,
+    "now": 20,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 30
+   },
+   {
+    "field": "a_at",
+    "index": 20,
+    "now": 19,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 28
+   },
+   {
+    "field": "before",
+    "index": 21,
+    "now": 277,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 276
+   },
+   {
+    "field": "after",
+    "index": 22,
+    "now": 411,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 410
+   },
+   {
+    "field": "snapshot",
+    "index": 23,
+    "now": 411,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 410
+   },
+   {
+    "field": "credited",
+    "index": 24,
+    "now": 2,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 1
+   },
+   {
+    "field": "permit_ok",
+    "index": 25,
+    "now": 2,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 1
+   },
+   {
+    "field": "kind",
+    "index": 26,
+    "now": 2,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 1
+   },
+   {
+    "field": "payload",
+    "index": 27,
+    "now": 810,
+    "save_after_own_check": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 809
+   }
+  ]
+ },
+ "A2": {
+  "additional": {
+   "bad_local_states": 5,
+   "forged_wrong_query_saved": false,
+   "indistinguishable_copy_of_real_H_saved": true,
+   "late_refusals": 2,
+   "retries_after_loss": 2
+  },
+  "cases": {
+   "bad_origin": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": false,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "change_case": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "change_revision": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "check_then_at_U": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": 100,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 99,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "held_reject_preserves": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9002,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "opposite_swap": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9002,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "own_second": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9002,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9002,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "phase_1": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 60,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "proper": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "receipt_after_query": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "receipt_before_query": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      25,
+      45,
+      760
+     ]
+    ]
+   },
+   "reopen_before_save": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": true,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "replace_D": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "rollback": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": false,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "settled_other": {
+    "after_save": {
+     "accepted": false,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9002,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "settled_repeat": {
+    "after_save": {
+     "accepted": false,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "signature_at_U": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      100
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 100,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "validate_at_U": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 100,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "without_H": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "wrong_Q": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9002,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   }
+  },
+  "individually_valid": [
+   {
+    "cross": false,
+    "direct": true,
+    "label": "new_query",
+    "reverse": false
+   },
+   {
+    "cross": false,
+    "direct": true,
+    "label": "new_original",
+    "reverse": false
+   },
+   {
+    "cross": false,
+    "direct": true,
+    "label": "new_revision",
+    "reverse": false
+   },
+   {
+    "cross": false,
+    "direct": true,
+    "label": "new_case",
+    "reverse": false
+   },
+   {
+    "cross": false,
+    "direct": true,
+    "label": "other_payload",
+    "reverse": false
+   }
+  ],
+  "swaps": [
+   {
+    "field": "parties",
+    "index": 0,
+    "now": 72,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 71
+   },
+   {
+    "field": "case",
+    "index": 1,
+    "now": 303,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 302
+   },
+   {
+    "field": "revision",
+    "index": 2,
+    "now": 4,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 3
+   },
+   {
+    "field": "operation",
+    "index": 3,
+    "now": 702,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 701
+   },
+   {
+    "field": "debit",
+    "index": 4,
+    "now": 312,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 311
+   },
+   {
+    "field": "basis",
+    "index": 5,
+    "now": 45,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 44
+   },
+   {
+    "field": "wire",
+    "index": 6,
+    "now": 706,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 705
+   },
+   {
+    "field": "query",
+    "index": 7,
+    "now": 9002,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 9001
+   },
+   {
+    "field": "until",
+    "index": 8,
+    "now": 101,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 100
+   },
+   {
+    "field": "amount",
+    "index": 9,
+    "now": 135,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 134
+   },
+   {
+    "field": "unit",
+    "index": 10,
+    "now": 2,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 1
+   },
+   {
+    "field": "wire_at",
+    "index": 11,
+    "now": 13,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 10
+   },
+   {
+    "field": "query_at",
+    "index": 12,
+    "now": 29,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 12
+   },
+   {
+    "field": "grant_until",
+    "index": 13,
+    "now": 20,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 45
+   },
+   {
+    "field": "decision",
+    "index": 14,
+    "now": 761,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 760
+   },
+   {
+    "field": "parties",
+    "index": 0,
+    "now": 72,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 71
+   },
+   {
+    "field": "case",
+    "index": 1,
+    "now": 303,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 302
+   },
+   {
+    "field": "revision",
+    "index": 2,
+    "now": 4,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 3
+   },
+   {
+    "field": "operation",
+    "index": 3,
+    "now": 702,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 701
+   },
+   {
+    "field": "debit",
+    "index": 4,
+    "now": 312,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 311
+   },
+   {
+    "field": "basis",
+    "index": 5,
+    "now": 45,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 44
+   },
+   {
+    "field": "wire",
+    "index": 6,
+    "now": 706,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 705
+   },
+   {
+    "field": "query",
+    "index": 7,
+    "now": 9002,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 9001
+   },
+   {
+    "field": "until",
+    "index": 8,
+    "now": 101,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 100
+   },
+   {
+    "field": "amount",
+    "index": 9,
+    "now": 135,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 134
+   },
+   {
+    "field": "unit",
+    "index": 10,
+    "now": 2,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 1
+   },
+   {
+    "field": "original_operation",
+    "index": 11,
+    "now": 702,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 701
+   },
+   {
+    "field": "original_wire",
+    "index": 12,
+    "now": 706,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 705
+   },
+   {
+    "field": "original_decision",
+    "index": 13,
+    "now": 761,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 760
+   },
+   {
+    "field": "permit_wire",
+    "index": 14,
+    "now": 706,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 705
+   },
+   {
+    "field": "original",
+    "index": 15,
+    "now": 710,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 709
+   },
+   {
+    "field": "original_ref",
+    "index": 16,
+    "now": 710,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 709
+   },
+   {
+    "field": "r_at",
+    "index": 17,
+    "now": 30,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 20
+   },
+   {
+    "field": "permit_at",
+    "index": 18,
+    "now": 21,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 15
+   },
+   {
+    "field": "permit_until",
+    "index": 19,
+    "now": 20,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 30
+   },
+   {
+    "field": "a_at",
+    "index": 20,
+    "now": 19,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 28
+   },
+   {
+    "field": "before",
+    "index": 21,
+    "now": 277,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 276
+   },
+   {
+    "field": "after",
+    "index": 22,
+    "now": 411,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 410
+   },
+   {
+    "field": "snapshot",
+    "index": 23,
+    "now": 411,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 410
+   },
+   {
+    "field": "credited",
+    "index": 24,
+    "now": 2,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 1
+   },
+   {
+    "field": "permit_ok",
+    "index": 25,
+    "now": 2,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 1
+   },
+   {
+    "field": "kind",
+    "index": 26,
+    "now": 2,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 1
+   },
+   {
+    "field": "payload",
+    "index": 27,
+    "now": 810,
+    "save_after_own_check": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 809
+   }
+  ]
+ },
+ "B": {
+  "additional": {
+   "bad_local_states": 5,
+   "forged_wrong_query_saved": false,
+   "indistinguishable_copy_of_real_H_saved": true,
+   "late_refusals": 2,
+   "retries_after_loss": 2
+  },
+  "cases": {
+   "bad_origin": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": false,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "change_case": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "change_revision": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "check_then_at_U": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": 100,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 99,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "held_reject_preserves": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9002,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "opposite_swap": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9002,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "own_second": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9002,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9002,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "phase_1": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 60,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "proper": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "receipt_after_query": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "receipt_before_query": {
+    "after_save": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": true,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      25,
+      45,
+      760
+     ]
+    ]
+   },
+   "reopen_before_save": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": true,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "replace_D": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "rollback": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": false,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "settled_other": {
+    "after_save": {
+     "accepted": false,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9002,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "settled_repeat": {
+    "after_save": {
+     "accepted": false,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "signature_at_U": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      100
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 100,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "validate_at_U": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 100,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "without_H": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9001,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   },
+   "wrong_Q": {
+    "after_save": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "after_validate": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "d": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311,
+      44,
+      705
+     ],
+     [
+      9002,
+      100,
+      134,
+      1,
+      701,
+      705,
+      760
+     ],
+     [
+      705,
+      709,
+      709,
+      20,
+      15,
+      30,
+      28
+     ],
+     [
+      276,
+      410,
+      410,
+      1,
+      1,
+      1,
+      809
+     ]
+    ],
+    "reset": false,
+    "save_time_in_trace": null,
+    "saved_exact": null,
+    "signed": true,
+    "transaction_ok": true,
+    "v": 29,
+    "x": [
+     [
+      71,
+      302,
+      3,
+      701,
+      311
+     ],
+     [
+      44,
+      705,
+      9001,
+      100,
+      134
+     ],
+     [
+      1,
+      10,
+      12,
+      45,
+      760
+     ]
+    ]
+   }
+  },
+  "individually_valid": [
+   {
+    "cross": false,
+    "direct": true,
+    "label": "new_query",
+    "reverse": false
+   },
+   {
+    "cross": false,
+    "direct": true,
+    "label": "new_original",
+    "reverse": false
+   },
+   {
+    "cross": false,
+    "direct": true,
+    "label": "new_revision",
+    "reverse": false
+   },
+   {
+    "cross": false,
+    "direct": true,
+    "label": "new_case",
+    "reverse": false
+   },
+   {
+    "cross": false,
+    "direct": true,
+    "label": "other_payload",
+    "reverse": false
+   }
+  ],
+  "swaps": [
+   {
+    "field": "parties",
+    "index": 0,
+    "now": 72,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 71
+   },
+   {
+    "field": "case",
+    "index": 1,
+    "now": 303,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 302
+   },
+   {
+    "field": "revision",
+    "index": 2,
+    "now": 4,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 3
+   },
+   {
+    "field": "operation",
+    "index": 3,
+    "now": 702,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 701
+   },
+   {
+    "field": "debit",
+    "index": 4,
+    "now": 312,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 311
+   },
+   {
+    "field": "basis",
+    "index": 5,
+    "now": 45,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 44
+   },
+   {
+    "field": "wire",
+    "index": 6,
+    "now": 706,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 705
+   },
+   {
+    "field": "query",
+    "index": 7,
+    "now": 9002,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 9001
+   },
+   {
+    "field": "until",
+    "index": 8,
+    "now": 101,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 100
+   },
+   {
+    "field": "amount",
+    "index": 9,
+    "now": 135,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 134
+   },
+   {
+    "field": "unit",
+    "index": 10,
+    "now": 2,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 1
+   },
+   {
+    "field": "wire_at",
+    "index": 11,
+    "now": 13,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 10
+   },
+   {
+    "field": "query_at",
+    "index": 12,
+    "now": 29,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 12
+   },
+   {
+    "field": "grant_until",
+    "index": 13,
+    "now": 20,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 45
+   },
+   {
+    "field": "decision",
+    "index": 14,
+    "now": 761,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "x",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 760
+   },
+   {
+    "field": "parties",
+    "index": 0,
+    "now": 72,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 71
+   },
+   {
+    "field": "case",
+    "index": 1,
+    "now": 303,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 302
+   },
+   {
+    "field": "revision",
+    "index": 2,
+    "now": 4,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 3
+   },
+   {
+    "field": "operation",
+    "index": 3,
+    "now": 702,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 701
+   },
+   {
+    "field": "debit",
+    "index": 4,
+    "now": 312,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 311
+   },
+   {
+    "field": "basis",
+    "index": 5,
+    "now": 45,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 44
+   },
+   {
+    "field": "wire",
+    "index": 6,
+    "now": 706,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 705
+   },
+   {
+    "field": "query",
+    "index": 7,
+    "now": 9002,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 9001
+   },
+   {
+    "field": "until",
+    "index": 8,
+    "now": 101,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 100
+   },
+   {
+    "field": "amount",
+    "index": 9,
+    "now": 135,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 134
+   },
+   {
+    "field": "unit",
+    "index": 10,
+    "now": 2,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 1
+   },
+   {
+    "field": "original_operation",
+    "index": 11,
+    "now": 702,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 701
+   },
+   {
+    "field": "original_wire",
+    "index": 12,
+    "now": 706,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 705
+   },
+   {
+    "field": "original_decision",
+    "index": 13,
+    "now": 761,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 760
+   },
+   {
+    "field": "permit_wire",
+    "index": 14,
+    "now": 706,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 705
+   },
+   {
+    "field": "original",
+    "index": 15,
+    "now": 710,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 709
+   },
+   {
+    "field": "original_ref",
+    "index": 16,
+    "now": 710,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 709
+   },
+   {
+    "field": "r_at",
+    "index": 17,
+    "now": 30,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 20
+   },
+   {
+    "field": "permit_at",
+    "index": 18,
+    "now": 21,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 15
+   },
+   {
+    "field": "permit_until",
+    "index": 19,
+    "now": 20,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 30
+   },
+   {
+    "field": "a_at",
+    "index": 20,
+    "now": 19,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 28
+   },
+   {
+    "field": "before",
+    "index": 21,
+    "now": 277,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 276
+   },
+   {
+    "field": "after",
+    "index": 22,
+    "now": 411,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 410
+   },
+   {
+    "field": "snapshot",
+    "index": 23,
+    "now": 411,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 410
+   },
+   {
+    "field": "credited",
+    "index": 24,
+    "now": 2,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 1
+   },
+   {
+    "field": "permit_ok",
+    "index": 25,
+    "now": 2,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 1
+   },
+   {
+    "field": "kind",
+    "index": 26,
+    "now": 2,
+    "save_after_own_check": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 1
+   },
+   {
+    "field": "payload",
+    "index": 27,
+    "now": 810,
+    "save_after_own_check": {
+     "accepted": true,
+     "durable": true,
+     "grant": false,
+     "held": false,
+     "k": 1,
+     "mode": 2,
+     "post": 0,
+     "seen": 410,
+     "send": 0,
+     "writes": 1
+    },
+    "save_after_substitution": {
+     "accepted": false,
+     "durable": false,
+     "grant": false,
+     "held": false,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "side": "d",
+    "validation": {
+     "accepted": true,
+     "durable": false,
+     "grant": false,
+     "held": true,
+     "k": 0,
+     "mode": 1,
+     "post": 0,
+     "seen": 276,
+     "send": 0,
+     "writes": 0
+    },
+    "was": 809
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "x":[71,302,3,701,311,44,705,9001,100,134,1,10,12,45,760],
+ "d":[71,302,3,701,311,44,705,9001,100,134,1,701,705,760,705,709,709,20,15,30,28,276,410,410,1,1,1,809],
+ "v":29,
+ "swap_query":9002,
+ "wrong_query_accept":{"A":false,"B":true,"A2":false},
+ "wrong_query_save":{"A":false,"B":false,"A2":false},
+ "events":["validate","save"],
+ "states":{"pending":[1,0,276],"settled":[2,1,410]},
+ "expected":[
+  ["proper",true,true],["wrong_Q",false,false],["own_second",true,true],
+  ["opposite_swap",false,false],["check_then_at_U",true,true],
+  ["validate_at_U",false,false],["signature_at_U",false,false],
+  ["rollback",true,false],["reopen_before_save",true,false],
+  ["without_H",false,false],["replace_D",true,false],
+  ["change_case",true,false],["change_revision",true,false],
+  ["bad_origin",false,false],["phase_1",true,true],
+  ["receipt_before_query",true,true],["receipt_after_query",true,true],
+  ["held_reject_preserves",false,true],["settled_repeat",false,false],
+  ["settled_other",false,false]
+ ],
+ "expectation":"A and A2. Every substituted binding must block a fresh H, substituted payload is new content allowed on initial validation. Each swapped field between check and save must block write. Zero outside effects on all calls."
+}

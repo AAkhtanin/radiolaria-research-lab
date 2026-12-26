@@ -19,3 +19,9 @@ Admitted answers A / B / A2 · 13 / 13 / 13. Expected refusal `reopen-returns-cl
 A rollback permits a later attempt. A completed posting must not grant renewed authority for the same case. The finite bridge also checks 7,926 transitions.
 
 Admitted answers A / B / A2 · 75 / 74 / 75. Expected refusal `same_body_replay-returns-clause-capacity`.
+
+## [P3](models/P3) · Bind the accepted reply to its request
+
+The first check protects the slot for a reply to the correct request. The controls distinguish admission of the wrong reply from a durable write.
+
+Admitted answers A / B / A2 · 41 / 40 / 41. Expected refusal `validate_reply-returns-clause-binding`.

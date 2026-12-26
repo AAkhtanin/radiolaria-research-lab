@@ -1,0 +1,88 @@
+from Prim.Native.Nat use ℕ, ◌+◌, ◌*◌, ◌≤◌
+from native.Bool use eqb, leb, ltb
+from std.Bool use Bool, true, false, not, cond, ◌&&◌
+from std.Path use ◌≡◌
+
+abbrev pub Expect : Type 0
+Expect = (ℕ × ℕ × ℕ × ℕ × ℕ) × (ℕ × ℕ × ℕ × ℕ × ℕ) × (ℕ × ℕ × ℕ × ℕ × ℕ)
+
+abbrev pub Reply : Type 0
+Reply = (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) × (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) × (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ) × (ℕ × ℕ × ℕ × ℕ × ℕ × ℕ × ℕ)
+
+abbrev pub Slot : Type 0
+Slot = Bool × Expect × Reply × ℕ
+
+abbrev pub Local : Type 0
+Local = ℕ × ℕ × ℕ × Slot
+
+abbrev pub empty : Slot
+empty = (false, ((0, 0, 0, 0, 0), (0, 0, 0, 0, 0), (0, 0, 0, 0, 0)), ((0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0), (0, 0, 0, 0, 0, 0, 0)), 0)
+
+abbrev pub Pending : Local → Bool
+Pending l = eqb l.0 1 && eqb l.1 0 && eqb l.2 276 && not l.3.0
+
+abbrev pub Good : Local → Type 0
+Good l = (l.0 ≤ 2) × (l.1 ≡ cond (eqb l.0 2) 1 0) × (l.2 ≡ 276 + 134 * l.1) × (l.3.0 ≡ eqb l.0 2)
+
+-- No R versus Q ordering. The owner asserts a committed snapshot by its read.
+abbrev pub Accept : Local → Slot → Expect → Reply → ℕ → Bool → Bool
+Accept l h x d v signed =
+    Pending l && not h.0 && signed &&
+    eqb x.0.0 d.0.0 && eqb x.0.1 d.0.1 && eqb x.0.2 d.0.2 && eqb x.0.3 d.0.3 &&
+    eqb x.0.4 d.0.4 && eqb x.1.0 d.0.5 && eqb x.1.1 d.0.6 && eqb x.1.2 d.1.0 &&
+    eqb x.1.3 d.1.1 && eqb x.1.4 d.1.2 && eqb x.2.0 d.1.3 &&
+    eqb x.1.4 134 && eqb x.2.0 1 &&
+    eqb x.0.3 d.1.4 && eqb x.1.1 d.1.5 && eqb x.2.4 d.1.6 && eqb x.1.1 d.2.0 &&
+    ltb 0 d.2.1 && eqb d.2.1 d.2.2 &&
+    leb x.2.1 d.2.3 && ltb d.2.3 x.2.3 && leb d.2.4 d.2.3 && ltb d.2.3 d.2.5 &&
+    leb d.2.3 d.2.6 && leb x.2.1 x.2.2 && leb x.2.2 d.2.6 &&
+    ltb d.2.6 x.1.3 && leb d.2.6 v && ltb v x.1.3 &&
+    eqb d.3.0 276 && eqb d.3.1 410 && eqb d.3.2 410 &&
+    eqb d.3.3 1 && eqb d.3.4 1 && eqb d.3.5 1
+
+abbrev pub Save : Local → Slot → Expect → Reply → Bool → Bool
+Save l h x d ok =
+    Accept l empty x d h.3 h.0 && ok &&
+    eqb h.1.0.0 x.0.0 &&
+    eqb h.1.0.1 x.0.1 &&
+    eqb h.1.0.2 x.0.2 &&
+    eqb h.1.0.3 x.0.3 &&
+    eqb h.1.0.4 x.0.4 &&
+    eqb h.1.1.0 x.1.0 &&
+    eqb h.1.1.1 x.1.1 &&
+    eqb h.1.1.2 x.1.2 &&
+    eqb h.1.1.3 x.1.3 &&
+    eqb h.1.1.4 x.1.4 &&
+    eqb h.1.2.0 x.2.0 &&
+    eqb h.1.2.1 x.2.1 &&
+    eqb h.1.2.2 x.2.2 &&
+    eqb h.1.2.3 x.2.3 &&
+    eqb h.1.2.4 x.2.4 &&
+    eqb h.2.0.0 d.0.0 &&
+    eqb h.2.0.1 d.0.1 &&
+    eqb h.2.0.2 d.0.2 &&
+    eqb h.2.0.3 d.0.3 &&
+    eqb h.2.0.4 d.0.4 &&
+    eqb h.2.0.5 d.0.5 &&
+    eqb h.2.0.6 d.0.6 &&
+    eqb h.2.1.0 d.1.0 &&
+    eqb h.2.1.1 d.1.1 &&
+    eqb h.2.1.2 d.1.2 &&
+    eqb h.2.1.3 d.1.3 &&
+    eqb h.2.1.4 d.1.4 &&
+    eqb h.2.1.5 d.1.5 &&
+    eqb h.2.1.6 d.1.6 &&
+    eqb h.2.2.0 d.2.0 &&
+    eqb h.2.2.1 d.2.1 &&
+    eqb h.2.2.2 d.2.2 &&
+    eqb h.2.2.3 d.2.3 &&
+    eqb h.2.2.4 d.2.4 &&
+    eqb h.2.2.5 d.2.5 &&
+    eqb h.2.2.6 d.2.6 &&
+    eqb h.2.3.0 d.3.0 &&
+    eqb h.2.3.1 d.3.1 &&
+    eqb h.2.3.2 d.3.2 &&
+    eqb h.2.3.3 d.3.3 &&
+    eqb h.2.3.4 d.3.4 &&
+    eqb h.2.3.5 d.3.5 &&
+    eqb h.2.3.6 d.3.6

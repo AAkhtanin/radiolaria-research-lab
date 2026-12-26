@@ -1,0 +1,8 @@
+{
+ "x":["parties","case","revision","operation","debit","basis","wire","query","until","amount","unit","wire_at","query_at","grant_until","decision"],
+ "d":["parties","case","revision","operation","debit","basis","wire","query","until","amount","unit","original_operation","original_wire","original_decision","permit_wire","original","original_ref","r_at","permit_at","permit_until","a_at","before","after","snapshot","credited","permit_ok","kind","payload"],
+ "local":["mode","k","seen","saved"],
+ "slot":["active","x","d","v"],
+ "step":["accepted","local","held","effects"],
+ "effects":["writes","send","post","grant"]
+}
