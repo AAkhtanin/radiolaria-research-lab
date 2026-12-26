@@ -25,3 +25,9 @@ Admitted answers A / B / A2 · 75 / 74 / 75. Expected refusal `same_body_replay-
 The first check protects the slot for a reply to the correct request. The controls distinguish admission of the wrong reply from a durable write.
 
 Admitted answers A / B / A2 · 41 / 40 / 41. Expected refusal `validate_reply-returns-clause-binding`.
+
+## [P4](models/P4) · Keep a status read free of new commands
+
+An absent record does not show that no later posting can occur. The control emits an extra command on the absent branch.
+
+Admitted answers A / B / A2 · 84 / 83 / 84. Expected refusal `read_status-returns-clause-command`.

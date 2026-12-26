@@ -281,7 +281,7 @@ def main():
     need(not args.only or args.models, '--only requires --models')
     release()
     for name, (_, _, _, caller, clause, layer) in CASES.items():
-        if name not in ['P2', 'P1', 'P3']:
+        if name not in ['P2', 'P1', 'P3', 'P4']:
             continue
         small = name in ('case', 'attempt')
         fn = check_example if small else check_model
@@ -293,7 +293,7 @@ def main():
             print(f'{name:7} fresh run checked')
     for path in ('P1/refinement/verify.py', 'P1/refinement/bridge.py', 'P3/model/controls.py',
                  'P4/model/fields.py', 'R5/joint/verify.py'):
-        if path.split('/')[0] not in ['P2', 'P1', 'P3']:
+        if path.split('/')[0] not in ['P2', 'P1', 'P3', 'P4']:
             continue
         child = subprocess.run([sys.executable, '-ISB', ROOT / 'models' / path],
                                cwd=ROOT, capture_output=True, text=True, check=True)

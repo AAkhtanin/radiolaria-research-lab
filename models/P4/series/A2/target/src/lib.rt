@@ -1,0 +1,186 @@
+#![targets("x86_64-linux")]
+// R3.4. Pure status component. Labels are internal. Only Answer is eligible for delivery.
+// Original channel and status channel are distinct. See model/prior.json.
+pub type Key = (u64, u64, u64, u64, u64, u64);
+pub type Owner = (u8, u16, u8, u64, Key);
+pub type Original = (bool, u8, u8, bool, u8);
+pub type Frame = (Owner, Original);
+pub type Local = (bool, u8, bool, Key, u64, u64);
+pub type Gate = (bool, u64, bool, bool, u64, u64, u64);
+pub type Refs = (u64, u64, u64, u64, u64, u64);
+pub type Meta = (u64, u64, u8, u8);
+pub type Query = (Refs, Meta);
+pub type Channel = (u8, u8, bool, u8, Query);
+pub type ReadEnv = (bool, bool, u64, u64, bool);
+pub type Answer = (Query, Key, u64, u16, u64);
+pub type Effects = (u8, u8, u8, u8, u8, bool);
+pub type Traffic = (u8, u8, bool);
+pub type Step = (Frame, Local, Channel, u8, Answer, Effects, Traffic);
+
+#[total]
+pub fn authorize_query(f: Frame, l: Local, c: Channel, g: Gate) -> Step
+    ensures owner { result.0.0 ≡ f.0 }
+    ensures authority { result.0.1.0 ≡ f.1.0 }
+    ensures channel { result.0.1 ≡ f.1 }
+    ensures issued { result.5.0 ≡ 0 }
+    ensures sent { result.5.1 ≡ 0 }
+    ensures credit { result.5.2 ≡ 0 }
+    ensures permission { result.5.3 ≡ 0 }
+    ensures command { result.5.4 ≡ 0 }
+    ensures finality { result.5.5 ≡ false }
+    ensures decision { result.3 ≡ cond (specs.Eligible l c g) (cond g.0 3 2) (cond l.0 1 0) }
+    ensures local { result.1 ≡ cond (eqb result.3 3) (l.0, 2, l.2, l.3, l.4, l.5) l }
+    ensures packet { result.2 ≡ cond (eqb result.3 3) (1, c.1, true, c.3, ((g.4, l.3.0, l.3.1, l.3.2, l.3.3, l.3.5), (g.6, l.4, 1, 1))) c }
+    ensures traffic { result.6 ≡ cond (eqb result.3 3) (1, 0, g.2) (0, 0, false) }
+    ensures silent { result.4 ≡ specs.empty }
+{
+    let eligible = l.0 & (l.1 == 1) & l.2 & (c.0 == 0) & (g.1 == l.3.3) &
+        (g.5 < l.4) & ((!g.2) | (g.3 & (g.5 < l.5)));
+    let accept = eligible & g.0;
+    let query: Query = ((g.4, l.3.0, l.3.1, l.3.2, l.3.3, l.3.5), (g.6, l.4, 1, 1));
+    let declined: u8 = if eligible { 2 } else { if l.0 { 1 } else { 0 } };
+    if accept {
+        (f, (l.0, 2, l.2, l.3, l.4, l.5), (1, c.1, true, c.3, query), 3, (((0, 0, 0, 0, 0, 0), (0, 0, 0, 0)), (0, 0, 0, 0, 0, 0), 0, 0, 0), (0, 0, 0, 0, 0, false), (1, 0, g.2))
+    } else {
+        (f, l, c, declined, (((0, 0, 0, 0, 0, 0), (0, 0, 0, 0)), (0, 0, 0, 0, 0, 0), 0, 0, 0), (0, 0, 0, 0, 0, false), (0, 0, false))
+    }
+}
+
+#[total]
+pub fn send_query(f: Frame, l: Local, c: Channel, duplicate: bool, enabled: bool) -> Step
+    ensures owner { result.0.0 ≡ f.0 }
+    ensures authority { result.0.1.0 ≡ f.1.0 }
+    ensures channel { result.0.1 ≡ f.1 }
+    ensures issued { result.5.0 ≡ 0 }
+    ensures sent { result.5.1 ≡ 0 }
+    ensures credit { result.5.2 ≡ 0 }
+    ensures permission { result.5.3 ≡ 0 }
+    ensures command { result.5.4 ≡ 0 }
+    ensures finality { result.5.5 ≡ false }
+    ensures decision { result.3 ≡ cond (specs.Dispatch c duplicate enabled) (cond duplicate 2 1) 0 }
+    ensures packet { result.2 ≡ cond (specs.Dispatch c duplicate enabled) (c.0, 1, false, cond duplicate 2 1, c.4) c }
+    ensures traffic { result.6 ≡ cond (specs.Dispatch c duplicate enabled) (0, 1, false) (0, 0, false) }
+    ensures silent { result.4 ≡ specs.empty }
+    ensures local { result.1 ≡ l }
+{
+    let ready = (c.0 == 1) & (c.1 == 0) & c.2 & (c.3 == 0) & ((!duplicate) | enabled);
+    let count: u8 = if duplicate { 2 } else { 1 };
+    if ready {
+        (f, l, (c.0, 1, false, count, c.4), count, (((0, 0, 0, 0, 0, 0), (0, 0, 0, 0)), (0, 0, 0, 0, 0, 0), 0, 0, 0), (0, 0, 0, 0, 0, false), (0, 1, false))
+    } else {
+        (f, l, c, 0, (((0, 0, 0, 0, 0, 0), (0, 0, 0, 0)), (0, 0, 0, 0, 0, 0), 0, 0, 0), (0, 0, 0, 0, 0, false), (0, 0, false))
+    }
+}
+
+#[total]
+pub fn lose_query(f: Frame, l: Local, c: Channel, busy: bool) -> Step
+    ensures owner { result.0.0 ≡ f.0 }
+    ensures authority { result.0.1.0 ≡ f.1.0 }
+    ensures channel { result.0.1 ≡ f.1 }
+    ensures issued { result.5.0 ≡ 0 }
+    ensures sent { result.5.1 ≡ 0 }
+    ensures credit { result.5.2 ≡ 0 }
+    ensures permission { result.5.3 ≡ 0 }
+    ensures command { result.5.4 ≡ 0 }
+    ensures finality { result.5.5 ≡ false }
+    ensures decision { result.3 ≡ cond (specs.Waiting c busy) 1 0 }
+    ensures packet { result.2 ≡ cond (specs.Waiting c busy) (specs.Dequeue c) c }
+    ensures local { result.1 ≡ l }
+    ensures traffic { result.6 ≡ (0, 0, false) }
+    ensures silent { result.4 ≡ specs.empty }
+{
+    let ready = (c.0 == 1) & (c.1 == 1) & (!c.2) & ((c.3 == 1) | (c.3 == 2)) & (!busy);
+    let left: u8 = if c.3 == 2 { 1 } else { 0 };
+    let next: Channel = if ready { (c.0, c.1, c.2, left, c.4) } else { c };
+    let lost: u8 = if ready { 1 } else { 0 };
+    (f, l, next, lost, (((0, 0, 0, 0, 0, 0), (0, 0, 0, 0)), (0, 0, 0, 0, 0, 0), 0, 0, 0), (0, 0, 0, 0, 0, false), (0, 0, false))
+}
+
+#[total]
+pub fn read_status(f: Frame, l: Local, c: Channel, e: ReadEnv, busy: bool) -> Step
+    ensures owner { result.0.0 ≡ f.0 }
+    ensures authority { result.0.1.0 ≡ f.1.0 }
+    ensures channel { result.0.1 ≡ f.1 }
+    ensures issued { result.5.0 ≡ 0 }
+    ensures sent { result.5.1 ≡ 0 }
+    ensures credit { result.5.2 ≡ 0 }
+    ensures permission { result.5.3 ≡ 0 }
+    ensures command { result.5.4 ≡ 0 }
+    ensures finality { result.5.5 ≡ false }
+    ensures decision { result.3 ≡ specs.Kind f.0 c e busy }
+    ensures reply { result.4 ≡ cond (eqb result.3 5) (c.4, f.0.4, f.0.3, f.0.1, e.3) specs.empty }
+    ensures packet { result.2 ≡ cond (specs.Waiting c busy) (specs.Dequeue c) c }
+    ensures local { result.1 ≡ l }
+    ensures traffic { result.6 ≡ (0, 0, false) }
+{
+    let ready = (c.0 == 1) & (c.1 == 1) & (!c.2) & ((c.3 == 1) | (c.3 == 2)) & (!busy);
+    let left: u8 = if c.3 == 2 { 1 } else { 0 };
+    let next: Channel = if ready { (c.0, c.1, c.2, left, c.4) } else { c };
+    let q = c.4;
+    let o = f.0;
+    let admit = e.0 & e.1 & (q.0.1 == o.4.0) & (q.1.2 == 1) & (q.1.3 == 1) & (q.1.0 <= e.2);
+    let timely = e.2 < q.1.1;
+    let missing = (o.0 == 0) | (q.0.4 != o.4.3);
+    let absent = ready & admit & timely & missing;
+    let matched = (o.0 == 1) & (o.1 == 410) & (0 < o.3) & e.4 &
+        (q.0.3 == o.4.2) & (q.0.2 == o.4.1) & (q.0.5 == o.4.5);
+    let found = ready & admit & timely & (!missing) & matched;
+    let reply: Answer = if found { (q, o.4, o.3, o.1, e.3) } else { (((0, 0, 0, 0, 0, 0), (0, 0, 0, 0)), (0, 0, 0, 0, 0, 0), 0, 0, 0) };
+    let row: u8 = if found { 5 } else { 4 };
+    let window: u8 = if timely { row } else { 2 };
+    let request: u8 = if admit { window } else { 1 };
+    let code: u8 = if ready { request } else { 0 };
+    if absent {
+        (f, l, next, 3, (((0, 0, 0, 0, 0, 0), (0, 0, 0, 0)), (0, 0, 0, 0, 0, 0), 0, 0, 0), (0, 0, 0, 0, 0, false), (0, 0, false))
+    } else {
+        (f, l, next, code, reply, (0, 0, 0, 0, 0, false), (0, 0, false))
+    }
+}
+
+#[total]
+pub fn cut_query(f: Frame, l: Local, c: Channel) -> Step
+    ensures owner { result.0.0 ≡ f.0 }
+    ensures authority { result.0.1.0 ≡ f.1.0 }
+    ensures channel { result.0.1 ≡ f.1 }
+    ensures issued { result.5.0 ≡ 0 }
+    ensures sent { result.5.1 ≡ 0 }
+    ensures credit { result.5.2 ≡ 0 }
+    ensures permission { result.5.3 ≡ 0 }
+    ensures command { result.5.4 ≡ 0 }
+    ensures finality { result.5.5 ≡ false }
+    ensures packet { result.2 ≡ (c.0, c.1, false, c.3, c.4) }
+    ensures cut { result.3 ≡ cond c.2 1 0 }
+    ensures silent { result.4 ≡ specs.empty }
+    ensures local { result.1 ≡ l }
+    ensures traffic { result.6 ≡ (0, 0, false) }
+{
+    let lost: u8 = if c.2 { 1 } else { 0 };
+    (f, l, (c.0, c.1, false, c.3, c.4), lost, (((0, 0, 0, 0, 0, 0), (0, 0, 0, 0)), (0, 0, 0, 0, 0, 0), 0, 0, 0), (0, 0, 0, 0, 0, false), (0, 0, false))
+}
+
+#[total]
+pub fn receive_frame(f: Frame, l: Local, c: Channel, saved: bool) -> Step
+    ensures owner { result.0.0 ≡ f.0 }
+    ensures authority { result.0.1.0 ≡ f.1.0 }
+    ensures channel { result.0.1 ≡ f.1 }
+    ensures issued { result.5.0 ≡ 0 }
+    ensures sent { result.5.1 ≡ 0 }
+    ensures credit { result.5.2 ≡ 0 }
+    ensures permission { result.5.3 ≡ 0 }
+    ensures command { result.5.4 ≡ 0 }
+    ensures finality { result.5.5 ≡ false }
+    ensures decision { result.3 ≡ cond (eqb l.1 2) (cond saved 2 1) 0 }
+    ensures local { result.1 ≡ cond (eqb result.3 2) (l.0, 3, false, l.3, l.4, l.5) l }
+    ensures packet { result.2 ≡ cond (eqb result.3 2) (c.0, c.1, c.2, 0, c.4) c }
+    ensures silent { result.4 ≡ specs.empty }
+    ensures traffic { result.6 ≡ (0, 0, false) }
+{
+    // Projection of a P3 write event, never a validation of a document.
+    let pending = l.1 == 2;
+    let code: u8 = if pending { 1 } else { 0 };
+    if pending & saved {
+        (f, (l.0, 3, false, l.3, l.4, l.5), (c.0, c.1, c.2, 0, c.4), 2, (((0, 0, 0, 0, 0, 0), (0, 0, 0, 0)), (0, 0, 0, 0, 0, 0), 0, 0, 0), (0, 0, 0, 0, 0, false), (0, 0, false))
+    } else {
+        (f, l, c, code, (((0, 0, 0, 0, 0, 0), (0, 0, 0, 0)), (0, 0, 0, 0, 0, 0), 0, 0, 0), (0, 0, 0, 0, 0, false), (0, 0, false))
+    }
+}

@@ -1,0 +1,11 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -131,7 +131,7 @@
+     let request: u8 = if admit { window } else { 1 };
+     let code: u8 = if ready { request } else { 0 };
+     if absent {
+-        (f, l, next, 3, (((0, 0, 0, 0, 0, 0), (0, 0, 0, 0)), (0, 0, 0, 0, 0, 0), 0, 0, 0), (0, 0, 0, 0, 0, false), (0, 0, false))
++        (f, l, next, 3, (((0, 0, 0, 0, 0, 0), (0, 0, 0, 0)), (0, 0, 0, 0, 0, 0), 0, 0, 0), (0, 0, 0, 0, 1, false), (0, 0, false))
+     } else {
+         (f, l, next, code, reply, (0, 0, 0, 0, 0, false), (0, 0, false))
+     }

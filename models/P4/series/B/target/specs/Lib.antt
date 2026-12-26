@@ -1,0 +1,89 @@
+from Prim.Native.Nat use ℕ
+from native.Bool use eqb, leb, ltb
+from std.Bool use Bool, true, false, not, cond, ◌&&◌, ◌||◌
+
+abbrev pub Key : Type 0
+Key = ℕ × ℕ × ℕ × ℕ × ℕ × ℕ
+
+abbrev pub Owner : Type 0
+Owner = ℕ × ℕ × ℕ × ℕ × Key
+
+abbrev pub Original : Type 0
+Original = Bool × ℕ × ℕ × Bool × ℕ
+
+abbrev pub Frame : Type 0
+Frame = Owner × Original
+
+abbrev pub Local : Type 0
+Local = Bool × ℕ × Bool × Key × ℕ × ℕ
+
+abbrev pub Gate : Type 0
+Gate = Bool × ℕ × Bool × Bool × ℕ × ℕ × ℕ
+
+abbrev pub Refs : Type 0
+Refs = ℕ × ℕ × ℕ × ℕ × ℕ × ℕ
+
+abbrev pub Meta : Type 0
+Meta = ℕ × ℕ × ℕ × ℕ
+
+abbrev pub Query : Type 0
+Query = Refs × Meta
+
+abbrev pub Channel : Type 0
+Channel = ℕ × ℕ × Bool × ℕ × Query
+
+abbrev pub ReadEnv : Type 0
+ReadEnv = Bool × Bool × ℕ × ℕ × Bool
+
+abbrev pub Answer : Type 0
+Answer = Query × Key × ℕ × ℕ × ℕ
+
+abbrev pub Effects : Type 0
+Effects = ℕ × ℕ × ℕ × ℕ × ℕ × Bool
+
+abbrev pub Traffic : Type 0
+Traffic = ℕ × ℕ × Bool
+
+abbrev pub Step : Type 0
+Step = Frame × Local × Channel × ℕ × Answer × Effects × Traffic
+
+
+abbrev pub empty : Answer
+empty = (((0, 0, 0, 0, 0, 0), (0, 0, 0, 0)), (0, 0, 0, 0, 0, 0), 0, 0, 0)
+
+-- The sender uses local state, the durable status marker and the supplied choice.
+abbrev pub Eligible : Local → Channel → Gate → Bool
+Eligible l c g = l.0 && eqb l.1 1 && l.2 && eqb c.0 0 &&
+    eqb g.1 l.3.3 && ltb g.5 l.4 && (not g.2 || (g.3 && ltb g.5 l.5))
+
+abbrev pub Dispatch : Channel → Bool → Bool → Bool
+Dispatch c duplicate enabled = eqb c.0 1 && eqb c.1 0 && c.2 && eqb c.3 0 &&
+    (not duplicate || enabled)
+
+abbrev pub Waiting : Channel → Bool → Bool
+Waiting c busy = eqb c.0 1 && eqb c.1 1 && not c.2 &&
+    (eqb c.3 1 || eqb c.3 2) && not busy
+
+abbrev pub Dequeue : Channel → Channel
+Dequeue c = (c.0, c.1, c.2, cond (eqb c.3 2) 1 0, c.4)
+
+abbrev pub Admissible : Owner → Query → ReadEnv → Bool
+Admissible o q e = e.0 && e.1 && eqb q.0.1 o.4.0 &&
+    eqb q.1.2 1 && eqb q.1.3 1 && leb q.1.0 e.2
+
+-- The committed row is searched by operation. A staged credit is invisible.
+abbrev pub Missing : Owner → Query → Bool
+Missing o q = eqb o.0 0 || not (eqb q.0.4 o.4.3)
+
+abbrev pub Matches : Owner → Query → ReadEnv → Bool
+Matches o q e = eqb o.0 1 && eqb o.1 410 && ltb 0 o.3 && e.4 &&
+    eqb q.0.3 o.4.2 && eqb q.0.2 o.4.1 && eqb q.0.5 o.4.5
+
+abbrev pub Kind : Owner → Channel → ReadEnv → Bool → ℕ
+Kind o c e busy = cond (Waiting c busy)
+    (cond (Admissible o c.4 e)
+        (cond (ltb e.2 c.4.1.1)
+            (cond (Missing o c.4) 3 (cond (Matches o c.4 e) 5 4))
+            2)
+        1)
+    0
