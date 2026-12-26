@@ -49,3 +49,9 @@ Admitted answers A / B / A2 · 132 / 131 / 132. Expected refusal `assign-returns
 This reduction isolates caller attribution. The totals stay unchanged when the reports switch places. The model assumes valid input reports.
 
 Admitted answers A / B / A2 · 8 / 7 / 8. Expected refusal `assign-returns-clause-attribution`.
+
+## [attempt](examples/attempt) · Identify the committing attempt after two rollbacks
+
+One retained reply survives two rollbacks. The control picks an earlier attempt as the witness for the later write. This is a model of the sequence.
+
+Admitted answers A / B / A2 · 9 / 8 / 9. Expected refusal `replay-returns-clause-origin`.

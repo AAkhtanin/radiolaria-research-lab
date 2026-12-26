@@ -1,0 +1,33 @@
+error: `replay` has goals that its tactic doesn't prove
+  --> target/src/lib.rt:38:1
+   |
+38 | pub fn replay(one: u8, two: u8, three: u8, four: u8) -> (Exit,Exit,Exit,Exit)
+   | ^
+      this-call : ThisCall
+      args : { one : ℕ; two : ℕ; three : ℕ; four : ℕ; }
+      requires : ⟦positive : 0 < one; ordered : (one < two) × (two < three) × (three < four)⟧ where one = args.one, two = args.two, three = args.three, four = args.four
+      ranges : { one : args.one < (2 ^ 8); two : args.two < (2 ^ 8); three : args.three < (2 ^ 8); four : args.four < (2 ^ 8); }
+      retain-start : { result : TupleOf (cons Bool (cons ℕ (cons ℕ (cons ℕ nil)))); ensures : ⟦copy : result ≡ (d,0,k,n)⟧ where d = true, k = 0, n = 1, result = retain-start.result; range-field-1 : retain-start.result.1 < (2 ^ 8); range-field-2 : retain-start.result.2 < (2 ^ 8); range-field-3 : retain-start.result.3 < (2 ^ 8); }
+      present-a : { result : TupleOf (cons Bool (cons ℕ (cons ℕ (cons ℕ nil)))); ensures : ⟦verification : result ≡ (s.0,specs.check s g tag,s.2,s.3)⟧ where s = retain-start.result, g = { 0 = true; 1 = true; 2 = true; 3 = true; 4 = true; }, tag = args.one, result = present-a.result; range-field-1; range-field-2; range-field-3; }
+      finish-r : { result : TupleOf (cons (TupleOf (cons Bool (cons ℕ (cons ℕ (cons ℕ nil))))) (cons Bool (cons ℕ nil))); ensures : ⟦attempted : result.1 ≡ specs.stage s current; frame : result.0 ≡ (s.0,0,cond (specs.keep s current durable) 1 s.2,s.3); witness : result.2 ≡ cond (specs.keep s current durable) s.1 0⟧ where s = present-a.result, current = true, durable = false, result = finish-r.result; range-field-0-field-1 : finish-r.result.0.1 < (2 ^ 8); range-field-0-field-2 : finish-r.result.0.2 < (2 ^ 8); range-field-0-field-3 : finish-r.result.0.3 < (2 ^ 8); range-field-2; }
+      present-b : { result : TupleOf (cons Bool (cons ℕ (cons ℕ (cons ℕ nil)))); ensures : ⟦verification : result ≡ (s.0,specs.check s g tag,s.2,s.3)⟧ where s = finish-r.result.0, g = { 0 = true; 1 = true; 2 = true; 3 = true; 4 = true; }, tag = args.two, result = present-b.result; range-field-1; range-field-2; range-field-3; }
+      finish-t : { result : TupleOf (cons (TupleOf (cons Bool (cons ℕ (cons ℕ (cons ℕ nil))))) (cons Bool (cons ℕ nil))); ensures : ⟦attempted : result.1 ≡ specs.stage s current; frame : result.0 ≡ (s.0,0,cond (specs.keep s current durable) 1 s.2,s.3); witness : result.2 ≡ cond (specs.keep s current durable) s.1 0⟧ where s = present-b.result, current = true, durable = false, result = finish-t.result; range-field-0-field-1; range-field-0-field-2; range-field-0-field-3; range-field-2; }
+      present-c : { result : TupleOf (cons Bool (cons ℕ (cons ℕ (cons ℕ nil)))); ensures : ⟦verification : result ≡ (s.0,specs.check s g tag,s.2,s.3)⟧ where s = finish-t.result.0, g = { 0 = true; 1 = true; 2 = true; 3 = true; 4 = true; }, tag = args.three, result = present-c.result; range-field-1; range-field-2; range-field-3; }
+      finish-saved : { result : TupleOf (cons (TupleOf (cons Bool (cons ℕ (cons ℕ (cons ℕ nil))))) (cons Bool (cons ℕ nil))); ensures : ⟦attempted : result.1 ≡ specs.stage s current; frame : result.0 ≡ (s.0,0,cond (specs.keep s current durable) 1 s.2,s.3); witness : result.2 ≡ cond (specs.keep s current durable) s.1 0⟧ where s = { 0 = present-c.result.0; 1 = present-b.result.1; 2 = present-c.result.2; 3 = present-c.result.3; }, current = true, durable = true, result = finish-saved.result; range-field-0-field-1; range-field-0-field-2; range-field-0-field-3; range-field-2; }
+      present-again : { result : TupleOf (cons Bool (cons ℕ (cons ℕ (cons ℕ nil)))); ensures : ⟦verification : result ≡ (s.0,specs.check s g tag,s.2,s.3)⟧ where s = finish-saved.result.0, g = { 0 = true; 1 = true; 2 = true; 3 = true; 4 = true; }, tag = args.four, result = present-again.result; range-field-1; range-field-2; range-field-3; }
+      finish-ending : { result : TupleOf (cons (TupleOf (cons Bool (cons ℕ (cons ℕ (cons ℕ nil))))) (cons Bool (cons ℕ nil))); ensures : ⟦attempted : result.1 ≡ specs.stage s current; frame : result.0 ≡ (s.0,0,cond (specs.keep s current durable) 1 s.2,s.3); witness : result.2 ≡ cond (specs.keep s current durable) s.1 0⟧ where s = present-again.result, current = true, durable = true, result = finish-ending.result; range-field-0-field-1; range-field-0-field-2; range-field-0-field-3; range-field-2; }
+    goal returns-clause-origin, line 58 : ⟦result.2.2 ≡ three⟧ where three = args.three, result = { 0 = finish-r.result; 1 = finish-t.result; 2 = finish-saved.result; 3 = finish-ending.result; }
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.radik_keep.contracts.replay-ensures-origin {𝓁} record {} known.this-call known.args.one known.args.two known.args.three known.args.four (known.finish-r.result, known.finish-t.result, known.finish-saved.result, known.finish-ending.result)`
+      -- at `known.args.three` = `4`, `known.finish-saved.result.2` = `3`, `known.finish-saved.result.0.2` = `1`, `known.finish-saved.result.0.3` = `1`, `known.present-again.result.2` = `1`, `known.present-again.result.3` = `1`, `known.finish-ending.result.0.2` = `1`, `known.finish-ending.result.0.3` = `1`, `known.finish-t.result.0.3` = `1`, `known.present-c.result.1` = `4`, `known.present-c.result.3` =
+      -- `1`, `known.finish-saved.result.1` = `std.Bool.true`, and 132 more terms
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.radik_keep.crate.needs use replay-returns-clause-origin-goal
+      pub replay-returns-clause-origin {𝓁} : replay-returns-clause-origin-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      replay-returns-clause-origin known = grind_qf
+
+found 1 error
