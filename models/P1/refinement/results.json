@@ -1,0 +1,1029 @@
+{
+  "new_controls": {
+    "commit_self_loop": 3,
+    "count_release_commit": 3,
+    "count_save_commit": 36,
+    "deny_first_approval_after_rollback": 3,
+    "late_approval_added": 104,
+    "late_commit_omitted": 104,
+    "pickup_discards_w": 48,
+    "replay_erases_post": 47,
+    "replay_opens_w": 47,
+    "short_credit": 152,
+    "unobserved_commit": 152
+  },
+  "new_rejections": 699,
+  "old_control_runs": 30,
+  "old_design_replay": "byte-exact",
+  "original_rechecks": 699,
+  "point_columns": [
+    "C",
+    "N",
+    "J",
+    "B",
+    "tx"
+  ],
+  "profile_order": [
+    "single",
+    "duplicate",
+    "ordinal"
+  ],
+  "profiles": {
+    "duplicate": {
+      "edges": 3605,
+      "edges_to_known_state": 3143,
+      "inputs": 463,
+      "max_C": 1,
+      "phases": {
+        "bank_approves_and_stages": [
+          20,
+          0,
+          0
+        ],
+        "bank_commit": [
+          20,
+          20,
+          24
+        ],
+        "rollback": [
+          20,
+          20,
+          24
+        ],
+        "same_body_replay": [
+          21,
+          0,
+          0
+        ]
+      },
+      "self_loops": 2110,
+      "tests": {
+        "commit_self_loop": 1,
+        "count_release_commit": 1,
+        "count_save_commit": 18,
+        "deny_first_approval_after_rollback": 1,
+        "late_approval_added": 44,
+        "late_commit_omitted": 44,
+        "pickup_discards_w": 20,
+        "replay_erases_post": 21,
+        "replay_opens_w": 21,
+        "short_credit": 64,
+        "unobserved_commit": 64
+      }
+    },
+    "ordinal": {
+      "edges": 2155,
+      "edges_to_known_state": 1851,
+      "inputs": 305,
+      "max_C": 1,
+      "phases": {
+        "bank_approves_and_stages": [
+          14,
+          0,
+          0
+        ],
+        "bank_commit": [
+          14,
+          14,
+          16
+        ],
+        "rollback": [
+          14,
+          14,
+          16
+        ],
+        "same_body_replay": [
+          13,
+          0,
+          0
+        ]
+      },
+      "self_loops": 1329,
+      "tests": {
+        "commit_self_loop": 1,
+        "count_release_commit": 1,
+        "count_save_commit": 9,
+        "deny_first_approval_after_rollback": 1,
+        "late_approval_added": 30,
+        "late_commit_omitted": 30,
+        "pickup_discards_w": 14,
+        "replay_erases_post": 13,
+        "replay_opens_w": 13,
+        "short_credit": 44,
+        "unobserved_commit": 44
+      }
+    },
+    "single": {
+      "edges": 2166,
+      "edges_to_known_state": 1862,
+      "inputs": 305,
+      "max_C": 1,
+      "phases": {
+        "bank_approves_and_stages": [
+          14,
+          0,
+          0
+        ],
+        "bank_commit": [
+          14,
+          14,
+          16
+        ],
+        "rollback": [
+          14,
+          14,
+          16
+        ],
+        "same_body_replay": [
+          13,
+          0,
+          0
+        ]
+      },
+      "self_loops": 1329,
+      "tests": {
+        "commit_self_loop": 1,
+        "count_release_commit": 1,
+        "count_save_commit": 9,
+        "deny_first_approval_after_rollback": 1,
+        "late_approval_added": 30,
+        "late_commit_omitted": 30,
+        "pickup_discards_w": 14,
+        "replay_erases_post": 13,
+        "replay_opens_w": 13,
+        "short_credit": 44,
+        "unobserved_commit": 44
+      }
+    }
+  },
+  "projection": [
+    {
+      "counts": [
+        579,
+        915,
+        575
+      ],
+      "event": "OTHER",
+      "post": [
+        0,
+        0,
+        0,
+        276,
+        "-"
+      ],
+      "pre": [
+        0,
+        0,
+        0,
+        276,
+        "-"
+      ]
+    },
+    {
+      "counts": [
+        44,
+        64,
+        44
+      ],
+      "event": "deliver_credit",
+      "post": [
+        0,
+        0,
+        0,
+        276,
+        "r"
+      ],
+      "pre": [
+        0,
+        0,
+        0,
+        276,
+        "-"
+      ]
+    },
+    {
+      "counts": [
+        274,
+        442,
+        272
+      ],
+      "event": "OTHER",
+      "post": [
+        0,
+        0,
+        0,
+        276,
+        "r"
+      ],
+      "pre": [
+        0,
+        0,
+        0,
+        276,
+        "r"
+      ]
+    },
+    {
+      "counts": [
+        14,
+        20,
+        14
+      ],
+      "event": "bank_approves_and_stages",
+      "post": [
+        0,
+        0,
+        1,
+        276,
+        "w"
+      ],
+      "pre": [
+        0,
+        0,
+        0,
+        276,
+        "r"
+      ]
+    },
+    {
+      "counts": [
+        14,
+        20,
+        14
+      ],
+      "event": "bank_refuses",
+      "post": [
+        0,
+        0,
+        0,
+        276,
+        "-"
+      ],
+      "pre": [
+        0,
+        0,
+        0,
+        276,
+        "r"
+      ]
+    },
+    {
+      "counts": [
+        30,
+        44,
+        30
+      ],
+      "event": "validation_denied",
+      "post": [
+        0,
+        0,
+        0,
+        276,
+        "-"
+      ],
+      "pre": [
+        0,
+        0,
+        0,
+        276,
+        "r"
+      ]
+    },
+    {
+      "counts": [
+        274,
+        442,
+        272
+      ],
+      "event": "OTHER",
+      "post": [
+        0,
+        0,
+        1,
+        276,
+        "w"
+      ],
+      "pre": [
+        0,
+        0,
+        1,
+        276,
+        "w"
+      ]
+    },
+    {
+      "counts": [
+        44,
+        64,
+        44
+      ],
+      "event": "bank_commit",
+      "post": [
+        1,
+        1,
+        0,
+        410,
+        "-"
+      ],
+      "pre": [
+        0,
+        0,
+        1,
+        276,
+        "w"
+      ]
+    },
+    {
+      "counts": [
+        44,
+        64,
+        44
+      ],
+      "event": "rollback",
+      "post": [
+        0,
+        0,
+        0,
+        276,
+        "-"
+      ],
+      "pre": [
+        0,
+        0,
+        1,
+        276,
+        "w"
+      ]
+    },
+    {
+      "counts": [
+        525,
+        953,
+        523
+      ],
+      "event": "OTHER",
+      "post": [
+        1,
+        1,
+        0,
+        410,
+        "-"
+      ],
+      "pre": [
+        1,
+        1,
+        0,
+        410,
+        "-"
+      ]
+    },
+    {
+      "counts": [
+        41,
+        67,
+        41
+      ],
+      "event": "deliver_credit",
+      "post": [
+        1,
+        1,
+        0,
+        410,
+        "r"
+      ],
+      "pre": [
+        1,
+        1,
+        0,
+        410,
+        "-"
+      ]
+    },
+    {
+      "counts": [
+        242,
+        443,
+        241
+      ],
+      "event": "OTHER",
+      "post": [
+        1,
+        1,
+        0,
+        410,
+        "r"
+      ],
+      "pre": [
+        1,
+        1,
+        0,
+        410,
+        "r"
+      ]
+    },
+    {
+      "counts": [
+        13,
+        21,
+        13
+      ],
+      "event": "same_body_replay",
+      "post": [
+        1,
+        1,
+        0,
+        410,
+        "-"
+      ],
+      "pre": [
+        1,
+        1,
+        0,
+        410,
+        "r"
+      ]
+    },
+    {
+      "counts": [
+        28,
+        46,
+        28
+      ],
+      "event": "validation_denied",
+      "post": [
+        1,
+        1,
+        0,
+        410,
+        "-"
+      ],
+      "pre": [
+        1,
+        1,
+        0,
+        410,
+        "r"
+      ]
+    }
+  ],
+  "replay_control": {
+    "bad": [
+      1,
+      1,
+      1,
+      410,
+      "w"
+    ],
+    "event": "same_body_replay",
+    "failed_invariant_clauses": [
+      "capacity"
+    ],
+    "good": [
+      1,
+      1,
+      0,
+      410,
+      "-"
+    ],
+    "input": [
+      1,
+      1,
+      0,
+      410,
+      "r"
+    ]
+  },
+  "scope": "R1 finite event projection only",
+  "source_sha256": {
+    "p1/README.md": "c2e2c12e5a204a1ea2869141aa6138ec08007697820a5fc45a249c3b2585cd6b",
+    "p1/check.py": "e143a487f868326f43e64729a1a99d983a581bc02bc38e3dad0728c657fe16a1",
+    "p1/plan.json": "c8f239b2cc593db45db9619ffc640814fe1e7d8d3208bae4d488ddd9802c7bef",
+    "p1/results.json": "2cee87c9173986c81cd6ce43e476db1f06445fadd4a086a0958bd659333613a3",
+    "reference/graph.py": "8ec24027f4378ded10eeb27d0f48c03e53e2f55503882fb26396734d7ab43037"
+  },
+  "totals": {
+    "commits": 152,
+    "distinct_commits": 64,
+    "distinct_edges": 3616,
+    "distinct_inputs": 463,
+    "edges": 7926,
+    "inputs": 1073,
+    "late_commits": 104,
+    "other": 6972,
+    "phase": [
+      48,
+      48,
+      56
+    ],
+    "replays": 47
+  },
+  "trace_columns": [
+    "event",
+    "C",
+    "N",
+    "J",
+    "B",
+    "tx",
+    "phase",
+    "in_flight",
+    "out"
+  ],
+  "traces": {
+    "commit": [
+      [
+        "INIT",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        0,
+        0
+      ],
+      [
+        "release_commit",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        0,
+        0
+      ],
+      [
+        "send",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        1,
+        1
+      ],
+      [
+        "deliver_credit",
+        0,
+        0,
+        0,
+        276,
+        "r",
+        0,
+        0,
+        1
+      ],
+      [
+        "bank_approves_and_stages",
+        0,
+        0,
+        1,
+        276,
+        "w",
+        0,
+        0,
+        1
+      ],
+      [
+        "bank_commit",
+        1,
+        1,
+        0,
+        410,
+        "-",
+        0,
+        0,
+        1
+      ]
+    ],
+    "commit_phase1": [
+      [
+        "INIT",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        0,
+        0
+      ],
+      [
+        "release_commit",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        0,
+        0
+      ],
+      [
+        "send",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        1,
+        1
+      ],
+      [
+        "deliver_credit",
+        0,
+        0,
+        0,
+        276,
+        "r",
+        0,
+        0,
+        1
+      ],
+      [
+        "bank_approves_and_stages",
+        0,
+        0,
+        1,
+        276,
+        "w",
+        0,
+        0,
+        1
+      ],
+      [
+        "pickup",
+        0,
+        0,
+        1,
+        276,
+        "w",
+        1,
+        0,
+        1
+      ],
+      [
+        "bank_commit",
+        1,
+        1,
+        0,
+        410,
+        "-",
+        1,
+        0,
+        1
+      ]
+    ],
+    "late_commit": [
+      [
+        "INIT",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        0,
+        0
+      ],
+      [
+        "release_commit",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        0,
+        0
+      ],
+      [
+        "send",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        1,
+        1
+      ],
+      [
+        "deliver_credit",
+        0,
+        0,
+        0,
+        276,
+        "r",
+        0,
+        0,
+        1
+      ],
+      [
+        "bank_approves_and_stages",
+        0,
+        0,
+        1,
+        276,
+        "w",
+        0,
+        0,
+        1
+      ],
+      [
+        "pickup",
+        0,
+        0,
+        1,
+        276,
+        "w",
+        1,
+        0,
+        1
+      ],
+      [
+        "deadline",
+        0,
+        0,
+        1,
+        276,
+        "w",
+        2,
+        0,
+        1
+      ],
+      [
+        "bank_commit",
+        1,
+        1,
+        0,
+        410,
+        "-",
+        2,
+        0,
+        1
+      ]
+    ],
+    "replay": [
+      [
+        "INIT",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        0,
+        0
+      ],
+      [
+        "release_commit",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        0,
+        0
+      ],
+      [
+        "send_with_duplicate",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        2,
+        1
+      ],
+      [
+        "deliver_credit",
+        0,
+        0,
+        0,
+        276,
+        "r",
+        0,
+        1,
+        1
+      ],
+      [
+        "bank_approves_and_stages",
+        0,
+        0,
+        1,
+        276,
+        "w",
+        0,
+        1,
+        1
+      ],
+      [
+        "bank_commit",
+        1,
+        1,
+        0,
+        410,
+        "-",
+        0,
+        1,
+        1
+      ],
+      [
+        "deliver_credit",
+        1,
+        1,
+        0,
+        410,
+        "r",
+        0,
+        0,
+        1
+      ],
+      [
+        "same_body_replay",
+        1,
+        1,
+        0,
+        410,
+        "-",
+        0,
+        0,
+        1
+      ]
+    ],
+    "retry_after_rollback": [
+      [
+        "INIT",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        0,
+        0
+      ],
+      [
+        "release_commit",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        0,
+        0
+      ],
+      [
+        "send_with_duplicate",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        2,
+        1
+      ],
+      [
+        "deliver_credit",
+        0,
+        0,
+        0,
+        276,
+        "r",
+        0,
+        1,
+        1
+      ],
+      [
+        "bank_approves_and_stages",
+        0,
+        0,
+        1,
+        276,
+        "w",
+        0,
+        1,
+        1
+      ],
+      [
+        "rollback",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        1,
+        1
+      ],
+      [
+        "deliver_credit",
+        0,
+        0,
+        0,
+        276,
+        "r",
+        0,
+        0,
+        1
+      ],
+      [
+        "bank_approves_and_stages",
+        0,
+        0,
+        1,
+        276,
+        "w",
+        0,
+        0,
+        1
+      ],
+      [
+        "bank_commit",
+        1,
+        1,
+        0,
+        410,
+        "-",
+        0,
+        0,
+        1
+      ]
+    ],
+    "rollback": [
+      [
+        "INIT",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        0,
+        0
+      ],
+      [
+        "release_commit",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        0,
+        0
+      ],
+      [
+        "send",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        1,
+        1
+      ],
+      [
+        "deliver_credit",
+        0,
+        0,
+        0,
+        276,
+        "r",
+        0,
+        0,
+        1
+      ],
+      [
+        "bank_approves_and_stages",
+        0,
+        0,
+        1,
+        276,
+        "w",
+        0,
+        0,
+        1
+      ],
+      [
+        "rollback",
+        0,
+        0,
+        0,
+        276,
+        "-",
+        0,
+        0,
+        1
+      ]
+    ]
+  }
+}

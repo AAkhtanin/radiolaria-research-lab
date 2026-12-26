@@ -1,0 +1,23 @@
+error: `same_body_replay` has goals that its tactic doesn't prove
+   --> target/src/lib.rt:142:1
+    |
+142 | pub fn same_body_replay(s: Owner, phase: u8) -> Owner
+    | ^
+      this-call : ThisCall
+      args : { s : TupleOf (cons ℕ (cons ℕ (cons ℕ (cons ℕ nil)))); phase : ℕ; }
+      requires : ⟦history : s.0 ≡ s.3; stage : s.2 ≤ 2; room : s.0 + specs.j s.2 ≤ 1; money : s.1 ≡ 276 + 134 * s.0; source : s.2 ≡ 1; early : phase ≡ 0; posts : s.0 ≡ 1⟧ where s = args.s, phase = args.phase
+      ranges : { s-field-0 : args.s.0 < (2 ^ 8); s-field-1 : args.s.1 < (2 ^ 16); s-field-2 : args.s.2 < (2 ^ 8); s-field-3 : args.s.3 < (2 ^ 8); phase : args.phase < (2 ^ 8); }
+    goal returns-clause-capacity, line 159 : ⟦result.0 + specs.j result.2 ≤ 1⟧ where result = { 0 = args.s.0; 1 = args.s.1; 2 = 2; 3 = args.s.3; }
+      -- change the statement, or bring in a hypothesis that rules out the values shown — `grind_qf`: the goal does not follow.
+      -- The hypotheses hold, and the goal fails, where it asks for `Rattle.radik_p1.contracts.same_body_replay-ensures-capacity {𝓁} record {} known.this-call known.args.s known.args.phase (known.args.s.0, known.args.s.1, 2, known.args.s.3)`
+      -- at `known.args.s.0` = `1`, `known.args.s.3` = `1`, `known.args.s.2` = `1`, `Prim.Native.Nat.compare known.args.s.2 2` = `Prim.Native.Nat.lt`, `native.Bool.eqb known.args.s.2 2` = `std.Bool.false`, `known.args.s.1` = `410`, `Rattle.radik_p1.specs.j known.args.s.2` = `0`, `known.args.phase` = `0`
+    if a goal is false, fix the code, its contract or an invariant
+    otherwise answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.radik_p1.crate.needs use same_body_replay-returns-clause-capacity-goal
+      pub same_body_replay-returns-clause-capacity {𝓁} : same_body_replay-returns-clause-capacity-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      same_body_replay-returns-clause-capacity known = grind_qf
+
+found 1 error

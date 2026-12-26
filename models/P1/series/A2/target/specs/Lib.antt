@@ -1,0 +1,6 @@
+from Prim.Native.Nat use ℕ
+from native.Bool use eqb
+from std.Bool use cond
+
+abbrev pub j : ℕ → ℕ
+j t = cond (eqb t 2) 1 0

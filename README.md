@@ -13,3 +13,9 @@ See the [project license](LICENSE), the [Rattle notice](upstream/NOTICE) and its
 Reopening must preserve the recorded facts. Changing one byte leaves every answer admitted. The proof of silence detects the extra command.
 
 Admitted answers A / B / A2 · 13 / 13 / 13. Expected refusal `reopen-returns-clause-silent`.
+
+## [P1](models/P1) · Keep posting authority unique across replays
+
+A rollback permits a later attempt. A completed posting must not grant renewed authority for the same case. The finite bridge also checks 7,926 transitions.
+
+Admitted answers A / B / A2 · 75 / 74 / 75. Expected refusal `same_body_replay-returns-clause-capacity`.

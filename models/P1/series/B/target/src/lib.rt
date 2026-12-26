@@ -1,0 +1,178 @@
+#![targets("x86_64-linux")]
+// R3.2. One ledger, one full credit. N, balance, transaction, history counter C.
+// Transaction 0 = idle, 1 = received, 2 = authorised and staged.
+// Event choice belongs to the caller. C is a separate history monitor.
+pub type Owner = (u8, u16, u8, u8);
+
+#[total]
+pub fn initial() -> Owner
+    ensures capacity { result.0 + specs.j result.2 ≤ 1 }
+    ensures count { result.0 ≡ result.3 }
+    ensures balance { result.1 ≡ 276 + 134 * result.0 }
+    ensures range { result.2 ≤ 2 }
+    ensures effects { result.0 ≡ 0 }
+    ensures funds { result.1 ≡ 276 }
+    ensures destination { result.2 ≡ 0 }
+    ensures clock { result.3 ≡ 0 }
+{
+    (0, 276, 0, 0)
+}
+
+#[total]
+pub fn deliver_credit(s: Owner, in_flight: u8) -> Owner
+    requires history { s.0 ≡ s.3 }
+    requires stage { s.2 ≤ 2 }
+    requires room { s.0 + specs.j s.2 ≤ 1 }
+    requires money { s.1 ≡ 276 + 134 * s.0 }
+    requires source { s.2 ≡ 0 }
+    requires packet { 0 < in_flight }
+    ensures capacity { result.0 + specs.j result.2 ≤ 1 }
+    ensures count { result.0 ≡ result.3 }
+    ensures balance { result.1 ≡ 276 + 134 * result.0 }
+    ensures range { result.2 ≤ 2 }
+    ensures effects { result.0 ≡ s.0 }
+    ensures funds { result.1 ≡ s.1 }
+    ensures destination { result.2 ≡ 1 }
+    ensures clock { result.3 ≡ s.3 }
+{
+    (s.0, s.1, 1, s.3)
+}
+
+#[total]
+pub fn validation_denied(s: Owner, phase: u8) -> Owner
+    requires history { s.0 ≡ s.3 }
+    requires stage { s.2 ≤ 2 }
+    requires room { s.0 + specs.j s.2 ≤ 1 }
+    requires money { s.1 ≡ 276 + 134 * s.0 }
+    requires source { s.2 ≡ 1 }
+    requires late { 0 < phase }
+    ensures capacity { result.0 + specs.j result.2 ≤ 1 }
+    ensures count { result.0 ≡ result.3 }
+    ensures balance { result.1 ≡ 276 + 134 * result.0 }
+    ensures range { result.2 ≤ 2 }
+    ensures effects { result.0 ≡ s.0 }
+    ensures funds { result.1 ≡ s.1 }
+    ensures destination { result.2 ≡ 0 }
+    ensures clock { result.3 ≡ s.3 }
+{
+    (s.0, s.1, 0, s.3)
+}
+
+#[total]
+pub fn bank_refuses(s: Owner, phase: u8) -> Owner
+    requires history { s.0 ≡ s.3 }
+    requires stage { s.2 ≤ 2 }
+    requires room { s.0 + specs.j s.2 ≤ 1 }
+    requires money { s.1 ≡ 276 + 134 * s.0 }
+    requires source { s.2 ≡ 1 }
+    requires early { phase ≡ 0 }
+    requires posts { s.0 ≡ 0 }
+    ensures capacity { result.0 + specs.j result.2 ≤ 1 }
+    ensures count { result.0 ≡ result.3 }
+    ensures balance { result.1 ≡ 276 + 134 * result.0 }
+    ensures range { result.2 ≤ 2 }
+    ensures effects { result.0 ≡ s.0 }
+    ensures funds { result.1 ≡ s.1 }
+    ensures destination { result.2 ≡ 0 }
+    ensures clock { result.3 ≡ s.3 }
+{
+    (s.0, s.1, 0, s.3)
+}
+
+#[total]
+pub fn bank_approves_and_stages(s: Owner, phase: u8) -> Owner
+    requires history { s.0 ≡ s.3 }
+    requires stage { s.2 ≤ 2 }
+    requires room { s.0 + specs.j s.2 ≤ 1 }
+    requires money { s.1 ≡ 276 + 134 * s.0 }
+    requires source { s.2 ≡ 1 }
+    requires early { phase ≡ 0 }
+    requires posts { s.0 ≡ 0 }
+    ensures capacity { result.0 + specs.j result.2 ≤ 1 }
+    ensures count { result.0 ≡ result.3 }
+    ensures balance { result.1 ≡ 276 + 134 * result.0 }
+    ensures range { result.2 ≤ 2 }
+    ensures effects { result.0 ≡ s.0 }
+    ensures funds { result.1 ≡ s.1 }
+    ensures destination { result.2 ≡ 2 }
+    ensures clock { result.3 ≡ s.3 }
+{
+    (s.0, s.1, 2, s.3)
+}
+
+#[total]
+pub fn rollback(s: Owner) -> Owner
+    requires history { s.0 ≡ s.3 }
+    requires stage { s.2 ≤ 2 }
+    requires room { s.0 + specs.j s.2 ≤ 1 }
+    requires money { s.1 ≡ 276 + 134 * s.0 }
+    requires source { s.2 ≡ 2 }
+    ensures capacity { result.0 + specs.j result.2 ≤ 1 }
+    ensures count { result.0 ≡ result.3 }
+    ensures balance { result.1 ≡ 276 + 134 * result.0 }
+    ensures range { result.2 ≤ 2 }
+    ensures effects { result.0 ≡ s.0 }
+    ensures funds { result.1 ≡ s.1 }
+    ensures destination { result.2 ≡ 0 }
+    ensures clock { result.3 ≡ s.3 }
+{
+    (s.0, s.1, 0, s.3)
+}
+
+#[total]
+pub fn bank_commit(s: Owner) -> Owner
+    requires history { s.0 ≡ s.3 }
+    requires stage { s.2 ≤ 2 }
+    requires room { s.0 + specs.j s.2 ≤ 1 }
+    requires money { s.1 ≡ 276 + 134 * s.0 }
+    requires source { s.2 ≡ 2 }
+    ensures capacity { result.0 + specs.j result.2 ≤ 1 }
+    ensures count { result.0 ≡ result.3 }
+    ensures balance { result.1 ≡ 276 + 134 * result.0 }
+    ensures range { result.2 ≤ 2 }
+    ensures effects { result.0 ≡ s.0 + 1 }
+    ensures funds { result.1 ≡ s.1 + 134 }
+    ensures destination { result.2 ≡ 0 }
+    ensures clock { result.3 ≡ s.3 + 1 }
+{
+    (s.0 + 1, s.1 + 134, 0, s.3 + 1)
+}
+
+#[total]
+pub fn same_body_replay(s: Owner, phase: u8) -> Owner
+    requires history { s.0 ≡ s.3 }
+    requires stage { s.2 ≤ 2 }
+    requires room { s.0 + specs.j s.2 ≤ 1 }
+    requires money { s.1 ≡ 276 + 134 * s.0 }
+    requires source { s.2 ≡ 1 }
+    requires early { phase ≡ 0 }
+    requires posts { s.0 ≡ 1 }
+    ensures capacity { result.0 + specs.j result.2 ≤ 1 }
+    ensures count { result.0 ≡ result.3 }
+    ensures balance { result.1 ≡ 276 + 134 * result.0 }
+    ensures range { result.2 ≤ 2 }
+    ensures effects { result.0 ≡ s.0 }
+    ensures funds { result.1 ≡ s.1 }
+    ensures consumed { ¬ (result.2 ≡ 1) }
+    ensures clock { result.3 ≡ s.3 }
+{
+    (s.0, s.1, 2, s.3)
+}
+
+#[total]
+pub fn other(s: Owner) -> Owner
+    requires history { s.0 ≡ s.3 }
+    requires stage { s.2 ≤ 2 }
+    requires room { s.0 + specs.j s.2 ≤ 1 }
+    requires money { s.1 ≡ 276 + 134 * s.0 }
+    ensures capacity { result.0 + specs.j result.2 ≤ 1 }
+    ensures count { result.0 ≡ result.3 }
+    ensures balance { result.1 ≡ 276 + 134 * result.0 }
+    ensures range { result.2 ≤ 2 }
+    ensures effects { result.0 ≡ s.0 }
+    ensures funds { result.1 ≡ s.1 }
+    ensures destination { result.2 ≡ s.2 }
+    ensures clock { result.3 ≡ s.3 }
+{
+    s
+}

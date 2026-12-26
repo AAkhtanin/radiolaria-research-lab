@@ -1,0 +1,11 @@
+--- a/src/lib.rt
++++ b/src/lib.rt
+@@ -156,7 +156,7 @@
+     ensures consumed { ¬ (result.2 ≡ 1) }
+     ensures clock { result.3 ≡ s.3 }
+ {
+-    (s.0, s.1, 0, s.3)
++    (s.0, s.1, 2, s.3)
+ }
+ 
+ #[total]

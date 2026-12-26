@@ -1,0 +1,869 @@
+{
+  "P1": "OPEN",
+  "abstract_edges": [
+    [
+      [
+        0,
+        276,
+        "-"
+      ],
+      "deliver_credit",
+      [
+        0,
+        276,
+        "r"
+      ]
+    ],
+    [
+      [
+        0,
+        276,
+        "r"
+      ],
+      "bank_approves_and_stages",
+      [
+        0,
+        276,
+        "w"
+      ]
+    ],
+    [
+      [
+        0,
+        276,
+        "r"
+      ],
+      "bank_refuses",
+      [
+        0,
+        276,
+        "-"
+      ]
+    ],
+    [
+      [
+        0,
+        276,
+        "r"
+      ],
+      "validation_denied",
+      [
+        0,
+        276,
+        "-"
+      ]
+    ],
+    [
+      [
+        0,
+        276,
+        "w"
+      ],
+      "bank_commit",
+      [
+        1,
+        410,
+        "-"
+      ]
+    ],
+    [
+      [
+        0,
+        276,
+        "w"
+      ],
+      "rollback",
+      [
+        0,
+        276,
+        "-"
+      ]
+    ],
+    [
+      [
+        1,
+        410,
+        "-"
+      ],
+      "deliver_credit",
+      [
+        1,
+        410,
+        "r"
+      ]
+    ],
+    [
+      [
+        1,
+        410,
+        "r"
+      ],
+      "same_body_replay",
+      [
+        1,
+        410,
+        "-"
+      ]
+    ],
+    [
+      [
+        1,
+        410,
+        "r"
+      ],
+      "validation_denied",
+      [
+        1,
+        410,
+        "-"
+      ]
+    ]
+  ],
+  "native": "NOT_RUN",
+  "profiles": {
+    "duplicate": {
+      "commits_after_phase0": 44,
+      "controls": {
+        "commit_noop": "DELTA_COUNT",
+        "double_commit": "DELTA_COUNT",
+        "dropped_commit": "COVERAGE",
+        "erase_prior_credit": "DELTA_COUNT",
+        "live_reservation_after_commit": "PHASE",
+        "prepopulated": "INIT",
+        "replay_credits": "DELTA_COUNT",
+        "rollback_credits": "DELTA_COUNT",
+        "second_stage": "GUARD",
+        "wrong_amount": "DELTA_BALANCE"
+      },
+      "edges": 3605,
+      "inputs": 463,
+      "labels": {
+        "bank_approves_and_stages": 20,
+        "bank_commit": 64,
+        "bank_refuses": 20,
+        "deadline": 145,
+        "deliver_credit": 131,
+        "inspect": 463,
+        "late_reject": 6,
+        "lookup_authorized": 22,
+        "lookup_blocked": 405,
+        "lookup_refused": 22,
+        "lose_credit": 195,
+        "lose_query": 173,
+        "lose_reply": 18,
+        "no_original_evidence": 64,
+        "pickup": 145,
+        "query_expired": 67,
+        "read_original": 42,
+        "reject_unrelated": 382,
+        "release_commit": 1,
+        "release_denied": 462,
+        "reopen": 463,
+        "rollback": 64,
+        "same_body_replay": 21,
+        "save_commit": 18,
+        "save_rollback_and_discard": 18,
+        "send": 3,
+        "send_query": 33,
+        "send_query_with_duplicate": 33,
+        "send_with_duplicate": 3,
+        "validate_reply": 12,
+        "validation_denied": 90
+      },
+      "traces": {
+        "commit": [
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            1,
+            410,
+            "-"
+          ]
+        ],
+        "late_commit": [
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            1,
+            410,
+            "-"
+          ]
+        ],
+        "replay": [
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            1,
+            410,
+            "-"
+          ],
+          [
+            1,
+            410,
+            "r"
+          ],
+          [
+            1,
+            410,
+            "-"
+          ]
+        ],
+        "retry_after_rollback": [
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            1,
+            410,
+            "-"
+          ]
+        ],
+        "rollback": [
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ]
+        ]
+      }
+    },
+    "ordinal": {
+      "commits_after_phase0": 30,
+      "controls": {
+        "commit_noop": "DELTA_COUNT",
+        "double_commit": "DELTA_COUNT",
+        "dropped_commit": "COVERAGE",
+        "erase_prior_credit": "DELTA_COUNT",
+        "live_reservation_after_commit": "PHASE",
+        "prepopulated": "INIT",
+        "replay_credits": "DELTA_COUNT",
+        "rollback_credits": "DELTA_COUNT",
+        "second_stage": "GUARD",
+        "wrong_amount": "DELTA_BALANCE"
+      },
+      "edges": 2155,
+      "inputs": 305,
+      "labels": {
+        "bank_approves_and_stages": 14,
+        "bank_commit": 44,
+        "bank_refuses": 14,
+        "deadline": 97,
+        "deliver_credit": 85,
+        "inspect": 305,
+        "late_reject": 3,
+        "lookup_authorized": 11,
+        "lookup_blocked": 258,
+        "lookup_refused": 11,
+        "lose_credit": 129,
+        "lose_query": 33,
+        "lose_reply": 9,
+        "no_original_evidence": 16,
+        "pickup": 97,
+        "query_expired": 11,
+        "read_original": 6,
+        "reject_unrelated": 224,
+        "release_commit": 1,
+        "release_denied": 304,
+        "reopen": 305,
+        "rollback": 44,
+        "same_body_replay": 13,
+        "save_commit": 9,
+        "save_rollback_and_discard": 9,
+        "send": 3,
+        "send_query": 33,
+        "send_with_duplicate": 3,
+        "validate_reply": 6,
+        "validation_denied": 58
+      },
+      "traces": {
+        "commit": [
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            1,
+            410,
+            "-"
+          ]
+        ],
+        "late_commit": [
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            1,
+            410,
+            "-"
+          ]
+        ],
+        "replay": [
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            1,
+            410,
+            "-"
+          ],
+          [
+            1,
+            410,
+            "r"
+          ],
+          [
+            1,
+            410,
+            "-"
+          ]
+        ],
+        "retry_after_rollback": [
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            1,
+            410,
+            "-"
+          ]
+        ],
+        "rollback": [
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ]
+        ]
+      }
+    },
+    "single": {
+      "commits_after_phase0": 30,
+      "controls": {
+        "commit_noop": "DELTA_COUNT",
+        "double_commit": "DELTA_COUNT",
+        "dropped_commit": "COVERAGE",
+        "erase_prior_credit": "DELTA_COUNT",
+        "live_reservation_after_commit": "PHASE",
+        "prepopulated": "INIT",
+        "replay_credits": "DELTA_COUNT",
+        "rollback_credits": "DELTA_COUNT",
+        "second_stage": "GUARD",
+        "wrong_amount": "DELTA_BALANCE"
+      },
+      "edges": 2166,
+      "inputs": 305,
+      "labels": {
+        "bank_approves_and_stages": 14,
+        "bank_commit": 44,
+        "bank_refuses": 14,
+        "deadline": 97,
+        "deliver_credit": 85,
+        "inspect": 305,
+        "late_reject": 3,
+        "lookup_authorized": 22,
+        "lookup_blocked": 247,
+        "lookup_refused": 22,
+        "lose_credit": 129,
+        "lose_query": 33,
+        "lose_reply": 9,
+        "no_original_evidence": 16,
+        "pickup": 97,
+        "query_expired": 11,
+        "read_original": 6,
+        "reject_unrelated": 224,
+        "release_commit": 1,
+        "release_denied": 304,
+        "reopen": 305,
+        "rollback": 44,
+        "same_body_replay": 13,
+        "save_commit": 9,
+        "save_rollback_and_discard": 9,
+        "send": 3,
+        "send_query": 33,
+        "send_with_duplicate": 3,
+        "validate_reply": 6,
+        "validation_denied": 58
+      },
+      "traces": {
+        "commit": [
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            1,
+            410,
+            "-"
+          ]
+        ],
+        "late_commit": [
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            1,
+            410,
+            "-"
+          ]
+        ],
+        "replay": [
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            1,
+            410,
+            "-"
+          ],
+          [
+            1,
+            410,
+            "r"
+          ],
+          [
+            1,
+            410,
+            "-"
+          ]
+        ],
+        "retry_after_rollback": [
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            1,
+            410,
+            "-"
+          ]
+        ],
+        "rollback": [
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ],
+          [
+            0,
+            276,
+            "r"
+          ],
+          [
+            0,
+            276,
+            "w"
+          ],
+          [
+            0,
+            276,
+            "-"
+          ]
+        ]
+      }
+    }
+  },
+  "scope": "Python owner projection and R1 edges only",
+  "separate_alias_toy": {
+    "operation_id_only": 2,
+    "same_debit_new_id": 1
+  }
+}

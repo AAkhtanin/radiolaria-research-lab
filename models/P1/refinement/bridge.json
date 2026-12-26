@@ -1,0 +1,665 @@
+{
+  "classes": [
+    {
+      "call": "deliver_credit",
+      "count": 152,
+      "outputs": {
+        "A": [
+          0,
+          276,
+          1,
+          0
+        ],
+        "A2": [
+          0,
+          276,
+          1,
+          0
+        ],
+        "B": [
+          0,
+          276,
+          1,
+          0
+        ]
+      },
+      "post": [
+        0,
+        276,
+        1,
+        0
+      ],
+      "pre": [
+        0,
+        276,
+        0,
+        0
+      ]
+    },
+    {
+      "call": "other",
+      "count": 2069,
+      "outputs": {
+        "A": [
+          0,
+          276,
+          0,
+          0
+        ],
+        "A2": [
+          0,
+          276,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          276,
+          0,
+          0
+        ]
+      },
+      "post": [
+        0,
+        276,
+        0,
+        0
+      ],
+      "pre": [
+        0,
+        276,
+        0,
+        0
+      ]
+    },
+    {
+      "call": "bank_approves_and_stages",
+      "count": 48,
+      "outputs": {
+        "A": [
+          0,
+          276,
+          2,
+          0
+        ],
+        "A2": [
+          0,
+          276,
+          2,
+          0
+        ],
+        "B": [
+          0,
+          276,
+          2,
+          0
+        ]
+      },
+      "post": [
+        0,
+        276,
+        2,
+        0
+      ],
+      "pre": [
+        0,
+        276,
+        1,
+        0
+      ]
+    },
+    {
+      "call": "bank_refuses",
+      "count": 48,
+      "outputs": {
+        "A": [
+          0,
+          276,
+          0,
+          0
+        ],
+        "A2": [
+          0,
+          276,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          276,
+          0,
+          0
+        ]
+      },
+      "post": [
+        0,
+        276,
+        0,
+        0
+      ],
+      "pre": [
+        0,
+        276,
+        1,
+        0
+      ]
+    },
+    {
+      "call": "other",
+      "count": 988,
+      "outputs": {
+        "A": [
+          0,
+          276,
+          1,
+          0
+        ],
+        "A2": [
+          0,
+          276,
+          1,
+          0
+        ],
+        "B": [
+          0,
+          276,
+          1,
+          0
+        ]
+      },
+      "post": [
+        0,
+        276,
+        1,
+        0
+      ],
+      "pre": [
+        0,
+        276,
+        1,
+        0
+      ]
+    },
+    {
+      "call": "validation_denied",
+      "count": 104,
+      "outputs": {
+        "A": [
+          0,
+          276,
+          0,
+          0
+        ],
+        "A2": [
+          0,
+          276,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          276,
+          0,
+          0
+        ]
+      },
+      "post": [
+        0,
+        276,
+        0,
+        0
+      ],
+      "pre": [
+        0,
+        276,
+        1,
+        0
+      ]
+    },
+    {
+      "call": "bank_commit",
+      "count": 152,
+      "outputs": {
+        "A": [
+          1,
+          410,
+          0,
+          1
+        ],
+        "A2": [
+          1,
+          410,
+          0,
+          1
+        ],
+        "B": [
+          1,
+          410,
+          0,
+          1
+        ]
+      },
+      "post": [
+        1,
+        410,
+        0,
+        1
+      ],
+      "pre": [
+        0,
+        276,
+        2,
+        0
+      ]
+    },
+    {
+      "call": "other",
+      "count": 988,
+      "outputs": {
+        "A": [
+          0,
+          276,
+          2,
+          0
+        ],
+        "A2": [
+          0,
+          276,
+          2,
+          0
+        ],
+        "B": [
+          0,
+          276,
+          2,
+          0
+        ]
+      },
+      "post": [
+        0,
+        276,
+        2,
+        0
+      ],
+      "pre": [
+        0,
+        276,
+        2,
+        0
+      ]
+    },
+    {
+      "call": "rollback",
+      "count": 152,
+      "outputs": {
+        "A": [
+          0,
+          276,
+          0,
+          0
+        ],
+        "A2": [
+          0,
+          276,
+          0,
+          0
+        ],
+        "B": [
+          0,
+          276,
+          0,
+          0
+        ]
+      },
+      "post": [
+        0,
+        276,
+        0,
+        0
+      ],
+      "pre": [
+        0,
+        276,
+        2,
+        0
+      ]
+    },
+    {
+      "call": "deliver_credit",
+      "count": 149,
+      "outputs": {
+        "A": [
+          1,
+          410,
+          1,
+          1
+        ],
+        "A2": [
+          1,
+          410,
+          1,
+          1
+        ],
+        "B": [
+          1,
+          410,
+          1,
+          1
+        ]
+      },
+      "post": [
+        1,
+        410,
+        1,
+        1
+      ],
+      "pre": [
+        1,
+        410,
+        0,
+        1
+      ]
+    },
+    {
+      "call": "other",
+      "count": 2001,
+      "outputs": {
+        "A": [
+          1,
+          410,
+          0,
+          1
+        ],
+        "A2": [
+          1,
+          410,
+          0,
+          1
+        ],
+        "B": [
+          1,
+          410,
+          0,
+          1
+        ]
+      },
+      "post": [
+        1,
+        410,
+        0,
+        1
+      ],
+      "pre": [
+        1,
+        410,
+        0,
+        1
+      ]
+    },
+    {
+      "call": "other",
+      "count": 926,
+      "outputs": {
+        "A": [
+          1,
+          410,
+          1,
+          1
+        ],
+        "A2": [
+          1,
+          410,
+          1,
+          1
+        ],
+        "B": [
+          1,
+          410,
+          1,
+          1
+        ]
+      },
+      "post": [
+        1,
+        410,
+        1,
+        1
+      ],
+      "pre": [
+        1,
+        410,
+        1,
+        1
+      ]
+    },
+    {
+      "call": "same_body_replay",
+      "count": 47,
+      "outputs": {
+        "A": [
+          1,
+          410,
+          0,
+          1
+        ],
+        "A2": [
+          1,
+          410,
+          0,
+          1
+        ],
+        "B": [
+          1,
+          410,
+          2,
+          1
+        ]
+      },
+      "post": [
+        1,
+        410,
+        0,
+        1
+      ],
+      "pre": [
+        1,
+        410,
+        1,
+        1
+      ]
+    },
+    {
+      "call": "validation_denied",
+      "count": 102,
+      "outputs": {
+        "A": [
+          1,
+          410,
+          0,
+          1
+        ],
+        "A2": [
+          1,
+          410,
+          0,
+          1
+        ],
+        "B": [
+          1,
+          410,
+          0,
+          1
+        ]
+      },
+      "post": [
+        1,
+        410,
+        0,
+        1
+      ],
+      "pre": [
+        1,
+        410,
+        1,
+        1
+      ]
+    }
+  ],
+  "mutation_offset": 5501,
+  "owner_columns": [
+    "N",
+    "B",
+    "tx",
+    "C"
+  ],
+  "scope": "finite evaluation of parsed target source, not compiler execution",
+  "target_specs_sha256": "3e7af21fe56ce18e4b89944b44d7ce432108c5b47b900d51597b0ee58c841314",
+  "tx": {
+    "-": 0,
+    "r": 1,
+    "w": 2
+  },
+  "variants": {
+    "A": {
+      "profiles": {
+        "duplicate": {
+          "calls": 3605,
+          "failed_ensures": {},
+          "inputs": 463,
+          "output_mismatches": 0
+        },
+        "ordinal": {
+          "calls": 2155,
+          "failed_ensures": {},
+          "inputs": 305,
+          "output_mismatches": 0
+        },
+        "single": {
+          "calls": 2166,
+          "failed_ensures": {},
+          "inputs": 305,
+          "output_mismatches": 0
+        }
+      },
+      "replay_destinations": {
+        "allowed_tx": [
+          0
+        ],
+        "fixed_N_B_C": [
+          1,
+          410,
+          1
+        ],
+        "phase": 0,
+        "pre": [
+          1,
+          410,
+          1,
+          1
+        ],
+        "rejected_by_clause": {
+          "capacity": 1,
+          "consumed": 1,
+          "range": 253
+        }
+      },
+      "source_sha256": "0194189621af4b2d3d18e48b3784dc64c01d147a2d9ed6c1c6295042c1dffa95"
+    },
+    "A2": {
+      "profiles": {
+        "duplicate": {
+          "calls": 3605,
+          "failed_ensures": {},
+          "inputs": 463,
+          "output_mismatches": 0
+        },
+        "ordinal": {
+          "calls": 2155,
+          "failed_ensures": {},
+          "inputs": 305,
+          "output_mismatches": 0
+        },
+        "single": {
+          "calls": 2166,
+          "failed_ensures": {},
+          "inputs": 305,
+          "output_mismatches": 0
+        }
+      },
+      "replay_destinations": {
+        "allowed_tx": [
+          0
+        ],
+        "fixed_N_B_C": [
+          1,
+          410,
+          1
+        ],
+        "phase": 0,
+        "pre": [
+          1,
+          410,
+          1,
+          1
+        ],
+        "rejected_by_clause": {
+          "capacity": 1,
+          "consumed": 1,
+          "range": 253
+        }
+      },
+      "source_sha256": "0194189621af4b2d3d18e48b3784dc64c01d147a2d9ed6c1c6295042c1dffa95"
+    },
+    "B": {
+      "profiles": {
+        "duplicate": {
+          "calls": 3605,
+          "failed_ensures": {
+            "capacity": 21
+          },
+          "inputs": 463,
+          "output_mismatches": 21
+        },
+        "ordinal": {
+          "calls": 2155,
+          "failed_ensures": {
+            "capacity": 13
+          },
+          "inputs": 305,
+          "output_mismatches": 13
+        },
+        "single": {
+          "calls": 2166,
+          "failed_ensures": {
+            "capacity": 13
+          },
+          "inputs": 305,
+          "output_mismatches": 13
+        }
+      },
+      "replay_destinations": {
+        "allowed_tx": [
+          0
+        ],
+        "fixed_N_B_C": [
+          1,
+          410,
+          1
+        ],
+        "phase": 0,
+        "pre": [
+          1,
+          410,
+          1,
+          1
+        ],
+        "rejected_by_clause": {
+          "capacity": 1,
+          "consumed": 1,
+          "range": 253
+        }
+      },
+      "source_sha256": "49a0fbbbd40347e104bfe5d50b3a9b019e4cad112da20925196347a696dfbaef"
+    }
+  }
+}

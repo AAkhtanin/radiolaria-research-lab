@@ -1,0 +1,504 @@
+{
+  "library": "radik_p1",
+  "phase": "A2",
+  "steps": [
+    {
+      "argv": [
+        "./rattle",
+        "contracts",
+        "--crate-name",
+        "radik_p1",
+        "--library-crates",
+        "core",
+        "--output",
+        "out/radik_p1.contracts",
+        "--threads",
+        "4",
+        "--logic-hashes",
+        "logic.hashes",
+        "--logic",
+        "std=antt/lib/src",
+        "--logic",
+        "native=antt/lib/native/src",
+        "--logic",
+        "collections=antt/port/collections/src",
+        "--logic",
+        "seplogic=antt/port/seplogic/src",
+        "--logic",
+        "RattleIntegers=logic/semantics/integers/src",
+        "--logic",
+        "RattleTrees=logic/semantics/trees/src",
+        "--logic",
+        "RattleIeee=logic/semantics/ieee/src",
+        "--logic",
+        "RattleLanguage=logic/semantics/language/src",
+        "--logic",
+        "RattleTypeCheck=logic/guarantees/typecheck/src",
+        "--logic",
+        "RattleMemory=logic/semantics/memory/src",
+        "--logic",
+        "RattleDenotation=logic/semantics/denotation/src",
+        "--logic",
+        "RattleMachine=logic/semantics/machine/src",
+        "--logic",
+        "RattleGuarantees=logic/guarantees/src",
+        "--logic",
+        "RattleLinuxInputs=logic/linux/inputs/src",
+        "--logic",
+        "RattleAssembly=logic/assembly/src",
+        "--logic",
+        "RattleRoutines=logic/routines/src",
+        "--logic",
+        "RattleCallTable=external/call_table/src",
+        "--logic",
+        "RattleLinux=logic/linux/calls/src",
+        "--logic",
+        "RattleAssertions=logic/assertions/src",
+        "--logic",
+        "RattleTriples=logic/triples/src",
+        "--logic",
+        "RattleOwnership=logic/ownership/src",
+        "--logic",
+        "RattleSpecs=logic/specs/src",
+        "--logic",
+        "RattleLinuxSignatures=logic/linux/signatures/src",
+        "--logic",
+        "RattleDescriptions=logic/descriptions/src",
+        "--logic",
+        "RattleGenerated=logic/generated/src",
+        "--logic",
+        "RattleSep=logic/sep/src",
+        "--logic",
+        "RattleTypes=logic/types/src",
+        "--logic",
+        "RattleContracts=logic/contracts/src",
+        "--logic",
+        "RattleStatements=logic/statements/src",
+        "--logic",
+        "RattleCoroutines=logic/coroutines/src",
+        "--logic",
+        "RattleTyping=logic/typing/src",
+        "--logic",
+        "RattleFutures=logic/futures/src",
+        "--logic",
+        "RattleGlue=logic/glue/src",
+        "--logic",
+        "reals=antt/lib/reals/src",
+        "--logic",
+        "RattleFloats=logic/floats/src",
+        "--logic",
+        "RattleForeign=logic/foreign/src",
+        "--logic",
+        "RattleSwapping=logic/swapping/src",
+        "--logic",
+        "text=antt/lib/native-text/src",
+        "--logic",
+        "RattleChecker=logic/checker/src",
+        "--logic",
+        "RattleLinuxDescriptors=logic/linux/descriptors/src",
+        "--logic",
+        "RattleReordering=logic/reordering/src",
+        "--checked-logic",
+        "logic.checked",
+        "--interface",
+        "core.rti",
+        "--contracts",
+        "core.contracts",
+        "--antt",
+        "Lib.antt=target/specs/Lib.antt",
+        "--untracked",
+        "target/src/lib.rt"
+      ],
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "step": "contracts"
+    },
+    {
+      "argv": [
+        "./rattle",
+        "theorem",
+        "--crate-name",
+        "radik_p1",
+        "--output",
+        "out/radik_p1.theorem",
+        "--threads",
+        "4",
+        "--logic-hashes",
+        "logic.hashes",
+        "--logic",
+        "std=antt/lib/src",
+        "--logic",
+        "native=antt/lib/native/src",
+        "--logic",
+        "collections=antt/port/collections/src",
+        "--logic",
+        "seplogic=antt/port/seplogic/src",
+        "--logic",
+        "RattleIntegers=logic/semantics/integers/src",
+        "--logic",
+        "RattleTrees=logic/semantics/trees/src",
+        "--logic",
+        "RattleIeee=logic/semantics/ieee/src",
+        "--logic",
+        "RattleLanguage=logic/semantics/language/src",
+        "--logic",
+        "RattleTypeCheck=logic/guarantees/typecheck/src",
+        "--logic",
+        "RattleMemory=logic/semantics/memory/src",
+        "--logic",
+        "RattleDenotation=logic/semantics/denotation/src",
+        "--logic",
+        "RattleMachine=logic/semantics/machine/src",
+        "--logic",
+        "RattleGuarantees=logic/guarantees/src",
+        "--logic",
+        "RattleLinuxInputs=logic/linux/inputs/src",
+        "--logic",
+        "RattleAssembly=logic/assembly/src",
+        "--logic",
+        "RattleRoutines=logic/routines/src",
+        "--logic",
+        "RattleCallTable=external/call_table/src",
+        "--logic",
+        "RattleLinux=logic/linux/calls/src",
+        "--logic",
+        "RattleAssertions=logic/assertions/src",
+        "--logic",
+        "RattleTriples=logic/triples/src",
+        "--logic",
+        "RattleOwnership=logic/ownership/src",
+        "--logic",
+        "RattleSpecs=logic/specs/src",
+        "--logic",
+        "RattleLinuxSignatures=logic/linux/signatures/src",
+        "--logic",
+        "RattleDescriptions=logic/descriptions/src",
+        "--logic",
+        "RattleGenerated=logic/generated/src",
+        "--logic",
+        "RattleSep=logic/sep/src",
+        "--logic",
+        "RattleTypes=logic/types/src",
+        "--logic",
+        "RattleContracts=logic/contracts/src",
+        "--logic",
+        "RattleStatements=logic/statements/src",
+        "--logic",
+        "RattleCoroutines=logic/coroutines/src",
+        "--logic",
+        "RattleTyping=logic/typing/src",
+        "--logic",
+        "RattleFutures=logic/futures/src",
+        "--logic",
+        "RattleGlue=logic/glue/src",
+        "--logic",
+        "reals=antt/lib/reals/src",
+        "--logic",
+        "RattleFloats=logic/floats/src",
+        "--logic",
+        "RattleForeign=logic/foreign/src",
+        "--logic",
+        "RattleSwapping=logic/swapping/src",
+        "--logic",
+        "text=antt/lib/native-text/src",
+        "--logic",
+        "RattleChecker=logic/checker/src",
+        "--logic",
+        "RattleLinuxDescriptors=logic/linux/descriptors/src",
+        "--logic",
+        "RattleReordering=logic/reordering/src",
+        "--checked-logic",
+        "logic.checked",
+        "--interface",
+        "core.rti",
+        "--contracts",
+        "core.contracts",
+        "--contracts",
+        "out/radik_p1.contracts",
+        "--antt",
+        "Lib.antt=target/proofs/Lib.antt",
+        "--untracked",
+        "target/src/lib.rt"
+      ],
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "step": "theorem"
+    },
+    {
+      "argv": [
+        "./rattle",
+        "typing",
+        "--crate-name",
+        "radik_p1",
+        "--output",
+        "out/radik_p1.typing",
+        "--threads",
+        "4",
+        "--logic-hashes",
+        "logic.hashes",
+        "--logic",
+        "std=antt/lib/src",
+        "--logic",
+        "native=antt/lib/native/src",
+        "--logic",
+        "collections=antt/port/collections/src",
+        "--logic",
+        "seplogic=antt/port/seplogic/src",
+        "--logic",
+        "RattleIntegers=logic/semantics/integers/src",
+        "--logic",
+        "RattleTrees=logic/semantics/trees/src",
+        "--logic",
+        "RattleIeee=logic/semantics/ieee/src",
+        "--logic",
+        "RattleLanguage=logic/semantics/language/src",
+        "--logic",
+        "RattleTypeCheck=logic/guarantees/typecheck/src",
+        "--logic",
+        "RattleMemory=logic/semantics/memory/src",
+        "--logic",
+        "RattleDenotation=logic/semantics/denotation/src",
+        "--logic",
+        "RattleMachine=logic/semantics/machine/src",
+        "--logic",
+        "RattleGuarantees=logic/guarantees/src",
+        "--logic",
+        "RattleLinuxInputs=logic/linux/inputs/src",
+        "--logic",
+        "RattleAssembly=logic/assembly/src",
+        "--logic",
+        "RattleRoutines=logic/routines/src",
+        "--logic",
+        "RattleCallTable=external/call_table/src",
+        "--logic",
+        "RattleLinux=logic/linux/calls/src",
+        "--logic",
+        "RattleAssertions=logic/assertions/src",
+        "--logic",
+        "RattleTriples=logic/triples/src",
+        "--logic",
+        "RattleOwnership=logic/ownership/src",
+        "--logic",
+        "RattleSpecs=logic/specs/src",
+        "--logic",
+        "RattleLinuxSignatures=logic/linux/signatures/src",
+        "--logic",
+        "RattleDescriptions=logic/descriptions/src",
+        "--logic",
+        "RattleGenerated=logic/generated/src",
+        "--logic",
+        "RattleSep=logic/sep/src",
+        "--logic",
+        "RattleTypes=logic/types/src",
+        "--logic",
+        "RattleContracts=logic/contracts/src",
+        "--logic",
+        "RattleStatements=logic/statements/src",
+        "--logic",
+        "RattleCoroutines=logic/coroutines/src",
+        "--logic",
+        "RattleTyping=logic/typing/src",
+        "--logic",
+        "RattleFutures=logic/futures/src",
+        "--logic",
+        "RattleGlue=logic/glue/src",
+        "--logic",
+        "reals=antt/lib/reals/src",
+        "--logic",
+        "RattleFloats=logic/floats/src",
+        "--logic",
+        "RattleForeign=logic/foreign/src",
+        "--logic",
+        "RattleSwapping=logic/swapping/src",
+        "--logic",
+        "text=antt/lib/native-text/src",
+        "--logic",
+        "RattleChecker=logic/checker/src",
+        "--logic",
+        "RattleLinuxDescriptors=logic/linux/descriptors/src",
+        "--logic",
+        "RattleReordering=logic/reordering/src",
+        "--checked-logic",
+        "logic.checked",
+        "--contracts",
+        "core.contracts",
+        "out/radik_p1.theorem"
+      ],
+      "exit": 0,
+      "log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "step": "typing"
+    }
+  ],
+  "target": {
+    "BUILD.bazel": [
+      86,
+      "e352f15d3ce9ee0e303d8883feca5cc6722b1b8f6f2aeb74c20d01bf0dd72280"
+    ],
+    "proofs/Lib.antt": [
+      223,
+      "a10682e32330cfbaccdcaeacc5bdc7af7b0ac02cbdffa52c6d50e82d5f6e6c13"
+    ],
+    "specs/Lib.antt": [
+      130,
+      "3e7af21fe56ce18e4b89944b44d7ce432108c5b47b900d51597b0ee58c841314"
+    ],
+    "src/lib.rt": [
+      6088,
+      "0194189621af4b2d3d18e48b3784dc64c01d147a2d9ed6c1c6295042c1dffa95"
+    ]
+  },
+  "theorem_cache": {
+    "Rattle-core-mir-'-'.oantt": [
+      1992,
+      "99c0667b07ea90c931c16f8b0ce023f5c1a5391374a496e18ce13f9b84cd14e3"
+    ],
+    "Rattle-radik_p1-crate-answers.oantt": [
+      228838,
+      "e5eb9a67c38e59a1f570d02e1d1bd103e7f30584c3fb993abdbf09db4b78c5e5"
+    ],
+    "Rattle-radik_p1-crate-closures.oantt": [
+      1970,
+      "cf2f2b8540fd80c59a3d08a4a017f129c16c8eb2b1dc9ffb739b9da7784ddc73"
+    ],
+    "Rattle-radik_p1-crate-code.oantt": [
+      17689,
+      "65219d71e977d7af9179c1cdace5085188c0fc4f9a3532534ed203618e605838"
+    ],
+    "Rattle-radik_p1-crate-contracts.oantt": [
+      2166,
+      "457a4d3a4128dfef277f2589e68bbd0e22e24b5a1633765aa5bec3ba76a57079"
+    ],
+    "Rattle-radik_p1-crate-gathered.oantt": [
+      73082,
+      "66e94fb3a647f13ba72c64a2b05ff692a4a8234e7e644a17a388d8a893202145"
+    ],
+    "Rattle-radik_p1-crate-given.oantt": [
+      9763,
+      "82ee471bd41e42b8db5bea5ff6eb221dcd9a1f7db1160b251036e49d84b68dcd"
+    ],
+    "Rattle-radik_p1-crate-goals.oantt": [
+      34350,
+      "7f48d8dce7f29a62523d36df83e510c3f801a2bf9cc41813f08c6c14ca71c50b"
+    ],
+    "Rattle-radik_p1-crate-headers.oantt": [
+      16822,
+      "2730e301ee22b7b0daa80f483ec04a66bd8999968537490a8ce13b2b30eb9675"
+    ],
+    "Rattle-radik_p1-crate-invariants.oantt": [
+      1148,
+      "2b003756164b27c985f246afc9b1cb3ce0680f4303964d8991ac631bdc8a5419"
+    ],
+    "Rattle-radik_p1-crate-link-claims.oantt": [
+      1700,
+      "14bf3be8154cc837e4868ff22657cd584e987cfad47aab6dfc464798c897c921"
+    ],
+    "Rattle-radik_p1-crate-link-starts.oantt": [
+      1700,
+      "e142f03eb88fb2da1bc00ff83a7e8b2c157fcd18f1cb1617479d39270bb393db"
+    ],
+    "Rattle-radik_p1-crate-link.oantt": [
+      13101,
+      "665e529dfabbac7a411465f4cb2f879868a5bc3fd3ad348d85954e40bbdcd5c6"
+    ],
+    "Rattle-radik_p1-crate-needs.oantt": [
+      165566,
+      "5d490f438fbe78cf6e5ce1f817691a97e64404f4f92474d3736b3e6c059e8f0d"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'0.oantt": [
+      94984,
+      "08ee9cb4ddb6d92410d9ec9306e9a3149244526785690f74c4e9ae3c5d20b959"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'2.oantt": [
+      137979,
+      "7ec49f91ddec90b09e14ec20877b7f497f3ba37266e409aa6416073f2407c22c"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'3.oantt": [
+      110203,
+      "a990450eb5c9002a330f60f3dca69ccc224badfc2e497ff6c6180d499a208209"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'32.oantt": [
+      44140,
+      "38959025ef89707c74e0931a8ffcfb4e11eaf3a8f58a90c5259b65487969ebd1"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'33.oantt": [
+      50449,
+      "0af33fcbd9f2b37e6dd7de481183533760f5eae6b0bdad8d1639b95763f4fca2"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'34.oantt": [
+      52196,
+      "80729d5d8695d16d3f0032ada7c31a300deae3575849128f65120bb91cbd199d"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'35.oantt": [
+      39264,
+      "b37e943d4d25921dd7b305ade30e61b5913cb51b06db9f208736e78729d0f5ad"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'4.oantt": [
+      129812,
+      "17c1c354d2de8a750d87cbc1c7c64df1657fe107d363e3705572426742e2b0ff"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'5.oantt": [
+      119352,
+      "8e0ed644e265d78a88a57f96f306f37ff6cbfaf3c3124489c4c69cb0d390cc0b"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'65.oantt": [
+      48086,
+      "c541fff8fce8cc71237d62210394a74647eeb36d1629bd02c08eb891f52d75eb"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'7.oantt": [
+      112336,
+      "d63425418ed522cedaf8928c44f6a3c1809d1b95f9ea8b287a1e8a2a12ddf672"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'70.oantt": [
+      48375,
+      "eaa367311ddaf6c75b7c62da9d5a8af2bb5dcaefc0499b0dbe3af1de3e204fea"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'72.oantt": [
+      37690,
+      "b863e4dc360f2a84b0663ed1cdfeb80098f4fad3f57093d02bebce8a31b9c7c2"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'81.oantt": [
+      40483,
+      "baa628803dfb0e5f1ecbf164bf2441666d3605cc858fd4b6264e529127cfa698"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'83.oantt": [
+      38844,
+      "071ca6cfbabfdba5f6098533fd236261f9f9572575820a5a45231b11083636e2"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'84.oantt": [
+      36625,
+      "f445419e5ec12f652f252f4f00642ff23ce2d3a0a4c8820662f613f94354788f"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'90.oantt": [
+      38169,
+      "88efdcda0ae2b00127fa07062be56255bd21e8621cc4335b0a2507d9cb41fb3d"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'92.oantt": [
+      36057,
+      "2924fee319d296651a1e82d6107c8bad07cbd82fb7530d60a82c0e0b7f5d601f"
+    ],
+    "Rattle-radik_p1-crate-needs.piece'94.oantt": [
+      38523,
+      "fa99b7956a6d5f41552ffd50dc340d1e84a499ecbb54151c267ca40f3715e840"
+    ],
+    "Rattle-radik_p1-crate-private.oantt": [
+      1968,
+      "3e4c9e275f838c01c072d926e414bd10aec44d9c56ce84d7364688dc39c9451e"
+    ],
+    "Rattle-radik_p1-crate-proofs.oantt": [
+      4717,
+      "a05f82bf58814a37c99f54a25f305cfde3fa465c800c09729e1f65ab0f244a9f"
+    ],
+    "Rattle-radik_p1-crate-src.oantt": [
+      19476,
+      "b53205833087ac18524d99df7e2e4214f038705c1bad2ec13ca2904e46f68615"
+    ],
+    "Rattle-radik_p1-crate-theorems.oantt": [
+      89897,
+      "f5d957873954693926333bf908f23010bd793958ebd3309841e0f1f1fdc8bd9a"
+    ],
+    "Rattle-radik_p1-descriptions-checks.oantt": [
+      92499,
+      "aa1a80e6bf9687bd2f23b000cac7671834b1f66fa41a9b60b82c03d814e3a73e"
+    ]
+  }
+}

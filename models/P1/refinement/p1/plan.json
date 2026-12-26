@@ -1,0 +1,28 @@
+{
+  "status": "P1_OPEN_DESIGN_ONLY",
+  "graph_sha256": "8ec24027f4378ded10eeb27d0f48c03e53e2f55503882fb26396734d7ab43037",
+  "initial_owner": [0, 276, "-"],
+  "sizes": {"single":[305,2166], "duplicate":[463,3605], "ordinal":[305,2155]},
+  "credit": 134,
+  "core_shape": [[0,276,"-"],[0,276,"r"],[0,276,"w"],[1,410,"-"],[1,410,"r"]],
+  "witnesses":{
+    "commit": ["release_commit","send","deliver_credit","bank_approves_and_stages","bank_commit"],
+    "rollback": ["release_commit","send","deliver_credit","bank_approves_and_stages","rollback"],
+    "late_commit": ["release_commit","send","deliver_credit","bank_approves_and_stages","pickup","deadline","bank_commit"],
+    "replay": ["release_commit","send_with_duplicate","deliver_credit","bank_approves_and_stages","bank_commit","deliver_credit","same_body_replay"],
+    "retry_after_rollback": ["release_commit","send_with_duplicate","deliver_credit","bank_approves_and_stages","rollback","deliver_credit","bank_approves_and_stages","bank_commit"]
+  },
+  "controls": {
+    "prepopulated": "INIT",
+    "second_stage": "GUARD",
+    "dropped_commit": "COVERAGE",
+    "commit_noop": "DELTA_COUNT",
+    "double_commit": "DELTA_COUNT",
+    "wrong_amount": "DELTA_BALANCE",
+    "live_reservation_after_commit": "PHASE",
+    "rollback_credits": "DELTA_COUNT",
+    "replay_credits": "DELTA_COUNT",
+    "erase_prior_credit": "DELTA_COUNT"
+  },
+  "alias_probe": {"same_debit_new_id": 1, "operation_id_only": 2}
+}
