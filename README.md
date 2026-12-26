@@ -37,3 +37,9 @@ Admitted answers A / B / A2 · 84 / 83 / 84. Expected refusal `read_status-retur
 The history model connects the component results. The control confuses a checked reply with a stored one. The contract concerns a single modeled case.
 
 Admitted answers A / B / A2 · 113 / 112 / 113. Expected refusal `receive-returns-clause-durable`.
+
+## [R5](models/R5) · Preserve attribution when composing two cases
+
+Swapping two valid reports preserves the aggregate yet closes the wrong case. The independent finite calculation finds 414 selected pairs with both assignments wrong.
+
+Admitted answers A / B / A2 · 132 / 131 / 132. Expected refusal `assign-returns-clause-attribution`.

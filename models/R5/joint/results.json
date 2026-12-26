@@ -1,0 +1,8497 @@
+{
+ "controls": {
+  "duplicate-clock-commutes": "REJECT",
+  "duplicate-deny-everything-0": "REJECT_MISSING_EDGE",
+  "duplicate-deny-everything-1": "REJECT_MISSING_EDGE",
+  "duplicate-drop-other-copy": "REJECT",
+  "duplicate-extra-authority-boundary": {
+   "outside": "Post-expiry rescue with a fresh grant and new verification is not an R4 edge.",
+   "prefix": [
+    "release_commit",
+    "send",
+    "deliver_credit",
+    "bank_approves_and_stages",
+    "bank_commit",
+    "reopen",
+    "lookup_authorized",
+    "send_query",
+    "read_original",
+    "pickup",
+    "deadline",
+    "late_reject"
+   ],
+   "vertex": 638
+  },
+  "duplicate-freeze-save-0": "REJECT_MISSING_EDGE",
+  "duplicate-freeze-save-1": "REJECT_MISSING_EDGE",
+  "duplicate-freeze-second-0": "REJECT_MISSING_EDGE",
+  "duplicate-freeze-second-1": "REJECT_MISSING_EDGE",
+  "duplicate-prior-B-aggregate": "REJECT",
+  "duplicate-prior-B-report": "REJECT",
+  "duplicate-touch-other-permission": "REJECT",
+  "duplicate-wrong-ledger": "REJECT",
+  "duplicate-wrong-namespace-0": "REJECT",
+  "duplicate-wrong-namespace-1": "REJECT",
+  "ordinal-clock-commutes": "REJECT",
+  "ordinal-deny-everything-0": "REJECT_MISSING_EDGE",
+  "ordinal-deny-everything-1": "REJECT_MISSING_EDGE",
+  "ordinal-drop-other-copy": "REJECT",
+  "ordinal-extra-authority-boundary": {
+   "outside": "Post-expiry rescue with a fresh grant and new verification is not an R4 edge.",
+   "prefix": [
+    "release_commit",
+    "send",
+    "deliver_credit",
+    "bank_approves_and_stages",
+    "bank_commit",
+    "reopen",
+    "lookup_authorized",
+    "send_query",
+    "read_original",
+    "pickup",
+    "deadline",
+    "late_reject"
+   ],
+   "vertex": 279
+  },
+  "ordinal-freeze-save-0": "REJECT_MISSING_EDGE",
+  "ordinal-freeze-save-1": "REJECT_MISSING_EDGE",
+  "ordinal-freeze-second-0": "REJECT_MISSING_EDGE",
+  "ordinal-freeze-second-1": "REJECT_MISSING_EDGE",
+  "ordinal-prior-B-aggregate": "REJECT",
+  "ordinal-prior-B-report": "REJECT",
+  "ordinal-touch-other-permission": "REJECT",
+  "ordinal-wrong-ledger": "REJECT",
+  "ordinal-wrong-namespace-0": "REJECT",
+  "ordinal-wrong-namespace-1": "REJECT",
+  "single-clock-commutes": "REJECT",
+  "single-deny-everything-0": "REJECT_MISSING_EDGE",
+  "single-deny-everything-1": "REJECT_MISSING_EDGE",
+  "single-drop-other-copy": "REJECT",
+  "single-extra-authority-boundary": {
+   "outside": "Post-expiry rescue with a fresh grant and new verification is not an R4 edge.",
+   "prefix": [
+    "release_commit",
+    "send",
+    "deliver_credit",
+    "bank_approves_and_stages",
+    "bank_commit",
+    "reopen",
+    "lookup_authorized",
+    "send_query",
+    "read_original",
+    "pickup",
+    "deadline",
+    "late_reject"
+   ],
+   "vertex": 412
+  },
+  "single-freeze-save-0": "REJECT_MISSING_EDGE",
+  "single-freeze-save-1": "REJECT_MISSING_EDGE",
+  "single-freeze-second-0": "REJECT_MISSING_EDGE",
+  "single-freeze-second-1": "REJECT_MISSING_EDGE",
+  "single-prior-B-aggregate": "REJECT",
+  "single-prior-B-report": "REJECT",
+  "single-touch-other-permission": "REJECT",
+  "single-wrong-ledger": "REJECT",
+  "single-wrong-namespace-0": "REJECT",
+  "single-wrong-namespace-1": "REJECT"
+ },
+ "curator_recomputed": {
+  "copy_misassigned": 117,
+  "matched_input_pairs": 414,
+  "refused_swaps_by_context": 414,
+  "same_aggregate_both_wrong": 414
+ },
+ "decisions": {
+  "duplicate": {
+   "buyer_groups": 243,
+   "buyer_silent": 1623,
+   "buyer_visible": 4493,
+   "owner_groups": 44,
+   "owner_inputs": 963,
+   "path_inputs": 6116
+  },
+  "ordinal": {
+   "buyer_groups": 192,
+   "buyer_silent": 512,
+   "buyer_visible": 1862,
+   "owner_groups": 34,
+   "owner_inputs": 325,
+   "path_inputs": 2374
+  },
+  "single": {
+   "buyer_groups": 243,
+   "buyer_silent": 766,
+   "buyer_visible": 2780,
+   "owner_groups": 44,
+   "owner_inputs": 483,
+   "path_inputs": 3546
+  }
+ },
+ "extended": {
+  "canonical": {
+   "A_never_sent": 8874,
+   "A_never_sent_same_profile_phase_copies": 726,
+   "A_not_posted": 70992,
+   "all_false_positive_A": 160956,
+   "curator_filter_over_all_labels": 14295,
+   "from_late_reject": 3366,
+   "from_lose_reply": 7956,
+   "from_reject_unrelated": 134640,
+   "from_save_rollback_and_discard": 10404,
+   "from_validate_reply": 4590
+  },
+  "classes": 111,
+  "examples": {
+   "unsent": {
+    "events_before": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "operations": [
+     {
+      "H": 0,
+      "K": 0,
+      "N": 0,
+      "event": "reject_unrelated",
+      "from_vertex": 12,
+      "phase": 0,
+      "profile": "single",
+      "queries": 0,
+      "seen": 276,
+      "sent": 0,
+      "to_vertex": 12,
+      "wired_report": [
+       false,
+       0
+      ]
+     },
+     {
+      "H": 0,
+      "K": 1,
+      "N": 1,
+      "event": "save_commit",
+      "from_vertex": 323,
+      "phase": 0,
+      "profile": "single",
+      "queries": 0,
+      "seen": 410,
+      "sent": 1,
+      "to_vertex": 371,
+      "wired_report": [
+       true,
+       1
+      ]
+     }
+    ],
+    "proper": [
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "swapped": [
+     [
+      3,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ]
+   }
+  },
+  "totals": {
+   "both_outputs_identical": 2500488,
+   "both_outputs_wrong": 321912,
+   "even_reports_identical": 2362518,
+   "ordered_pairs": 2822400,
+   "shared_clock_possible": 1042376,
+   "wrong_but_same_multiset": 185922
+  }
+ },
+ "isolation": {
+  "duplicate": 12232,
+  "ordinal": 4748,
+  "single": 7092
+ },
+ "minimal": {
+  "actual": {
+   "current": [
+    "validate_reply",
+    "save_commit"
+   ],
+   "extra_step_B": "validate_reply",
+   "inputs": [
+    [
+     true,
+     0
+    ],
+    [
+     true,
+     1
+    ]
+   ],
+   "prefix": [
+    "release_commit",
+    "send",
+    "deliver_credit",
+    "bank_approves_and_stages",
+    "bank_commit",
+    "reopen",
+    "lookup_authorized",
+    "send_query",
+    "read_original"
+   ],
+   "profile": "single",
+   "proper": [
+    [
+     2,
+     0
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "swapped": [
+    [
+     3,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "truth_K": [
+    0,
+    1
+   ]
+  },
+  "after": [
+   323,
+   371
+  ],
+  "events_before": [
+   [
+    0,
+    "release_commit"
+   ],
+   [
+    0,
+    "send"
+   ],
+   [
+    0,
+    "deliver_credit"
+   ],
+   [
+    0,
+    "bank_approves_and_stages"
+   ],
+   [
+    0,
+    "bank_commit"
+   ],
+   [
+    0,
+    "reopen"
+   ],
+   [
+    0,
+    "lookup_authorized"
+   ],
+   [
+    0,
+    "send_query"
+   ],
+   [
+    0,
+    "read_original"
+   ],
+   [
+    1,
+    "release_commit"
+   ],
+   [
+    1,
+    "send"
+   ],
+   [
+    1,
+    "deliver_credit"
+   ],
+   [
+    1,
+    "bank_approves_and_stages"
+   ],
+   [
+    1,
+    "bank_commit"
+   ],
+   [
+    1,
+    "reopen"
+   ],
+   [
+    1,
+    "lookup_authorized"
+   ],
+   [
+    1,
+    "send_query"
+   ],
+   [
+    1,
+    "read_original"
+   ],
+   [
+    1,
+    "validate_reply"
+   ]
+  ],
+  "second_profile": "single",
+  "vertices": [
+   275,
+   323
+  ]
+ },
+ "pairs": {
+  "duplicate+duplicate": {
+   "both": {
+    "alternative": "bank_commit replaces rollback",
+    "both_closed": [
+     558,
+     558
+    ],
+    "hidden": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "no_original_evidence"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      0,
+      "rollback"
+     ]
+    ],
+    "late": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      0,
+      "save_commit"
+     ]
+    ],
+    "possible": [
+     [
+      370,
+      728
+     ],
+     [
+      565,
+      728
+     ]
+    ],
+    "prepared": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "prepared_at": [
+     470,
+     470
+    ],
+    "retained_after_reopen": [
+     728,
+     728
+    ]
+   },
+   "more": {
+    "delta_-1": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query_with_duplicate"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "send_query"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 390,
+       "phase": 0,
+       "profile": "duplicate",
+       "queries": 1,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 473,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 470,
+       "phase": 0,
+       "profile": "duplicate",
+       "queries": 0,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 558,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "delta_1": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "send_query_with_duplicate"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 388,
+       "phase": 0,
+       "profile": "duplicate",
+       "queries": 0,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 470,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 473,
+       "phase": 0,
+       "profile": "duplicate",
+       "queries": 1,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 558,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "local_clocks_only": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "pickup"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "send_query"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 388,
+       "phase": 0,
+       "profile": "duplicate",
+       "queries": 0,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 470,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 538,
+       "phase": 1,
+       "profile": "duplicate",
+       "queries": 0,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 630,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "spare": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query_with_duplicate"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "send_query_with_duplicate"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 390,
+       "phase": 0,
+       "profile": "duplicate",
+       "queries": 1,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 473,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 473,
+       "phase": 0,
+       "profile": "duplicate",
+       "queries": 1,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 558,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    }
+   },
+   "reachable": {
+    "independent_squares": 37405456,
+    "independent_vertices": 609961,
+    "local_edges": 9553192,
+    "synchronous_local_edges": 3270664,
+    "synchronous_nontick_squares": 11894285,
+    "synchronous_ticks": 105125,
+    "synchronous_vertices": 224841
+   },
+   "starter": {
+    "actual": {
+     "current": [
+      "validate_reply",
+      "save_commit"
+     ],
+     "extra_step_B": "validate_reply",
+     "inputs": [
+      [
+       true,
+       0
+      ],
+      [
+       true,
+       1
+      ]
+     ],
+     "prefix": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query",
+      "read_original"
+     ],
+     "profile": "duplicate",
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "truth_K": [
+      0,
+      1
+     ]
+    },
+    "after": [
+     470,
+     558
+    ],
+    "events_before": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "second_profile": "duplicate",
+    "vertices": [
+     388,
+     470
+    ]
+   },
+   "swaps": {
+    "all": 1296,
+    "copy_delta_-1": 324,
+    "copy_delta_0": 648,
+    "copy_delta_1": 324,
+    "same_phase": 468,
+    "same_phase_and_copies": 234,
+    "same_phase_copies_and_spare": 117,
+    "same_unaddressed_outputs": 648
+   }
+  },
+  "duplicate+ordinal": {
+   "both": {
+    "alternative": "bank_commit replaces rollback",
+    "both_closed": [
+     558,
+     255
+    ],
+    "hidden": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "no_original_evidence"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      0,
+      "rollback"
+     ]
+    ],
+    "late": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      0,
+      "save_commit"
+     ]
+    ],
+    "possible": [
+     [
+      370,
+      314
+     ],
+     [
+      565,
+      314
+     ]
+    ],
+    "prepared": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "prepared_at": [
+     470,
+     224
+    ],
+    "retained_after_reopen": [
+     728,
+     314
+    ]
+   },
+   "more": {
+    "delta_-1": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query_with_duplicate"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "send_query"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 390,
+       "phase": 0,
+       "profile": "duplicate",
+       "queries": 1,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 473,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 224,
+       "phase": 0,
+       "profile": "ordinal",
+       "queries": 0,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 255,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "local_clocks_only": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "pickup"
+      ],
+      [
+       1,
+       "send_query"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 388,
+       "phase": 0,
+       "profile": "duplicate",
+       "queries": 0,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 470,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 250,
+       "phase": 1,
+       "profile": "ordinal",
+       "queries": 0,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 282,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    }
+   },
+   "reachable": {
+    "independent_squares": 14519384,
+    "independent_vertices": 261635,
+    "local_edges": 3902954,
+    "synchronous_local_edges": 1235671,
+    "synchronous_nontick_squares": 4218856,
+    "synchronous_ticks": 46545,
+    "synchronous_vertices": 90141
+   },
+   "starter": {
+    "actual": {
+     "current": [
+      "validate_reply",
+      "save_commit"
+     ],
+     "extra_step_B": "validate_reply",
+     "inputs": [
+      [
+       true,
+       0
+      ],
+      [
+       true,
+       1
+      ]
+     ],
+     "prefix": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query",
+      "read_original"
+     ],
+     "profile": "duplicate",
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "truth_K": [
+      0,
+      1
+     ]
+    },
+    "after": [
+     470,
+     255
+    ],
+    "events_before": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "second_profile": "ordinal",
+    "vertices": [
+     388,
+     224
+    ]
+   },
+   "swaps": {
+    "all": 504,
+    "copy_delta_-1": 252,
+    "copy_delta_0": 252,
+    "same_phase": 180,
+    "same_phase_and_copies": 90,
+    "same_phase_copies_and_spare": 0,
+    "same_unaddressed_outputs": 252
+   }
+  },
+  "duplicate+single": {
+   "both": {
+    "alternative": "bank_commit replaces rollback",
+    "both_closed": [
+     558,
+     371
+    ],
+    "hidden": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "no_original_evidence"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      0,
+      "rollback"
+     ]
+    ],
+    "late": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      0,
+      "save_commit"
+     ]
+    ],
+    "possible": [
+     [
+      370,
+      462
+     ],
+     [
+      565,
+      462
+     ]
+    ],
+    "prepared": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "prepared_at": [
+     470,
+     323
+    ],
+    "retained_after_reopen": [
+     728,
+     462
+    ]
+   },
+   "more": {
+    "delta_-1": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query_with_duplicate"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "send_query"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 390,
+       "phase": 0,
+       "profile": "duplicate",
+       "queries": 1,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 473,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 323,
+       "phase": 0,
+       "profile": "single",
+       "queries": 0,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 371,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       1
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    },
+    "local_clocks_only": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "pickup"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "send_query"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 388,
+       "phase": 0,
+       "profile": "duplicate",
+       "queries": 0,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 470,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 360,
+       "phase": 1,
+       "profile": "single",
+       "queries": 0,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 409,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    }
+   },
+   "reachable": {
+    "independent_squares": 21687336,
+    "independent_vertices": 386595,
+    "local_edges": 5796846,
+    "synchronous_local_edges": 1960248,
+    "synchronous_nontick_squares": 6776677,
+    "synchronous_ticks": 67715,
+    "synchronous_vertices": 141413
+   },
+   "starter": {
+    "actual": {
+     "current": [
+      "validate_reply",
+      "save_commit"
+     ],
+     "extra_step_B": "validate_reply",
+     "inputs": [
+      [
+       true,
+       0
+      ],
+      [
+       true,
+       1
+      ]
+     ],
+     "prefix": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query",
+      "read_original"
+     ],
+     "profile": "duplicate",
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "truth_K": [
+      0,
+      1
+     ]
+    },
+    "after": [
+     470,
+     371
+    ],
+    "events_before": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "second_profile": "single",
+    "vertices": [
+     388,
+     323
+    ]
+   },
+   "swaps": {
+    "all": 648,
+    "copy_delta_-1": 324,
+    "copy_delta_0": 324,
+    "same_phase": 234,
+    "same_phase_and_copies": 117,
+    "same_phase_copies_and_spare": 0,
+    "same_unaddressed_outputs": 324
+   }
+  },
+  "ordinal+duplicate": {
+   "both": {
+    "alternative": "bank_commit replaces rollback",
+    "both_closed": [
+     255,
+     558
+    ],
+    "hidden": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "no_original_evidence"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      0,
+      "rollback"
+     ]
+    ],
+    "late": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      0,
+      "save_commit"
+     ]
+    ],
+    "possible": [
+     [
+      187,
+      728
+     ],
+     [
+      257,
+      728
+     ]
+    ],
+    "prepared": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "prepared_at": [
+     224,
+     470
+    ],
+    "retained_after_reopen": [
+     314,
+     728
+    ]
+   },
+   "more": {
+    "delta_1": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "send_query_with_duplicate"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 192,
+       "phase": 0,
+       "profile": "ordinal",
+       "queries": 0,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 224,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 473,
+       "phase": 0,
+       "profile": "duplicate",
+       "queries": 1,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 558,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "local_clocks_only": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "pickup"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "send_query"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 192,
+       "phase": 0,
+       "profile": "ordinal",
+       "queries": 0,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 224,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 538,
+       "phase": 1,
+       "profile": "duplicate",
+       "queries": 0,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 630,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    }
+   },
+   "reachable": {
+    "independent_squares": 14519384,
+    "independent_vertices": 261635,
+    "local_edges": 3902954,
+    "synchronous_local_edges": 1235671,
+    "synchronous_nontick_squares": 4218856,
+    "synchronous_ticks": 46545,
+    "synchronous_vertices": 90141
+   },
+   "starter": {
+    "actual": {
+     "current": [
+      "validate_reply",
+      "save_commit"
+     ],
+     "extra_step_B": "validate_reply",
+     "inputs": [
+      [
+       true,
+       0
+      ],
+      [
+       true,
+       1
+      ]
+     ],
+     "prefix": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query",
+      "read_original"
+     ],
+     "profile": "ordinal",
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "truth_K": [
+      0,
+      1
+     ]
+    },
+    "after": [
+     224,
+     558
+    ],
+    "events_before": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "second_profile": "duplicate",
+    "vertices": [
+     192,
+     470
+    ]
+   },
+   "swaps": {
+    "all": 486,
+    "copy_delta_0": 243,
+    "copy_delta_1": 243,
+    "same_phase": 162,
+    "same_phase_and_copies": 81,
+    "same_phase_copies_and_spare": 0,
+    "same_unaddressed_outputs": 243
+   }
+  },
+  "ordinal+ordinal": {
+   "both": {
+    "alternative": "bank_commit replaces rollback",
+    "both_closed": [
+     255,
+     255
+    ],
+    "hidden": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "no_original_evidence"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      0,
+      "rollback"
+     ]
+    ],
+    "late": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      0,
+      "save_commit"
+     ]
+    ],
+    "possible": [
+     [
+      187,
+      314
+     ],
+     [
+      257,
+      314
+     ]
+    ],
+    "prepared": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "prepared_at": [
+     224,
+     224
+    ],
+    "retained_after_reopen": [
+     314,
+     314
+    ]
+   },
+   "more": {
+    "local_clocks_only": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "pickup"
+      ],
+      [
+       1,
+       "send_query"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 192,
+       "phase": 0,
+       "profile": "ordinal",
+       "queries": 0,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 224,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 250,
+       "phase": 1,
+       "profile": "ordinal",
+       "queries": 0,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 282,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    }
+   },
+   "reachable": {
+    "independent_squares": 5635876,
+    "independent_vertices": 112225,
+    "local_edges": 1590580,
+    "synchronous_local_edges": 488298,
+    "synchronous_nontick_squares": 1576041,
+    "synchronous_ticks": 21953,
+    "synchronous_vertices": 37829
+   },
+   "starter": {
+    "actual": {
+     "current": [
+      "validate_reply",
+      "save_commit"
+     ],
+     "extra_step_B": "validate_reply",
+     "inputs": [
+      [
+       true,
+       0
+      ],
+      [
+       true,
+       1
+      ]
+     ],
+     "prefix": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query",
+      "read_original"
+     ],
+     "profile": "ordinal",
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "truth_K": [
+      0,
+      1
+     ]
+    },
+    "after": [
+     224,
+     255
+    ],
+    "events_before": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "second_profile": "ordinal",
+    "vertices": [
+     192,
+     224
+    ]
+   },
+   "swaps": {
+    "all": 189,
+    "copy_delta_0": 189,
+    "same_phase": 63,
+    "same_phase_and_copies": 63,
+    "same_phase_copies_and_spare": 0,
+    "same_unaddressed_outputs": 189
+   }
+  },
+  "ordinal+single": {
+   "both": {
+    "alternative": "bank_commit replaces rollback",
+    "both_closed": [
+     255,
+     371
+    ],
+    "hidden": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "no_original_evidence"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      0,
+      "rollback"
+     ]
+    ],
+    "late": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      0,
+      "save_commit"
+     ]
+    ],
+    "possible": [
+     [
+      187,
+      462
+     ],
+     [
+      257,
+      462
+     ]
+    ],
+    "prepared": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "prepared_at": [
+     224,
+     323
+    ],
+    "retained_after_reopen": [
+     314,
+     462
+    ]
+   },
+   "more": {
+    "local_clocks_only": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "pickup"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "send_query"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 192,
+       "phase": 0,
+       "profile": "ordinal",
+       "queries": 0,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 224,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 360,
+       "phase": 1,
+       "profile": "single",
+       "queries": 0,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 409,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    }
+   },
+   "reachable": {
+    "independent_squares": 8418204,
+    "independent_vertices": 165825,
+    "local_edges": 2363040,
+    "synchronous_local_edges": 742154,
+    "synchronous_nontick_squares": 2416867,
+    "synchronous_ticks": 30129,
+    "synchronous_vertices": 56967
+   },
+   "starter": {
+    "actual": {
+     "current": [
+      "validate_reply",
+      "save_commit"
+     ],
+     "extra_step_B": "validate_reply",
+     "inputs": [
+      [
+       true,
+       0
+      ],
+      [
+       true,
+       1
+      ]
+     ],
+     "prefix": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query",
+      "read_original"
+     ],
+     "profile": "ordinal",
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "truth_K": [
+      0,
+      1
+     ]
+    },
+    "after": [
+     224,
+     371
+    ],
+    "events_before": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "second_profile": "single",
+    "vertices": [
+     192,
+     323
+    ]
+   },
+   "swaps": {
+    "all": 243,
+    "copy_delta_0": 243,
+    "same_phase": 81,
+    "same_phase_and_copies": 81,
+    "same_phase_copies_and_spare": 0,
+    "same_unaddressed_outputs": 243
+   }
+  },
+  "single+duplicate": {
+   "both": {
+    "alternative": "bank_commit replaces rollback",
+    "both_closed": [
+     371,
+     558
+    ],
+    "hidden": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "no_original_evidence"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      0,
+      "rollback"
+     ]
+    ],
+    "late": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      0,
+      "save_commit"
+     ]
+    ],
+    "possible": [
+     [
+      263,
+      728
+     ],
+     [
+      373,
+      728
+     ]
+    ],
+    "prepared": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "prepared_at": [
+     323,
+     470
+    ],
+    "retained_after_reopen": [
+     462,
+     728
+    ]
+   },
+   "more": {
+    "delta_1": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "send_query_with_duplicate"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 275,
+       "phase": 0,
+       "profile": "single",
+       "queries": 0,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 323,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 473,
+       "phase": 0,
+       "profile": "duplicate",
+       "queries": 1,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 558,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       1
+      ]
+     ]
+    },
+    "local_clocks_only": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "pickup"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "send_query"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 275,
+       "phase": 0,
+       "profile": "single",
+       "queries": 0,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 323,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 538,
+       "phase": 1,
+       "profile": "duplicate",
+       "queries": 0,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 630,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    }
+   },
+   "reachable": {
+    "independent_squares": 21687336,
+    "independent_vertices": 386595,
+    "local_edges": 5796846,
+    "synchronous_local_edges": 1960248,
+    "synchronous_nontick_squares": 6776677,
+    "synchronous_ticks": 67715,
+    "synchronous_vertices": 141413
+   },
+   "starter": {
+    "actual": {
+     "current": [
+      "validate_reply",
+      "save_commit"
+     ],
+     "extra_step_B": "validate_reply",
+     "inputs": [
+      [
+       true,
+       0
+      ],
+      [
+       true,
+       1
+      ]
+     ],
+     "prefix": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query",
+      "read_original"
+     ],
+     "profile": "single",
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "truth_K": [
+      0,
+      1
+     ]
+    },
+    "after": [
+     323,
+     558
+    ],
+    "events_before": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "second_profile": "duplicate",
+    "vertices": [
+     275,
+     470
+    ]
+   },
+   "swaps": {
+    "all": 648,
+    "copy_delta_0": 324,
+    "copy_delta_1": 324,
+    "same_phase": 234,
+    "same_phase_and_copies": 117,
+    "same_phase_copies_and_spare": 0,
+    "same_unaddressed_outputs": 324
+   }
+  },
+  "single+ordinal": {
+   "both": {
+    "alternative": "bank_commit replaces rollback",
+    "both_closed": [
+     371,
+     255
+    ],
+    "hidden": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "no_original_evidence"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      0,
+      "rollback"
+     ]
+    ],
+    "late": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      0,
+      "save_commit"
+     ]
+    ],
+    "possible": [
+     [
+      263,
+      314
+     ],
+     [
+      373,
+      314
+     ]
+    ],
+    "prepared": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "prepared_at": [
+     323,
+     224
+    ],
+    "retained_after_reopen": [
+     462,
+     314
+    ]
+   },
+   "more": {
+    "local_clocks_only": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "pickup"
+      ],
+      [
+       1,
+       "send_query"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 275,
+       "phase": 0,
+       "profile": "single",
+       "queries": 0,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 323,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 250,
+       "phase": 1,
+       "profile": "ordinal",
+       "queries": 0,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 282,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    }
+   },
+   "reachable": {
+    "independent_squares": 8418204,
+    "independent_vertices": 165825,
+    "local_edges": 2363040,
+    "synchronous_local_edges": 742154,
+    "synchronous_nontick_squares": 2416867,
+    "synchronous_ticks": 30129,
+    "synchronous_vertices": 56967
+   },
+   "starter": {
+    "actual": {
+     "current": [
+      "validate_reply",
+      "save_commit"
+     ],
+     "extra_step_B": "validate_reply",
+     "inputs": [
+      [
+       true,
+       0
+      ],
+      [
+       true,
+       1
+      ]
+     ],
+     "prefix": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query",
+      "read_original"
+     ],
+     "profile": "single",
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "truth_K": [
+      0,
+      1
+     ]
+    },
+    "after": [
+     323,
+     255
+    ],
+    "events_before": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "second_profile": "ordinal",
+    "vertices": [
+     275,
+     224
+    ]
+   },
+   "swaps": {
+    "all": 252,
+    "copy_delta_0": 252,
+    "same_phase": 90,
+    "same_phase_and_copies": 90,
+    "same_phase_copies_and_spare": 0,
+    "same_unaddressed_outputs": 252
+   }
+  },
+  "single+single": {
+   "both": {
+    "alternative": "bank_commit replaces rollback",
+    "both_closed": [
+     371,
+     371
+    ],
+    "hidden": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "no_original_evidence"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      0,
+      "rollback"
+     ]
+    ],
+    "late": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ],
+     [
+      2,
+      "pickup"
+     ],
+     [
+      2,
+      "deadline"
+     ],
+     [
+      1,
+      "save_commit"
+     ],
+     [
+      0,
+      "save_commit"
+     ]
+    ],
+    "possible": [
+     [
+      263,
+      462
+     ],
+     [
+      373,
+      462
+     ]
+    ],
+    "prepared": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      0,
+      "validate_reply"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "prepared_at": [
+     323,
+     323
+    ],
+    "retained_after_reopen": [
+     462,
+     462
+    ]
+   },
+   "more": {
+    "local_clocks_only": {
+     "events_before": [
+      [
+       0,
+       "release_commit"
+      ],
+      [
+       0,
+       "send"
+      ],
+      [
+       0,
+       "deliver_credit"
+      ],
+      [
+       0,
+       "bank_approves_and_stages"
+      ],
+      [
+       0,
+       "bank_commit"
+      ],
+      [
+       0,
+       "reopen"
+      ],
+      [
+       0,
+       "lookup_authorized"
+      ],
+      [
+       0,
+       "send_query"
+      ],
+      [
+       0,
+       "read_original"
+      ],
+      [
+       1,
+       "release_commit"
+      ],
+      [
+       1,
+       "send"
+      ],
+      [
+       1,
+       "deliver_credit"
+      ],
+      [
+       1,
+       "bank_approves_and_stages"
+      ],
+      [
+       1,
+       "bank_commit"
+      ],
+      [
+       1,
+       "pickup"
+      ],
+      [
+       1,
+       "reopen"
+      ],
+      [
+       1,
+       "lookup_authorized"
+      ],
+      [
+       1,
+       "send_query"
+      ],
+      [
+       1,
+       "read_original"
+      ],
+      [
+       1,
+       "validate_reply"
+      ]
+     ],
+     "operations": [
+      {
+       "H": 1,
+       "K": 0,
+       "N": 1,
+       "event": "validate_reply",
+       "from_vertex": 275,
+       "phase": 0,
+       "profile": "single",
+       "queries": 0,
+       "seen": 276,
+       "sent": 1,
+       "to_vertex": 323,
+       "wired_report": [
+        true,
+        0
+       ]
+      },
+      {
+       "H": 0,
+       "K": 1,
+       "N": 1,
+       "event": "save_commit",
+       "from_vertex": 360,
+       "phase": 1,
+       "profile": "single",
+       "queries": 0,
+       "seen": 410,
+       "sent": 1,
+       "to_vertex": 409,
+       "wired_report": [
+        true,
+        1
+       ]
+      }
+     ],
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ]
+    }
+   },
+   "reachable": {
+    "independent_squares": 12574116,
+    "independent_vertices": 245025,
+    "local_edges": 3510540,
+    "synchronous_local_edges": 1172928,
+    "synchronous_nontick_squares": 3864558,
+    "synchronous_ticks": 43634,
+    "synchronous_vertices": 89003
+   },
+   "starter": {
+    "actual": {
+     "current": [
+      "validate_reply",
+      "save_commit"
+     ],
+     "extra_step_B": "validate_reply",
+     "inputs": [
+      [
+       true,
+       0
+      ],
+      [
+       true,
+       1
+      ]
+     ],
+     "prefix": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query",
+      "read_original"
+     ],
+     "profile": "single",
+     "proper": [
+      [
+       2,
+       0
+      ],
+      [
+       3,
+       0
+      ]
+     ],
+     "swapped": [
+      [
+       3,
+       0
+      ],
+      [
+       2,
+       0
+      ]
+     ],
+     "truth_K": [
+      0,
+      1
+     ]
+    },
+    "after": [
+     323,
+     371
+    ],
+    "events_before": [
+     [
+      0,
+      "release_commit"
+     ],
+     [
+      0,
+      "send"
+     ],
+     [
+      0,
+      "deliver_credit"
+     ],
+     [
+      0,
+      "bank_approves_and_stages"
+     ],
+     [
+      0,
+      "bank_commit"
+     ],
+     [
+      0,
+      "reopen"
+     ],
+     [
+      0,
+      "lookup_authorized"
+     ],
+     [
+      0,
+      "send_query"
+     ],
+     [
+      0,
+      "read_original"
+     ],
+     [
+      1,
+      "release_commit"
+     ],
+     [
+      1,
+      "send"
+     ],
+     [
+      1,
+      "deliver_credit"
+     ],
+     [
+      1,
+      "bank_approves_and_stages"
+     ],
+     [
+      1,
+      "bank_commit"
+     ],
+     [
+      1,
+      "reopen"
+     ],
+     [
+      1,
+      "lookup_authorized"
+     ],
+     [
+      1,
+      "send_query"
+     ],
+     [
+      1,
+      "read_original"
+     ],
+     [
+      1,
+      "validate_reply"
+     ]
+    ],
+    "second_profile": "single",
+    "vertices": [
+     275,
+     323
+    ]
+   },
+   "swaps": {
+    "all": 324,
+    "copy_delta_0": 324,
+    "same_phase": 117,
+    "same_phase_and_copies": 117,
+    "same_phase_copies_and_spare": 0,
+    "same_unaddressed_outputs": 324
+   }
+  }
+ },
+ "products": {
+  "independent_squares": 144865296,
+  "independent_vertices": 2595321,
+  "local_edges": 38779992,
+  "synchronous_local_edges": 12808036,
+  "synchronous_nontick_squares": 44159684,
+  "synchronous_ticks": 459490,
+  "synchronous_vertices": 928715
+ },
+ "recovery": {
+  "duplicate": [
+   {
+    "can_use_old_copy": 12,
+    "no_copy": 12,
+    "reopen_different": 3,
+    "reopen_identical": 9,
+    "save_rollback_and_discard_different": 3,
+    "save_rollback_and_discard_identical": 9
+   },
+   {
+    "reopen_equal": {
+     "after_save": 558,
+     "alternative_wait": [
+      "pickup",
+      "deadline",
+      "reopen",
+      "query_expired"
+     ],
+     "discarded_at": 562,
+     "first": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query_with_duplicate",
+      "read_original",
+      "validate_reply"
+     ],
+     "second_validation": 470,
+     "then": [
+      "reopen",
+      "read_original",
+      "validate_reply",
+      "save_commit"
+     ]
+    },
+    "reopen_unequal": {
+     "after_save": 641,
+     "alternative_wait": [
+      "deadline",
+      "reopen",
+      "query_expired"
+     ],
+     "discarded_at": 645,
+     "first": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query_with_duplicate",
+      "read_original",
+      "pickup",
+      "validate_reply"
+     ],
+     "second_validation": 550,
+     "then": [
+      "reopen",
+      "read_original",
+      "validate_reply",
+      "save_commit"
+     ]
+    },
+    "save_rollback_and_discard_equal": {
+     "after_save": 558,
+     "alternative_wait": [
+      "pickup",
+      "deadline",
+      "save_rollback_and_discard",
+      "query_expired"
+     ],
+     "discarded_at": 564,
+     "first": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query_with_duplicate",
+      "read_original",
+      "validate_reply"
+     ],
+     "second_validation": 470,
+     "then": [
+      "save_rollback_and_discard",
+      "read_original",
+      "validate_reply",
+      "save_commit"
+     ]
+    },
+    "save_rollback_and_discard_unequal": {
+     "after_save": 641,
+     "alternative_wait": [
+      "deadline",
+      "save_rollback_and_discard",
+      "query_expired"
+     ],
+     "discarded_at": 647,
+     "first": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query_with_duplicate",
+      "read_original",
+      "pickup",
+      "validate_reply"
+     ],
+     "second_validation": 550,
+     "then": [
+      "save_rollback_and_discard",
+      "read_original",
+      "validate_reply",
+      "save_commit"
+     ]
+    }
+   }
+  ],
+  "ordinal": [
+   {
+    "no_copy": 9
+   },
+   {}
+  ],
+  "single": [
+   {
+    "no_copy": 12
+   },
+   {}
+  ]
+ },
+ "reserve": {
+  "duplicate": {
+   "additional": {
+    "lose_query": 27,
+    "query_expired": 12,
+    "read_original": 15,
+    "states": 27
+   },
+   "examples": {
+    "lose_query": {
+     "phase": 0,
+     "prefix": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query_with_duplicate",
+      "read_original",
+      "validate_reply"
+     ],
+     "vertex": 473
+    },
+    "query_expired": {
+     "phase": 2,
+     "prefix": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "pickup",
+      "reopen",
+      "lookup_authorized",
+      "send_query_with_duplicate",
+      "read_original",
+      "validate_reply",
+      "deadline"
+     ],
+     "vertex": 635
+    },
+    "read_original": {
+     "phase": 0,
+     "prefix": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query_with_duplicate",
+      "read_original",
+      "validate_reply"
+     ],
+     "vertex": 473
+    }
+   }
+  },
+  "ordinal": {
+   "additional": {},
+   "examples": {}
+  },
+  "single": {
+   "additional": {},
+   "examples": {}
+  }
+ },
+ "scenarios": {
+  "duplicate": {
+   "absent_pending": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 398,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "no_original_evidence",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit"
+    ]
+   },
+   "absent_then_spare": {
+    "case": "S",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "end": 558,
+    "packets": {
+     "Q": 2,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "reopen",
+     "lookup_authorized",
+     "send_query_with_duplicate",
+     "no_original_evidence",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "read_original",
+     "validate_reply",
+     "save_commit"
+    ]
+   },
+   "after_send": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "end": 16,
+    "packets": {
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "reopen"
+    ]
+   },
+   "before_send": {
+    "case": "U",
+    "counts": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "end": 5,
+    "packets": {},
+    "path": [
+     "release_commit",
+     "reopen"
+    ]
+   },
+   "credit_loss": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "end": 34,
+    "packets": {
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "lose_credit",
+     "reopen"
+    ]
+   },
+   "credit_second_after_commit": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "end": 71,
+    "packets": {
+     "original": 2
+    },
+    "path": [
+     "release_commit",
+     "send_with_duplicate",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "deliver_credit",
+     "same_body_replay"
+    ]
+   },
+   "credit_second_after_rollback": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "end": 71,
+    "packets": {
+     "original": 2
+    },
+    "path": [
+     "release_commit",
+     "send_with_duplicate",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "rollback",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit"
+    ]
+   },
+   "delay": {
+    "case": "S",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "end": 649,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "pickup",
+     "validate_reply",
+     "save_commit"
+    ]
+   },
+   "late": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 638,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "pickup",
+     "deadline",
+     "late_reject"
+    ]
+   },
+   "late_crash": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 722,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "validate_reply",
+     "pickup",
+     "deadline",
+     "reopen"
+    ]
+   },
+   "late_rollback": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 724,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "validate_reply",
+     "pickup",
+     "deadline",
+     "save_rollback_and_discard"
+    ]
+   },
+   "late_save": {
+    "case": "S",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "end": 728,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "validate_reply",
+     "pickup",
+     "deadline",
+     "save_commit"
+    ]
+   },
+   "owner_rollback": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "end": 17,
+    "packets": {
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "rollback"
+    ]
+   },
+   "query_cut": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    "end": 66,
+    "packets": {
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "reopen",
+     "lookup_authorized",
+     "reopen"
+    ]
+   },
+   "query_loss": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 387,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "lose_query"
+    ]
+   },
+   "read_again_after_reopen": {
+    "case": "S",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "end": 558,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "validate_reply",
+     "save_commit",
+     "reopen",
+     "inspect",
+     "reopen"
+    ]
+   },
+   "reply_loss": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 469,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "lose_reply"
+    ]
+   },
+   "staged_then_credit_lost": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "end": 71,
+    "packets": {
+     "original": 2
+    },
+    "path": [
+     "release_commit",
+     "send_with_duplicate",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "lose_credit",
+     "bank_commit"
+    ]
+   }
+  },
+  "ordinal": {
+   "absent_pending": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 197,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "no_original_evidence",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit"
+    ]
+   },
+   "after_send": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "end": 16,
+    "packets": {
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "reopen"
+    ]
+   },
+   "before_send": {
+    "case": "U",
+    "counts": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "end": 5,
+    "packets": {},
+    "path": [
+     "release_commit",
+     "reopen"
+    ]
+   },
+   "credit_loss": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "end": 32,
+    "packets": {
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "lose_credit",
+     "reopen"
+    ]
+   },
+   "credit_second_after_commit": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "end": 59,
+    "packets": {
+     "original": 2
+    },
+    "path": [
+     "release_commit",
+     "send_with_duplicate",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "deliver_credit",
+     "same_body_replay"
+    ]
+   },
+   "credit_second_after_rollback": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "end": 59,
+    "packets": {
+     "original": 2
+    },
+    "path": [
+     "release_commit",
+     "send_with_duplicate",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "rollback",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit"
+    ]
+   },
+   "delay": {
+    "case": "S",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "end": 285,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "pickup",
+     "validate_reply",
+     "save_commit"
+    ]
+   },
+   "late": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 279,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "pickup",
+     "deadline",
+     "late_reject"
+    ]
+   },
+   "late_crash": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 310,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "validate_reply",
+     "pickup",
+     "deadline",
+     "reopen"
+    ]
+   },
+   "late_rollback": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 312,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "validate_reply",
+     "pickup",
+     "deadline",
+     "save_rollback_and_discard"
+    ]
+   },
+   "late_save": {
+    "case": "S",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "end": 314,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "validate_reply",
+     "pickup",
+     "deadline",
+     "save_commit"
+    ]
+   },
+   "owner_rollback": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "end": 17,
+    "packets": {
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "rollback"
+    ]
+   },
+   "query_cut": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    "end": 55,
+    "packets": {
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "reopen",
+     "lookup_authorized",
+     "reopen"
+    ]
+   },
+   "query_loss": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 191,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "lose_query"
+    ]
+   },
+   "read_again_after_reopen": {
+    "case": "S",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "end": 255,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "validate_reply",
+     "save_commit",
+     "reopen",
+     "inspect",
+     "reopen"
+    ]
+   },
+   "reply_loss": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 223,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "lose_reply"
+    ]
+   },
+   "staged_then_credit_lost": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "end": 59,
+    "packets": {
+     "original": 2
+    },
+    "path": [
+     "release_commit",
+     "send_with_duplicate",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "lose_credit",
+     "bank_commit"
+    ]
+   }
+  },
+  "single": {
+   "absent_pending": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 280,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "no_original_evidence",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit"
+    ]
+   },
+   "after_send": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "end": 16,
+    "packets": {
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "reopen"
+    ]
+   },
+   "before_send": {
+    "case": "U",
+    "counts": [
+     1,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "end": 5,
+    "packets": {},
+    "path": [
+     "release_commit",
+     "reopen"
+    ]
+   },
+   "credit_loss": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "end": 33,
+    "packets": {
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "lose_credit",
+     "reopen"
+    ]
+   },
+   "credit_second_after_commit": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "end": 65,
+    "packets": {
+     "original": 2
+    },
+    "path": [
+     "release_commit",
+     "send_with_duplicate",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "deliver_credit",
+     "same_body_replay"
+    ]
+   },
+   "credit_second_after_rollback": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "end": 65,
+    "packets": {
+     "original": 2
+    },
+    "path": [
+     "release_commit",
+     "send_with_duplicate",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "rollback",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit"
+    ]
+   },
+   "delay": {
+    "case": "S",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "end": 418,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "pickup",
+     "validate_reply",
+     "save_commit"
+    ]
+   },
+   "late": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 412,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "pickup",
+     "deadline",
+     "late_reject"
+    ]
+   },
+   "late_crash": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 458,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "validate_reply",
+     "pickup",
+     "deadline",
+     "reopen"
+    ]
+   },
+   "late_rollback": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 460,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "validate_reply",
+     "pickup",
+     "deadline",
+     "save_rollback_and_discard"
+    ]
+   },
+   "late_save": {
+    "case": "S",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "end": 462,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "validate_reply",
+     "pickup",
+     "deadline",
+     "save_commit"
+    ]
+   },
+   "owner_rollback": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "end": 17,
+    "packets": {
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "rollback"
+    ]
+   },
+   "query_cut": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     0,
+     1,
+     0,
+     0
+    ],
+    "end": 61,
+    "packets": {
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "reopen",
+     "lookup_authorized",
+     "reopen"
+    ]
+   },
+   "query_loss": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 274,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "lose_query"
+    ]
+   },
+   "read_again_after_reopen": {
+    "case": "S",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     1
+    ],
+    "end": 371,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "validate_reply",
+     "save_commit",
+     "reopen",
+     "inspect",
+     "reopen"
+    ]
+   },
+   "reply_loss": {
+    "case": "P",
+    "counts": [
+     1,
+     1,
+     1,
+     1,
+     1,
+     0
+    ],
+    "end": 322,
+    "packets": {
+     "Q": 1,
+     "original": 1
+    },
+    "path": [
+     "release_commit",
+     "send",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "bank_commit",
+     "reopen",
+     "lookup_authorized",
+     "send_query",
+     "read_original",
+     "lose_reply"
+    ]
+   },
+   "staged_then_credit_lost": {
+    "case": "U",
+    "counts": [
+     1,
+     1,
+     1,
+     0,
+     0,
+     0
+    ],
+    "end": 65,
+    "packets": {
+     "original": 2
+    },
+    "path": [
+     "release_commit",
+     "send_with_duplicate",
+     "deliver_credit",
+     "bank_approves_and_stages",
+     "lose_credit",
+     "bank_commit"
+    ]
+   }
+  }
+ },
+ "single": {
+  "duplicate": {
+   "changes": {
+    "bank_approves_and_stages→O": 20,
+    "bank_commit→O": 100,
+    "bank_refuses→O": 20,
+    "deadline→C": 290,
+    "deliver_credit→OT": 225,
+    "inspect→": 781,
+    "late_reject→TA": 18,
+    "lookup_authorized→BA": 22,
+    "lookup_blocked→": 723,
+    "lookup_refused→": 22,
+    "lose_credit→T": 325,
+    "lose_query→T": 55,
+    "lose_query→TA": 238,
+    "lose_reply→TA": 42,
+    "no_original_evidence→T": 24,
+    "no_original_evidence→TA": 72,
+    "pickup→C": 145,
+    "query_expired→T": 22,
+    "query_expired→TA": 112,
+    "read_original→TA": 63,
+    "reject_unrelated→": 682,
+    "release_commit→B": 1,
+    "release_denied→": 780,
+    "reopen→": 636,
+    "reopen→B": 36,
+    "reopen→BA": 55,
+    "reopen→BTA": 54,
+    "rollback→O": 100,
+    "same_body_replay→O": 21,
+    "save_commit→BTA": 54,
+    "save_rollback_and_discard→BTA": 54,
+    "send_query_with_duplicate→BTA": 55,
+    "send_query→BTA": 55,
+    "send_with_duplicate→BT": 3,
+    "send→BT": 3,
+    "validate_reply→BTA": 24,
+    "validation_denied→O": 184
+   },
+   "disabled": 18095,
+   "edges": 6116,
+   "phase2": {
+    "blocked": 310,
+    "blocked_posted": 132,
+    "blocked_reply": 18,
+    "held": 24,
+    "settled": 12
+   },
+   "states": 781
+  },
+  "ordinal": {
+   "changes": {
+    "bank_approves_and_stages→O": 14,
+    "bank_commit→O": 44,
+    "bank_refuses→O": 14,
+    "deadline→C": 112,
+    "deliver_credit→OT": 95,
+    "inspect→": 335,
+    "late_reject→TA": 6,
+    "lookup_authorized→BA": 11,
+    "lookup_blocked→": 288,
+    "lookup_refused→": 11,
+    "lose_credit→T": 139,
+    "lose_query→TA": 33,
+    "lose_reply→TA": 15,
+    "no_original_evidence→TA": 16,
+    "pickup→C": 97,
+    "query_expired→TA": 11,
+    "read_original→TA": 6,
+    "reject_unrelated→": 242,
+    "release_commit→B": 1,
+    "release_denied→": 334,
+    "reopen→": 245,
+    "reopen→B": 36,
+    "reopen→BA": 33,
+    "reopen→BTA": 21,
+    "rollback→O": 44,
+    "same_body_replay→O": 13,
+    "save_commit→BTA": 21,
+    "save_rollback_and_discard→BTA": 21,
+    "send_query→BTA": 33,
+    "send_with_duplicate→BT": 3,
+    "send→BT": 3,
+    "validate_reply→BTA": 9,
+    "validation_denied→O": 68
+   },
+   "disabled": 8011,
+   "edges": 2374,
+   "phase2": {
+    "blocked": 108,
+    "blocked_posted": 42,
+    "blocked_reply": 6,
+    "held": 9,
+    "settled": 9
+   },
+   "states": 335
+  },
+  "single": {
+   "changes": {
+    "bank_approves_and_stages→O": 14,
+    "bank_commit→O": 66,
+    "bank_refuses→O": 14,
+    "deadline→C": 185,
+    "deliver_credit→OT": 141,
+    "inspect→": 495,
+    "late_reject→TA": 9,
+    "lookup_authorized→BA": 22,
+    "lookup_blocked→": 437,
+    "lookup_refused→": 22,
+    "lose_credit→T": 207,
+    "lose_query→TA": 55,
+    "lose_reply→TA": 21,
+    "no_original_evidence→TA": 24,
+    "pickup→C": 97,
+    "query_expired→TA": 22,
+    "read_original→TA": 9,
+    "reject_unrelated→": 396,
+    "release_commit→B": 1,
+    "release_denied→": 494,
+    "reopen→": 377,
+    "reopen→B": 36,
+    "reopen→BA": 55,
+    "reopen→BTA": 27,
+    "rollback→O": 66,
+    "same_body_replay→O": 13,
+    "save_commit→BTA": 27,
+    "save_rollback_and_discard→BTA": 27,
+    "send_query→BTA": 55,
+    "send_with_duplicate→BT": 3,
+    "send→BT": 3,
+    "validate_reply→BTA": 12,
+    "validation_denied→O": 114
+   },
+   "disabled": 11799,
+   "edges": 3546,
+   "phase2": {
+    "blocked": 189,
+    "blocked_posted": 75,
+    "blocked_reply": 9,
+    "held": 12,
+    "settled": 12
+   },
+   "states": 495
+  }
+ },
+ "validate_save": {
+  "all": 4590,
+  "copy_delta_-1": 900,
+  "copy_delta_0": 2799,
+  "copy_delta_1": 891,
+  "same_phase": 1629,
+  "same_phase_and_copies": 990,
+  "same_phase_copies_and_spare": 117,
+  "same_unaddressed_outputs": 2799
+ }
+}

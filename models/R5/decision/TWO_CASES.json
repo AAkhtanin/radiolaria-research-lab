@@ -1,0 +1,81 @@
+{
+  "minimal_example": {
+    "current": [
+      "validate_reply",
+      "save_commit"
+    ],
+    "extra_step_B": "validate_reply",
+    "inputs": [
+      [
+        true,
+        0
+      ],
+      [
+        true,
+        1
+      ]
+    ],
+    "prefix": [
+      "release_commit",
+      "send",
+      "deliver_credit",
+      "bank_approves_and_stages",
+      "bank_commit",
+      "reopen",
+      "lookup_authorized",
+      "send_query",
+      "read_original"
+    ],
+    "profile": "single",
+    "proper": [
+      [
+        2,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "swapped": [
+      [
+        3,
+        0
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "truth_K": [
+      0,
+      1
+    ]
+  },
+  "scope": "Synthetic preflight only. Two independently reachable one-operation inputs, not a joined Rattle model. No claim of a defect or native R5 result.",
+  "separate_inputs_by_profile": {
+    "duplicate": {
+      "copy_misassigned": 117,
+      "matched_input_pairs": 234,
+      "refused_swaps_by_context": 234,
+      "same_aggregate_both_wrong": 234
+    },
+    "ordinal": {
+      "matched_input_pairs": 63,
+      "refused_swaps_by_context": 63,
+      "same_aggregate_both_wrong": 63
+    },
+    "single": {
+      "matched_input_pairs": 117,
+      "refused_swaps_by_context": 117,
+      "same_aggregate_both_wrong": 117
+    }
+  },
+  "status": "PASS_NEGATIVE_CONTROL_ONLY",
+  "total": {
+    "copy_misassigned": 117,
+    "matched_input_pairs": 414,
+    "refused_swaps_by_context": 414,
+    "same_aggregate_both_wrong": 414
+  }
+}
