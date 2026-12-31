@@ -2,6 +2,8 @@
 
 **[Mathematics 3.0 · Two successful checks can require disjoint laws](notes/observation-supports/)** · [One-page example](notes/observation-supports/Two-checks.pdf) · [Lean 4 proofs](notes/observation-supports/formal/README.md)
 
+Cite this research note · Andrii Akhtanin (2026) · [B2SHARE DOI 10.23728/b2share.3nmw9-yef22](https://doi.org/10.23728/b2share.3nmw9-yef22) · [BibTeX](notes/observation-supports.bib)
+
 ## Rattle and AnTT
 
 **[Field report — Two correct calls, one wrong case closed](FIELD-REPORT.md)** · [Interactive study](https://radiolaria.dev/understand/rattle-r6/#case)
