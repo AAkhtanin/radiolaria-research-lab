@@ -1,0 +1,7 @@
+retained and gained share x | changed keys same | 16 labelled inputs | robust queries on representative 0000 0001 0010 0011
+retained and gained share x | changed keys different | 16 labelled inputs | robust queries on representative 0000 0001 0010 0011
+retained and gained share y | changed keys same | 16 labelled inputs | robust queries on representative 0000 0001 0010 0011 0100 0101 0110 0111
+retained and gained share y | changed keys different | 16 labelled inputs | robust queries on representative 0000 0001 0010 0011 1100 1101 1110 1111
+64 distinct triples. Each orbit has 16 members under independent bit complements.
+A query computed from the reports alone matched the direct test on all 160 completions.
+PASS

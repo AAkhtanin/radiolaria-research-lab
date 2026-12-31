@@ -1,0 +1,7 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'EightRowQueries.different' does not depend on any axioms
+'EightRowQueries.completions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightRowQueries.distinct_completions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightRowQueries.robust_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightRowQueries.distinct_queries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EightRowQueries.two_questions' depends on axioms: [propext, Classical.choice, Quot.sound]

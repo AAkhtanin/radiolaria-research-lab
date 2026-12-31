@@ -1,0 +1,56 @@
+lean/UF_Accept.lean: OK
+lean/UF_BaseCheck.lean: OK
+lean/UF_Cycle.lean: OK
+lean/UF_Family.lean: OK
+lean/UF_Geometry.lean: OK
+lean/UF_Model.lean: OK
+lean/UF_Time.lean: OK
+lean/UF_Tools.lean: OK
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+mode=final
+compiling UF_Family
+compiling UF_Time
+compiling UF_Model
+compiling UF_Cycle
+compiling UF_Geometry
+compiling UF_Tools
+compiling UF_BaseCheck
+UF.intClock : UF.Clock Int
+UF.RowBridge {F D V : Type} (d : UF.Table F D V) (I J : UF.View F) : Prop
+UF.MarkBridge {K C : Type} (g : UF.Layout K C) : Prop
+'UF.path_iff_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UF.least_iff_squares' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UF.transfer_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UF.least_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UF.positive_iff' does not depend on any axioms
+'UF.cycle_iff_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UF.Layout.cycle_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UF.Layout.uniform' does not depend on any axioms
+'UF.inducedLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UF.neg_from_bridges' does not depend on any axioms
+'UF.pair_from_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UF.global_from_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling UF_Rows
+compiling UF_Marks
+compiling UF_Result
+compiling UF_Accept
+theorem UF.negative_iff : ∀ {F D V : Type} (d : UF.Table F D V) (I J : UF.View F),
+  UF.Negative d I J ↔ UF.C2 d I J ∧ UF.C3 d I J :=
+fun {F D V} d I J => UF.neg_from_bridges d I J (UF.row_bridge d I J) (UF.mark_bridge (UF.layout d I J))
+theorem UF.pair_iff : ∀ {F D V T : Type} (d : UF.Table F D V) (c : UF.Clock T) (I J : UF.View F),
+  UF.Transfer d c I J ↔ UF.Good d I J :=
+fun {F D V T} d c I J => UF.pair_from_neg d c I J (UF.negative_iff d I J)
+theorem UF.least_iff : ∀ {F D V T : Type} (d : UF.Table F D V) (c : UF.Clock T), UF.EveryLeast d c ↔ UF.Tests d :=
+fun {F D V T} d c => UF.global_from_pairs d c (UF.pair_iff d c)
+'UF.row_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UF.mark_bridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UF.negative_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UF.pair_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UF.least_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UF.Accept.check_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+compiling Example
+'UF.Example.disconnected' depends on axioms: [propext]
+'UF.Example.failing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UF.Example.path_without_least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UF.Example.passing' depends on axioms: [propext, Classical.choice, Quot.sound]
+FINAL TYPES AND AXIOM REPORTS OK. Review scope and controls separately.

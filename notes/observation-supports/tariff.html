@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>What does a shipment reveal? · Gutenberg A.1</title>
+<style>
+:root{--ink:#17243B;--teal:#006B64;--violet:#663B8B;--grey:#536076;--line:#dbe2e7;--mint:#e7f5f2;--lilac:#f3edf8}
+*{box-sizing:border-box}
+body{color:var(--ink);background:#f8fafb;font:16px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums;margin:0}
+main{max-width:860px;margin:0 auto;background:white;padding:clamp(18px,5vw,52px);border-top:5px solid var(--teal)}
+header,footer,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 1rem}
+header{letter-spacing:.12em;color:var(--teal);font-weight:750;font-size:.72rem;text-transform:uppercase}
+small,footer,.muted{color:var(--grey);font-size:.88rem}
+h1,h2{font:normal 2.35rem/1.14 Georgia,serif;margin:.7em 0 .4em;letter-spacing:-.02em}
+h2{font-size:1.65rem;margin-top:1.15em}p{margin:.55rem 0 1rem}
+button,input{font:inherit;cursor:pointer;accent-color:var(--teal)}
+button{color:var(--ink);border:1px solid #b3c3ce;background:white;border-radius:6px;padding:.32rem 1rem;font-weight:650}
+button:hover{background:var(--mint)}button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px}
+#controls{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}#controls strong{margin-right:.5rem}
+.panel{padding:1.1rem;border:1px solid var(--line);border-radius:10px;margin:1.1rem 0}
+input[type=range]{display:block;margin:.6rem 0;width:100%;min-height:23px}
+#band{display:grid;grid-template-columns:repeat(50,1fr);gap:2px;margin-top:.7rem}
+#band span{height:20px;background:var(--teal);border-radius:1px}
+#band span.over{background:var(--violet)}#band span.here{outline:2px solid var(--ink);outline-offset:2px;transform:scaleY(1.13)}
+.scale{margin:.42rem 0 1rem;font-size:.78rem;color:var(--grey)}
+.readout{display:grid;grid-template-columns:1fr 1.3fr 1.2fr 1fr;border-top:1px solid var(--line);gap:.8rem;padding-top:.85rem}
+.readout strong{display:block;font-size:1.15rem}.yes{color:var(--teal)}.no{color:var(--violet)}
+#finding{background:var(--mint);padding:.8rem 1rem;margin-top:1rem;border-left:3px solid var(--teal)}
+table{width:100%;border-collapse:collapse;font-size:.93rem;text-align:left}
+th,td{padding:.52em .35em;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:650}thead th{color:var(--grey);font-size:.83rem}
+#pairs td:last-child{font-weight:650}#witness th:first-child{width:41%}
+.jump{border:0;text-decoration:underline;text-underline-offset:2px;font-weight:650;color:var(--teal);padding:0 .15rem;min-height:28px}
+details{border-top:1px solid var(--line);padding:.8rem 0;margin-top:.6rem}
+summary{font-weight:650;color:var(--teal);cursor:pointer}code{font: .9rem/1.55 ui-monospace,monospace;overflow-wrap:anywhere}
+.formula{background:#f5f7f9;padding:.8rem;border-radius:6px}
+footer{border-top:1px solid var(--line);padding-top:1rem;margin-top:1rem}a{color:var(--teal);text-underline-offset:3px}
+@media(max-width:580px){h1{font-size:2rem}body{font-size:15px}.readout{grid-template-columns:1fr 1fr}table{font-size:.86rem}#band{gap:1px}.panel{padding:.8rem}button{padding:.3rem .72rem}#witness th:first-child{width:35%}}
+@media print{body{background:white}main{max-width:none;padding:0}details:not([open]){display:none}.panel,table{break-inside:avoid}#band{print-color-adjust:exact}}
+</style>
+</head><body><main>
+<header><span>Radiolaria &nbsp; / &nbsp; Research Lab</span><span>Gutenberg &nbsp; · &nbsp; Tariff A.1</span></header>
+<h1>What does a shipment reveal?</h1>
+<p>A printer knows the paper density. The buyer knows the run size and a €1,530 ceiling. Can the buyer decide whether the quote fits by asking only for the box count, or only for the billable weight?</p>
+<noscript>Enable JavaScript to explore the 50 paper densities. The arithmetic is also available in tariff.py.</noscript>
+<div class="row"><div id="controls" role="group" aria-label="Copies">
+<strong>Copies</strong><button type="button" data-run="119" aria-pressed="false">119</button>
+<button type="button" data-run="120" aria-pressed="false">120</button>
+<button type="button" data-run="122" aria-pressed="true">122</button></div>
+<small>50 integer densities per run</small></div>
+<div id="finding" aria-live="polite"></div>
+<section class="panel" aria-label="Quote explorer">
+<div class="row"><label for="density">Paper density</label><strong><output for="density" id="grams">142</output> g/m²</strong></div>
+<input id="density" type="range" min="130" max="179" step="1" value="142">
+<div class="row" id="summary"></div>
+<div id="band" aria-hidden="true"></div>
+<div class="row scale"><span>130 g/m²</span><span>179 g/m²</span></div>
+<div class="readout" aria-live="polite">
+<div><small>Boxes</small><strong id="boxes"></strong></div>
+<div><small>Billable weight</small><strong id="kg"></strong></div>
+<div><small>Quote</small><strong id="price"></strong></div>
+<div><small>Budget</small><strong id="fit"></strong></div>
+</div>
+</section>
+<h2>Which facts determine others?</h2>
+<p class="muted">Each test covers all 50 densities. A single pair with the same input and different answers disproves determination. Select a density in the table to inspect its quote.</p>
+<table id="witness"><thead><tr><th>Question</th><th>Result across the full run</th></tr></thead><tbody id="checks"></tbody></table>
+<h2>Compare two densities</h2>
+<table><thead><tr><th>g/m²</th><th>Boxes</th><th>kg</th><th>Quote</th><th>Fits?</th></tr></thead><tbody id="pairs"></tbody></table>
+<p id="pairnote" class="muted"></p>
+<details><summary>All 50 observations</summary>
+<table><thead><tr><th>g/m²</th><th>Boxes</th><th>kg</th><th>Quote</th><th>Fits?</th></tr></thead><tbody id="allrows"></tbody></table></details>
+<details><summary>Formula and scope</summary>
+<p>Let n be the copy count and g the paper density in g/m². The unit mass m is in micrograms. Each box takes at most 20 copies or 11.6 kg of books. Add 0.4 kg per box and round the total shipment weight up once.</p>
+<div class="formula"><code>m = 60 × 210 × 297 × g + 110,000,000<br>
+c = min(20, floor(11,600,000,000 / m))<br>
+b = ceil(n / c)<br>
+w = ceil((n × m + 400,000,000 × b) / 1,000,000,000)<br>
+P = 10n + 7 + 5b + w + 233 × [b &gt; 8] &nbsp; EUR</code></div>
+<p>The bracket contributes one if the condition holds and zero otherwise. The buyer asks whether P ≤ €1,530. Prices are synthetic. Counts describe possible inputs, without probabilities. No order is placed.</p>
+</details>
+<footer><a id="source" href="https://github.com/AAkhtanin/radiolaria-radik/blob/82158b1ccd41e8cf5a15005520dfef6ad29bbd72/docs/public/green-m3.0/research/gutenberg/cuts.tsv#L1463">Published tariff cuts</a>
+<a href="https://radiolaria.dev/understand/radik-math-3/zh2/">Online study · 119 and 120 copies</a></footer>
+</main>
+<script>
+"use strict";
+// BEGIN PURE TARIFF
+function quote(n,g){
+  const m=60*210*297*g+110000000;
+  const capacity=Math.min(20,Math.floor(11600000000/m));
+  const boxes=Math.ceil(n/capacity);
+  const kg=Math.ceil((n*m+400000000*boxes)/1000000000);
+  const price=10*n+7+5*boxes+kg+233*Number(boxes>8);
+  return {g,boxes,kg,price,fit:price<=1530};
+}
+function witness(rows,field,answer){
+  for(let i=1;i<rows.length;i++)
+    for(let j=0;j<i;j++)
+      if(rows[j][field]===rows[i][field] && rows[j][answer]!==rows[i][answer])
+        return [rows[j],rows[i]];
+  return null;
+}
+function study(n){
+  const rows=Array.from({length:50},(_,i)=>quote(n,i+130));
+  const accepted=rows.filter(r=>r.fit);
+  return {rows,count:accepted.length,maxKg:Math.max(...accepted.map(r=>r.kg)),
+    checks:[["boxes","fit"],["kg","fit"],["kg","boxes"],["boxes","kg"]]
+      .map(([i,j])=>witness(rows,i,j))};
+}
+// END PURE TARIFF
+const get=id=>document.getElementById(id), euros=p=>"€"+p.toLocaleString("en-GB");
+const jump=g=>'<button type="button" class="jump" data-density="'+g+'">'+g+'</button>';
+function row(r){
+  return '<tr><td>'+jump(r.g)+'</td><td>'+r.boxes+'</td><td>'+r.kg+'</td><td>'+euros(r.price)+'</td><td class="'+(r.fit?'yes':'no')+'">'+(r.fit?'Yes':'No')+'</td></tr>';
+}
+const findings={
+  119:"At 96 billable kg, the quote can be €1,333 or €1,571. Box count alone settles the budget.",
+  120:"Either field settles the budget. Billable weight also determines the number of boxes.",
+  122:"Either field settles the budget. Neither determines the other. The same 35 densities satisfy both the eight-box and the 92 kg thresholds."
+};
+let data;
+function select(g){
+  const r=data.rows[g-130];
+  get("density").value=g;
+  get("grams").textContent=g;
+  get("boxes").textContent=r.boxes;
+  get("kg").textContent=r.kg+" kg";
+  get("price").textContent=euros(r.price);
+  get("fit").textContent=r.fit?"Within":"Over";
+  get("fit").className=r.fit?"yes":"no";
+  get("band").innerHTML=data.rows.map(t=>'<span class="'+(t.fit?'':'over ')+(t.g===g?'here':'')+'"></span>').join('');
+}
+function changeRun(n){
+  data=study(n);
+  const {rows,count,checks,maxKg}=data;
+  document.querySelectorAll("[data-run]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.run)===n)));
+  get("finding").textContent=findings[n];
+  get("source").hash="L"+({119:1398,120:1421,122:1463})[n];
+  get("summary").innerHTML='<strong class="yes">'+count+' within budget</strong><strong class="no">'+(50-count)+' over budget</strong>';
+  const questions=["Does box count settle the budget?","Does weight settle the budget?","Does weight determine box count?","Does box count determine weight?"];
+  const yes=["At most 8 boxes.","At most "+maxKg+" kg.","Each kg value maps to one count.","Each count maps to one kg value."];
+  get("checks").innerHTML=checks.map((pair,i)=>{
+    let answer='<strong class="yes">Yes.</strong> '+yes[i];
+    if(pair){
+      const [a,b]=pair;
+      const why=i===1?a.kg+' kg, '+euros(a.price)+' vs '+euros(b.price):i===2?a.kg+' kg, '+a.boxes+' vs '+b.boxes+' boxes':a.boxes+' boxes, '+a.kg+' vs '+b.kg+' kg';
+      answer='<strong class="no">No.</strong> '+jump(a.g)+' &amp; '+jump(b.g)+' g/m². '+why+'.';
+    }
+    return '<tr><td>'+questions[i]+'</td><td>'+answer+'</td></tr>';
+  }).join('');
+  const first=n===122?142:177;
+  get("pairs").innerHTML=[rows[first-130],rows[first-129]].map(row).join('');
+  get("pairnote").textContent=({119:"The extra box triggers a €233 surcharge and costs €5 itself.",120:"One extra billable kilogram and a ninth box distinguish these two quotes.",122:"Both quotes fit. Seven and eight boxes can each weigh 82 billable kg. Eight boxes span 82–92 billable kg."})[n];
+  get("allrows").innerHTML=rows.map(row).join('');
+  select(first);
+}
+get("density").addEventListener("input",e=>select(Number(e.target.value)));
+document.addEventListener("click",e=>{
+  const d=e.target.dataset;
+  if(d.run) changeRun(Number(d.run));
+  if(d.density) select(Number(d.density));
+});
+changeRun(122);
+</script>
+</body></html>

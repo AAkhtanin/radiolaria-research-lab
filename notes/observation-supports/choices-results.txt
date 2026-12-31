@@ -1,0 +1,16 @@
+Nonempty domains: 255
+Nonempty labelled tables: 65535
+Domain/view-pair checks per contract: 7140
+D1 fixed pair xy,xz -> x, ONE failures: 4928
+Fixed pair xy,xz -> x, ALL failures: 1248
+Existence of a least set across all views by response contract
+                         Both   ONE only   ALL only   Neither
+Labelled tables         51839       1664      10684      1348
+All labels on domain       20          0        111       124
+Domains with least ONE for every labelling: 20
+Domains with least ALL for every labelling: 131
+Full cube: 000=A 001=AB 010=AB 011=B 100=AB 101=AB 110=AB 111=AB
+  least ONE: no least set | least ALL: xyz
+Two rows: 000=A 011=AB
+  least ONE: empty | least ALL: no least set
+PASS

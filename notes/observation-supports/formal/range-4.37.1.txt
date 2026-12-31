@@ -1,0 +1,9 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'RangeBounds.rectangle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBounds.slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBounds.defect_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBounds.geometric_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBounds.ordinary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBounds.unique_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBounds.varies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBounds.unique_and_varies_iff' depends on axioms: [propext, Classical.choice, Quot.sound]

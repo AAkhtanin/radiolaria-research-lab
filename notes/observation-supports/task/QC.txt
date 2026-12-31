@@ -1,0 +1,25 @@
+reference 1 accepted
+relabelled 1 accepted
+reverse row order 1 accepted
+missing 0 unreadable candidate
+malformed 0 unreadable candidate
+duplicate 0 duplicate key
+extra outer field 0 outer schema
+extra inner field 0 answer schema
+nonfinite 0 integer values only
+float 0 integer values only
+boolean 0 index or label
+empty 0 answer schema
+bad encoding 0 unreadable candidate
+arguments 0 unexpected arguments
+too large 0 oversize
+out of range 0 index or label
+duplicate row 0 rows must be distinct
+wrong pair 0 missing added pair
+identity partition 0 missing added pair
+broken premise 0 first relation fails a premise
+flip breaks overlap 0 overlap size
+flip duplicates a row 0 rows must be distinct
+flip disconnects a fibre 0 disconnected fibre
+all coarse checks pass, obstruction remains 0 second domain still fails transfer
+PASS

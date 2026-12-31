@@ -1,0 +1,8 @@
+F2 dimension / ordered triples / both pass and agree / both pass and differ
+1 8 8 0
+2 125 119 0
+3 4096 3508 0
+4 300763 215713 630
+Primal (0, 1, 1, 0, 1, 0, 0, 1)
+Dual in primal labels (1, 0, 0, 1, 0, 1, 1, 0)
+PASS

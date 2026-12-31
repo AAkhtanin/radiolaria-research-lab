@@ -1,0 +1,11 @@
+Eligible eight-row tables: 756
+Successful directed edits, without witness R: 72
+Distinct inputs: 72
+Distinct outputs: 72
+Coordinate-wise renamings: 3! * 2! * 3! = 72
+Distinct images of the reference edit: 72
+Edits outside the reference orbit: 0
+Orbit images outside the edit census: 0
+Orbits of directed edits: 1
+Counterexample relations per repairable input: 3
+PASS

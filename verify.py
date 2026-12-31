@@ -83,6 +83,15 @@ def check_text(text, context):
          'unexpected script in ' + str(context))
 
 
+# These four published notes are binary. The release inventory covers every byte.
+PDF_NOTES = {
+    'notes/observation-supports/Four-geometries.pdf',
+    'notes/observation-supports/Observation-supports.pdf',
+    'notes/observation-supports/Three-lines.pdf',
+    'notes/observation-supports/Two-checks.pdf',
+}
+
+
 def release():
     stored = {}
     for row in (ROOT / 'SHA256SUMS').read_text().splitlines():
@@ -97,7 +106,10 @@ def release():
         need(not p.is_symlink(), f'unexpected link {rel}')
         check_text(rel.as_posix(), 'path')
         if p.is_file():
-            check_text(p.read_text(encoding='utf-8'), rel)
+            if rel.as_posix() in PDF_NOTES:
+                need(p.read_bytes().startswith(b'%PDF-'), f'invalid PDF header {rel}')
+            else:
+                check_text(p.read_text(encoding='utf-8'), rel)
         if p.is_file() and rel.as_posix() != 'SHA256SUMS':
             actual[rel.as_posix()] = hashed(p)
     need(actual == stored, 'file list or hash mismatch, use a clean checkout')

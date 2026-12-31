@@ -1,12 +1,16 @@
 # Radiolaria Research Lab
 
+**[Mathematics 3.0 · Two successful checks can require disjoint laws](notes/observation-supports/)** · [One-page example](notes/observation-supports/Two-checks.pdf) · [Lean 4 proofs](notes/observation-supports/formal/README.md)
+
+## Rattle and AnTT
+
 **[Field report — Two correct calls, one wrong case closed](FIELD-REPORT.md)** · [Interactive study](https://radiolaria.dev/understand/rattle-r6/#case)
 
 Two cases reach the same desk. One report says “checked”, the other “saved”. Exactly one case should close. Swap the two reports and the total still looks right, but the wrong case closes.
 
 Start with [the two functions](examples/case/minimal/src/lib.rt), [the one-line change](examples/case/intentional-error.patch) and [the compiler response](examples/case/evidence/B-theorem.stderr). The aggregate still passes. Attribution fails. In a [second example](examples/attempt/target/src/lib.rt) a retained reply survives two rollbacks. Which attempt justifies the eventual write?
 
-This is the public evidence collection for the Radik experiments with Rattle and AnTT. The overview and the Green M2.24 comparison are preserved on [GitHub](https://github.com/AAkhtanin/radiolaria-radik/tree/b3476081ebdd37f828d91932563bd4bae4796095/docs/public/rattle-r6) and [GitLab](https://gitlab.com/radiolaria/radik/-/tree/2ac2fb7f9ba6f90efd6a72d921db515f60f1ddd2/docs/public/rattle-r6).
+This section collects the public evidence for the Radik experiments with Rattle and AnTT. The overview and the Green M2.24 comparison are preserved on [GitHub](https://github.com/AAkhtanin/radiolaria-radik/tree/b3476081ebdd37f828d91932563bd4bae4796095/docs/public/rattle-r6) and [GitLab](https://gitlab.com/radiolaria/radik/-/tree/2ac2fb7f9ba6f90efd6a72d921db515f60f1ddd2/docs/public/rattle-r6).
 
 [Publication record and individual commits](MILESTONE.md) · [Contribution guide](CONTRIBUTING.md)
 

@@ -1,0 +1,17 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'Margins.coordinate_edge' does not depend on any axioms
+'Margins.allSums' does not depend on any axioms
+'Margins.unique_iff' does not depend on any axioms
+'Margins.full_unique_iff' does not depend on any axioms
+'OneBit.one_bit' does not depend on any axioms
+'OneBit.positive' does not depend on any axioms
+'OneBit.witness_equivalence' does not depend on any axioms
+'OneBit.before_I' does not depend on any axioms
+'OneBit.before_J' does not depend on any axioms
+'OneBit.before_K' does not depend on any axioms
+'OneBit.after_I' does not depend on any axioms
+'OneBit.after_transfer' does not depend on any axioms
+'HiddenBit.positive' does not depend on any axioms
+'HiddenBit.before' does not depend on any axioms
+'HiddenBit.after' does not depend on any axioms
+'HiddenBit.hidden_bit' does not depend on any axioms

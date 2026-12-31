@@ -1,0 +1,5 @@
+n full recovery boolean paths unique unique+boolean
+2 7 5 5 5 0 0
+3 35 9 13 9 4 4
+4 743 17 57 17 232 32
+PASS

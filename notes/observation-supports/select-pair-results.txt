@@ -1,0 +1,19 @@
+64 report triples, 160 completions, both rules passed
+Reports / groups / groups lacking an immediate rule / groups lacking a delayed rule
+kx ky 16 16 4
+kx kz 20 20 4
+kx xy 20 20 4
+kx xz 20 20 4
+kx yz 36 4 4
+ky kz 28 28 20
+ky xy 20 20 4
+ky xz 36 4 4
+ky yz 20 20 20
+kz xy 48 0 0
+kz xz 24 24 0
+kz yz 24 24 24
+xy xz 16 16 16
+xy yz 16 16 16
+xz yz 16 16 16
+Removing the family promise breaks the rule even with both overlap sizes equal to two
+PASS

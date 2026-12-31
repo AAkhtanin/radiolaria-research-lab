@@ -1,0 +1,20 @@
+1 {'tables': 8, 'positive': 8, 'nonpositive': 8, 'both': 8}
+2 {'tables': 28, 'positive': 12, 'nonpositive': 28, 'both': 12}
+3 {'tables': 56, 'positive': 24, 'nonpositive': 56, 'both': 24}
+4 {'tables': 70, 'positive': 38, 'nonpositive': 64, 'both': 38}
+5 {'tables': 56, 'positive': 24, 'nonpositive': 32, 'both': 24}
+positive only ['000', '010', '011', '100', '101', '111']
+positive only ['000', '001', '011', '100', '110', '111']
+positive only ['000', '001', '010', '101', '110', '111']
+positive only ['001', '010', '011', '100', '101', '110']
+6 {'tables': 28, 'positive': 16, 'nonpositive': 12, 'both': 12}
+7 {'tables': 8, 'positive': 8, 'nonpositive': 8, 'both': 8}
+8 {'tables': 1, 'positive': 1, 'nonpositive': 1, 'both': 1}
+cube totals {'tables': 255, 'positive': 131, 'nonpositive': 209, 'both': 127}
+total table-partition pairs 21146
+hidden bit 1011 candidates 4 failures 2
+hidden bit 1010 candidates 8 failures 0
+binary k,x,y,z, nonpositive test {'tables': 65025, 'candidate relations': 390114, 'failing tables': 7938, 'flattening changes verdict': 6272}
+row 012 with binary z, failing assignments out of 256 32
+row 002 with binary z, failing assignments out of 256 0
+PASS

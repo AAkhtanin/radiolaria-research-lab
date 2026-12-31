@@ -1,0 +1,12 @@
+012 additional pairs for I, J, K [[], [], [('012', '212')]]
+002 additional pairs for I, J, K [[('002', '202')], [], [('002', '202')]]
+012 - before candidate equivalences 8 failures 3
+002 - after candidate equivalences 8 failures 0
+triangle minus candidate equivalences 8 failures 3
+triangle plus candidate equivalences 8 failures 0
+square minus candidate equivalences 16 failures 4
+square plus candidate equivalences 16 failures 0
+2 present keys, binary x,y, labelled totals {'domains': 225, 'equivalences': 594, 'failing equivalences': 36, 'bad domains': 18, 'overlap': 18, 'bad despite connected rows': 4}
+3 present keys, binary x,y, labelled totals {'domains': 3375, 'equivalences': 48797, 'failing equivalences': 4288, 'bad domains': 806, 'overlap': 686, 'bad despite connected rows': 192, 'cycle': 120, 'bad despite connected rows and overlaps': 48}
+4 present keys, binary x,y, labelled totals {'domains': 50625, 'equivalences': 7112803, 'failing equivalences': 400124, 'bad domains': 21172, 'overlap': 17164, 'bad despite connected rows': 5188, 'cycle': 4008, 'bad despite connected rows and overlaps': 1752}
+PASS

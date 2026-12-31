@@ -1,0 +1,18 @@
+nonempty pair relations 3375 agree 405 {'unique': 120, 'empty': 4, 'loss': 236, 'multiple': 45}
+exact support sets with three full projections 35
+total exact realizations 255
+inequality pattern AB BC AC (0, 0, 1) missing 010 101
+inequality pattern AB BC AC (0, 1, 0) missing 011 100
+inequality pattern AB BC AC (1, 0, 0) missing 001 110
+inequality pattern AB BC AC (1, 1, 1) missing 000 111
+N=12 50388 tables, positive pair projections by number of joint tables {2: 5776, 1: 1848, 3: 328, 4: 1}
+s,t 0 6 exact 0 M2.BAG {'status': 'checked', 'solutions': 0, 'pairwise': True, 'realizable': False, 'unique': False, 'work': 35}
+s,t 1 5 exact 0 M2.BAG {'status': 'checked', 'solutions': 0, 'pairwise': True, 'realizable': False, 'unique': False, 'work': 316}
+s,t 2 4 exact 1 M2.BAG {'status': 'checked', 'solutions': 1, 'pairwise': True, 'realizable': True, 'unique': True, 'work': 2853}
+unique boundary table (0, 2, 2, 2, 2, 2, 2, 0)
+s,t 3 3 exact 4 M2.BAG {'status': 'checked', 'solutions': 2, 'pairwise': True, 'realizable': True, 'unique': False, 'work': 4413}
+s,t 4 2 exact 3 M2.BAG {'status': 'checked', 'solutions': 2, 'pairwise': True, 'realizable': True, 'unique': False, 'work': 2947}
+s,t 5 1 exact 2 M2.BAG {'status': 'checked', 'solutions': 2, 'pairwise': True, 'realizable': True, 'unique': False, 'work': 904}
+s,t 6 0 exact 1 M2.BAG {'status': 'checked', 'solutions': 1, 'pairwise': True, 'realizable': True, 'unique': True, 'work': 91}
+M2 set_report and bag_report checks passed
+PASS

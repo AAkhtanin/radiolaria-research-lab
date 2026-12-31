@@ -1,0 +1,9 @@
+119 books, g=177,178: (8, 96, 1333) (9, 96, 1571)
+120 books, g=177,178: (8, 96, 1343) (9, 97, 1582)
+2504 cuts: boxes only 45, kg only 2264, either 195
+Boolean transfer: 7140 pairs, 384 failures across 124 domains
+Two keys rows ['000', '001', '011', '100', '110', '111'] R [('000', '100')] additional pairs [('011', '111')]
+Three keys rows ['000', '001', '100', '110', '111', '201', '211'] R [('000', '100'), ('111', '211')] additional pairs [('001', '201')]
+k values 2 {'candidates': 594, 'domains': 225, 'fail': 18, 'row_connected': 169, 'row_connected_but_fail': 4}
+k values 3 {'candidates': 48797, 'domains': 3375, 'fail': 806, 'row_and_pair_connected_but_fail': 48, 'row_connected': 2197, 'row_connected_but_fail': 192, 'size_7': 24, 'size_8': 24}
+PASS

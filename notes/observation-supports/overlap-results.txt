@@ -1,0 +1,8 @@
+kxy xz yz => 256 pairs, each with 8 rows and 4 changed z bits
+kxy kxz yz => 64 pairs, each with 8 rows and 4 changed z bits
+Allowing repetitions, (fail, pass, separating row queries) [((1, 1, 8), 32), ((1, 2, 4), 32)]
+0000 0001 0010 0101 0110 1000 1011 1110 => 0100 present = 0 | failures among 4140 partitions = 2
+0000 0001 0010 0100 0111 1001 1010 1110 => 0100 present = 1 | failures among 4140 partitions = 0
+0000 0000 0011 0101 0110 1001 1010 1110 => additional completion, 0 failures among 877 partitions of its 7 distinct rows
+1000 occurs iff transfer fails in the three completions
+PASS

@@ -1,0 +1,6 @@
+Lean (version 4.37.1, arm64-apple-darwin24.6.0, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)
+'RangeBounds.separate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBounds.together_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBounds.distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBounds.sharp_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RangeBounds.witness' depends on axioms: [propext, Classical.choice, Quot.sound]

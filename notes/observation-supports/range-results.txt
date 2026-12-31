@@ -1,0 +1,20 @@
+F2 dimension 12, AC / count / h / representable [((1, 5, 5, 1), 0, 0, False), ((2, 4, 4, 2), 1, 0, True), ((2, 4, 4, 2), 1, 1, False), ((3, 3, 3, 3), 2, 1, True)]
+F2 dimension 1 spaces 2 ordered triples 8
+F2 dimension 2 spaces 5 ordered triples 125
+F2 dimension 3 spaces 16 ordered triples 4096
+F2 dimension 4 spaces 67 ordered triples 300763
+N 1 consistent 8 positive 0 unique 0 variable h 0
+N 2 consistent 40 positive 0 unique 0 variable h 0
+N 3 consistent 144 positive 0 unique 0 variable h 0
+N 4 consistent 417 positive 1 unique 0 variable h 0
+N 5 consistent 1032 positive 8 unique 0 variable h 0
+N 6 consistent 2272 positive 40 unique 4 variable h 1
+N 7 consistent 4568 positive 144 unique 24 variable h 6
+N 8 consistent 8545 positive 417 unique 84 variable h 21
+N 9 consistent 15072 positive 1032 unique 224 variable h 56
+N 10 consistent 25320 positive 2272 unique 504 variable h 126
+N 11 consistent 40824 positive 4568 unique 1008 variable h 252
+N 12 consistent 63553 positive 8545 unique 1848 variable h 462
+Positive, by signed width [(-3, 4), (-2, 84), (-1, 504), (0, 1848), (1, 5776), (2, 328), (3, 1)]
+Unique positive, by U-L [(0, 1386), (1, 406), (2, 55), (3, 1)]
+PASS
